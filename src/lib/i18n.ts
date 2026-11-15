@@ -269,7 +269,7 @@ const en = {
     advice: 'National fish advice',
     labelling: 'Nutrition labelling rules',
     sources: 'Sources for this country',
-    englishNote: 'Source text in English.',
+    englishNote: 'Vietnamese translation by FoodScope Lab; the English original is the reference text.',
     retailersNote: 'Retailer names are listed for context only; FoodScope has no relationship with them.',
   },
   methodology: {
@@ -292,7 +292,7 @@ const en = {
     condition: 'Condition',
     effect: 'Effect',
     fullSpec: 'Full specification',
-    fullSpecNote: 'The full specification is published in English.',
+    fullSpecNote: 'Vietnamese translation by FoodScope Lab; the English original is the reference text.',
     pseudocode: 'Reference pseudocode',
     references: 'Reference values',
     refCaption: 'Reference values used by the score',
@@ -395,7 +395,7 @@ const en = {
   disclaimerShort: 'Informational nutrient profile, not medical advice.',
   sourceLabel: 'Source',
   retrieved: 'retrieved',
-  englishSource: 'Source text in English',
+  englishSource: 'Source titles are kept in English',
   layout: {
     ogImageAlt: 'FoodScope Lab logo: a magnifying glass over a fish on a teal background',
     datasetCsv: 'FoodScope dataset (CSV)',
@@ -445,9 +445,9 @@ const vi: Dict = {
   form: 'Dạng',
   production: 'Nguồn gốc',
   waterType: 'Môi trường',
-  productionValues: { farmed: 'Nuôi', wild: 'Tự nhiên', mixed: 'Không ghi rõ / hỗn hợp' },
+  productionValues: { farmed: 'Nuôi trồng', wild: 'Khai thác tự nhiên', mixed: 'Không ghi rõ / hỗn hợp' },
   waterValues: { marine: 'Nước mặn', freshwater: 'Nước ngọt', diadromous: 'Di cư (biển và sông)' },
-  formValues: { raw: 'Tươi sống', canned: 'Đóng hộp' },
+  formValues: { raw: 'Tươi hoặc đông lạnh', canned: 'Đóng hộp' },
   grade: {
     label: 'Hạng',
     final: 'Hạng FoodScope',
@@ -470,9 +470,9 @@ const vi: Dict = {
     UNKNOWN: 'Chưa đánh giá thủy ngân',
   },
   hgCategory: {
-    'best-choice': 'Best Choice (lựa chọn tốt nhất)',
-    'good-choice': 'Good Choice (lựa chọn tốt)',
-    'choices-to-avoid': 'Choice to Avoid (nên tránh)',
+    'best-choice': 'Lựa chọn tốt nhất (Best Choice)',
+    'good-choice': 'Lựa chọn tốt (Good Choice)',
+    'choices-to-avoid': 'Nên tránh (Choices to Avoid)',
     split: 'Không có nhóm chung: khuyến nghị FDA/EPA tách dòng gộp này theo từng loài',
     none: 'FDA/EPA không liệt kê',
   },
@@ -529,7 +529,7 @@ const vi: Dict = {
     noJs: 'Lọc và sắp xếp cần JavaScript. Bảng đầy đủ bên dưới được sắp xếp theo điểm.',
   },
   home: {
-    title: 'Báo cáo cá siêu thị 2026',
+    title: 'Báo cáo về cá bán tại siêu thị 2026',
     metaTitle: 'So sánh cá siêu thị: dinh dưỡng và thủy ngân',
     description:
       'So sánh 27 loại cá bán tại siêu thị ở 8 quốc gia theo protein, omega-3, natri và thủy ngân, với thang điểm A–E minh bạch và nguồn trích dẫn.',
@@ -542,7 +542,7 @@ const vi: Dict = {
     topCaption: 'Các loại cá dẫn đầu theo điểm FoodScope S, trên 100 g ở dạng bán',
     countriesTitle: 'Các quốc gia',
     countriesLede: 'Danh sách cá bán lẻ và quy định ghi nhãn tại tám thị trường.',
-    aboutTitle: 'Trang này là gì (và không là gì)',
+    aboutTitle: 'Phạm vi và giới hạn của trang',
     aboutBody:
       'FoodScope là hồ sơ dinh dưỡng độc lập, mang tính tham khảo. Đây không phải nhãn chính thức, không phải lời khuyên y tế, và không liên kết với cơ quan hay nhà bán lẻ nào. Mỗi con số đều dẫn tới bản ghi nguồn.',
   },
@@ -557,7 +557,7 @@ const vi: Dict = {
     title: 'Tất cả các loại cá',
     metaTitle: 'Bảng dinh dưỡng và thủy ngân của cá',
     description: 'Bảng có thể sắp xếp gồm 27 loại cá siêu thị với hạng FoodScope, năng lượng, protein, EPA+DHA, natri và thủy ngân trên 100 g.',
-    lede: 'Mọi giá trị tính trên 100 g phần ăn được ở dạng bán (tươi sống nếu không ghi khác). Chọn một loại cá để xem nhãn dinh dưỡng đầy đủ và nguồn.',
+    lede: 'Mọi giá trị tính trên 100 g phần ăn được ở dạng bán (tươi hoặc đông lạnh nếu không ghi khác). Chọn một loại cá để xem nhãn dinh dưỡng đầy đủ và nguồn.',
     caption: 'So sánh cá trên 100 g phần ăn được, ở dạng bán. Hạng bị giới hạn bởi thủy ngân khi áp dụng.',
     downloads: 'Tải bộ dữ liệu này',
   },
@@ -578,7 +578,7 @@ const vi: Dict = {
     adviceLink: 'FDA/EPA, Advice about Eating Fish (tiếng Anh)',
     hgTableLink: 'FDA, Mercury Levels in Commercial Fish and Shellfish (1990–2012) (tiếng Anh)',
     hgOldSource: 'Dòng này lấy từ một báo cáo NMFS cũ được trích trong bảng FDA, không phải từ đợt giám sát 1990–2012 của FDA.',
-    hgSmallSample: 'Chỉ dựa trên {n} mẫu; cần thận trọng.',
+    hgSmallSample: 'Chỉ dựa trên {n} mẫu; cần thận trọng khi sử dụng.',
     hgAdvice: {
       'best-choice': 'Khuyến nghị FDA/EPA: 2–3 khẩu phần mỗi tuần.',
       'good-choice': 'Khuyến nghị FDA/EPA: 1 khẩu phần mỗi tuần.',
@@ -609,7 +609,7 @@ const vi: Dict = {
     mercuryTier: 'Mức thủy ngân FoodScope',
     sourceTitle: 'Nguồn',
     sourceRecord: 'Bản ghi nguồn',
-    notesTitle: 'Ghi chú từ nguồn',
+    notesTitle: 'Ghi chú về dữ liệu nguồn',
     retailTitle: 'Thường bán tại',
     retailNone: 'Không được nêu rõ trong danh sách bán lẻ của quốc gia nào trong báo cáo này.',
     notRatedBody: 'Loại cá này chưa được xếp hạng vì nguồn thiếu các giá trị bắt buộc: {fields}.',
@@ -633,7 +633,7 @@ const vi: Dict = {
   countriesIndex: {
     title: 'Các quốc gia',
     metaTitle: 'Cá siêu thị theo quốc gia',
-    description: 'Siêu thị ở Việt Nam, Mỹ, Nhật, Hàn, Anh, Đức, Pháp và Úc bán những loại cá nào, kèm quy định ghi nhãn và khuyến nghị quốc gia.',
+    description: 'Cá bán tại siêu thị ở Việt Nam, Hoa Kỳ, Nhật Bản, Hàn Quốc, Vương quốc Anh, Đức, Pháp và Úc, kèm quy định ghi nhãn và khuyến nghị.',
     lede: 'Với mỗi thị trường: các tập đoàn siêu thị lớn, các loại cá thường bán, bảng thành phần thực phẩm quốc gia, khuyến nghị ăn cá và quy định ghi nhãn dinh dưỡng.',
     retailers: 'Nhà bán lẻ lớn',
     species: 'Loài được liệt kê',
@@ -645,21 +645,21 @@ const vi: Dict = {
     retailers: 'Các tập đoàn siêu thị lớn',
     species: 'Các loại cá thường bán',
     speciesCaption: 'Các loại cá thường bán tại {country} và hạng FoodScope nếu đã chấm',
-    retailItem: 'Mục bán lẻ',
-    scored: 'Bản ghi đã chấm',
+    retailItem: 'Mặt hàng bán lẻ',
+    scored: 'Bản ghi đã chấm điểm',
     notScored: 'chưa chấm trong báo cáo này',
     fct: 'Bảng thành phần thực phẩm quốc gia',
     advice: 'Khuyến nghị ăn cá quốc gia',
     labelling: 'Quy định ghi nhãn dinh dưỡng',
     sources: 'Nguồn cho quốc gia này',
-    englishNote: 'Văn bản nguồn bằng tiếng Anh.',
+    englishNote: 'Bản dịch tiếng Việt do FoodScope Lab thực hiện; văn bản gốc tiếng Anh là bản có giá trị tham chiếu.',
     retailersNote: 'Tên nhà bán lẻ chỉ nêu để tham khảo; FoodScope không có quan hệ với họ.',
   },
   methodology: {
     title: 'Phương pháp',
     metaTitle: 'Phương pháp: FoodScope Score v1.0',
     description: 'Cách tính điểm FoodScope A–E cho cá: các thành phần, ngưỡng, giới hạn thủy ngân, quy tắc thiếu dữ liệu và hạn chế.',
-    lede: 'FoodScope Score kết hợp điểm dinh dưỡng và giới hạn an toàn thủy ngân. Điểm có phiên bản, và mọi dữ liệu đầu vào đều truy được về nguồn trích dẫn.',
+    lede: 'FoodScope Score kết hợp điểm dinh dưỡng và giới hạn an toàn thủy ngân. Thang điểm được quản lý theo phiên bản, và mọi dữ liệu đầu vào đều truy được về nguồn trích dẫn.',
     summaryTitle: 'Tóm tắt',
     summary: [
       'Điểm cộng (tối đa 50): omega-3 EPA+DHA 20, protein 15, vitamin D 5, vitamin B12 5, selen 5.',
@@ -667,7 +667,7 @@ const vi: Dict = {
       'Hạng theo S = P − N: A ≥ 32, B từ 20 đến < 32, C từ 12 đến < 20, D từ 4 đến < 12, E < 4.',
       'Thủy ngân giới hạn hạng: mức vừa tối đa B; nhóm FDA/EPA “nên tránh” hoặc > 0,46 mg/kg tối đa C; > 1,0 mg/kg tối đa D.',
       'Thiếu protein, EPA+DHA, natri hoặc chất béo bão hòa thì “Chưa xếp hạng”.',
-      'FoodScope không tự suy đoán số liệu. Một số giá trị do chính đơn vị công bố ước tính (mã USDA CAZN, BFZN và BFSN, ví dụ selen của bảy loài); chúng được dùng đúng như công bố và được ghi chú cho từng loài. Cá chim Florida được dùng thay (có ghi rõ) cho cá chim vây vàng.',
+      'FoodScope không tự ước tính hay gán số liệu. Một số giá trị do chính đơn vị công bố ước tính (mã USDA CAZN, BFZN và BFSN, ví dụ selen của bảy loài); chúng được dùng đúng như công bố và được ghi chú cho từng loài. Cá chim Florida được dùng thay (có ghi rõ) cho cá chim vây vàng.',
     ],
     gradeTableCaption: 'Các mức hạng theo điểm dinh dưỡng S',
     tierTableCaption: 'Các mức thủy ngân và tác động',
@@ -675,7 +675,7 @@ const vi: Dict = {
     condition: 'Điều kiện',
     effect: 'Tác động',
     fullSpec: 'Đặc tả đầy đủ',
-    fullSpecNote: 'Đặc tả đầy đủ được công bố bằng tiếng Anh.',
+    fullSpecNote: 'Bản dịch tiếng Việt do FoodScope Lab thực hiện; văn bản gốc tiếng Anh là bản có giá trị tham chiếu.',
     pseudocode: 'Mã giả tham chiếu',
     references: 'Giá trị tham chiếu',
     refCaption: 'Các giá trị tham chiếu dùng trong điểm',
@@ -722,7 +722,7 @@ const vi: Dict = {
     fields: 'Ghi chú trường dữ liệu',
     fieldsBody: [
       'Mọi giá trị dinh dưỡng tính trên 100 g phần ăn được ở dạng ghi trong "form".',
-      'Ô CSV trống và null trong JSON nghĩa là “nguồn không công bố”; không bao giờ là số 0.',
+      'Ô trống trong CSV và giá trị null trong JSON có nghĩa là “nguồn không công bố”, không phải giá trị 0.',
       'salt_g_derived = sodium_mg × 2,5 / 1000.',
       'hg_mean_mg_per_kg là trung bình theo loài trong bảng FDA “Mercury Levels in Commercial Fish and Shellfish (1990–2012)” (mg/kg = ppm). Một vài dòng của bảng lấy từ các báo cáo NMFS cũ hơn; hg_source_row ghi rõ dòng, nguồn và số mẫu.',
       'score_S được làm tròn một chữ số thập phân; hạng được xác định từ giá trị chưa làm tròn.',
@@ -749,12 +749,12 @@ const vi: Dict = {
     description: 'FoodScope Lab không đặt cookie, không theo dõi, không gọi bên thứ ba và chỉ lưu lựa chọn giao diện trong trình duyệt của bạn.',
     sections: [
       { h: 'Bên kiểm soát dữ liệu và liên hệ', p: 'FoodScope Lab, một dự án nghiên cứu độc lập. Chúng tôi không có địa chỉ bưu chính; hãy liên hệ qua {contact}.' },
-      { h: 'Dữ liệu được xử lý', p: 'Trang không đặt cookie, không tải tài nguyên bên thứ ba và không dùng công cụ phân tích hay theo dõi. Khi bạn truy cập, máy chủ của nhà cung cấp lưu trữ GitHub Pages xử lý dữ liệu kỹ thuật cần thiết để phục vụ trang: địa chỉ IP, ngày giờ, URL được yêu cầu, trang giới thiệu và user agent (nhật ký máy chủ). GitHub có thể ghi lại địa chỉ IP của khách truy cập vì mục đích bảo mật.' },
+      { h: 'Dữ liệu được xử lý', p: 'Trang không đặt cookie, không tải tài nguyên bên thứ ba và không dùng công cụ phân tích hay theo dõi. Khi bạn truy cập, máy chủ của nhà cung cấp lưu trữ GitHub Pages xử lý dữ liệu kỹ thuật cần thiết để phục vụ trang: địa chỉ IP, ngày giờ, URL được yêu cầu, trang dẫn nguồn (referrer) và chuỗi định danh trình duyệt (user agent) (nhật ký máy chủ). GitHub có thể ghi lại địa chỉ IP của khách truy cập vì mục đích bảo mật.' },
       { h: 'Mục đích và cơ sở pháp lý', p: 'Nhật ký máy chủ được xử lý để cung cấp và bảo mật trang, dựa trên lợi ích hợp pháp (GDPR Điều 6(1)(f)).' },
       { h: 'Thời gian lưu trữ', p: 'FoodScope Lab không truy cập được nhật ký máy chủ và không lưu dữ liệu khách truy cập. Nhật ký do GitHub tạo được lưu theo chính sách riêng của GitHub, mô tả trong Tuyên bố quyền riêng tư chung của GitHub.' },
       { h: 'Nhà cung cấp lưu trữ', p: 'Trang được lưu trữ trên GitHub Pages do GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Hoa Kỳ) vận hành. GitHub xử lý nhật ký máy chủ như mô tả trong tuyên bố quyền riêng tư của họ: {github-privacy}. Yêu cầu đính chính và liên hệ gửi qua {contact} cũng do GitHub xử lý và hiển thị công khai.' },
       { h: 'Lưu trong trình duyệt của bạn', p: 'Nếu bạn dùng nút đổi giao diện, lựa chọn được lưu trong localStorage của trình duyệt với khóa "foodscope-theme". Dữ liệu không rời khỏi thiết bị và bạn có thể xóa bất cứ lúc nào.' },
-      { h: 'Quyền của bạn', p: 'Bạn có quyền truy cập, chỉnh sửa, xóa, hạn chế xử lý, chuyển dữ liệu và phản đối (GDPR Điều 15–21), và quyền khiếu nại tới cơ quan giám sát bảo vệ dữ liệu. Hãy liên hệ qua {contact} để thực hiện các quyền này; nếu không muốn nêu yêu cầu cá nhân công khai, bạn có thể đề nghị chúng tôi một kênh riêng tại đó.' },
+      { h: 'Quyền của bạn', p: 'Bạn có quyền truy cập, chỉnh sửa, xóa, hạn chế xử lý, di chuyển dữ liệu và phản đối (GDPR Điều 15–21), và quyền khiếu nại tới cơ quan giám sát bảo vệ dữ liệu. Hãy liên hệ qua {contact} để thực hiện các quyền này; nếu không muốn nêu yêu cầu cá nhân công khai, bạn có thể đề nghị chúng tôi một kênh riêng tại đó.' },
     ],
   },
   disclaimer: {
@@ -778,7 +778,7 @@ const vi: Dict = {
   disclaimerShort: 'Hồ sơ dinh dưỡng tham khảo, không phải lời khuyên y tế.',
   sourceLabel: 'Nguồn',
   retrieved: 'truy cập',
-  englishSource: 'Văn bản nguồn bằng tiếng Anh',
+  englishSource: 'Tên nguồn giữ nguyên tiếng Anh',
   layout: {
     ogImageAlt: 'Logo FoodScope Lab: kính lúp đặt trên hình con cá, nền xanh mòng két',
     datasetCsv: 'Bộ dữ liệu FoodScope (CSV)',
@@ -807,4 +807,9 @@ export function fishName(f: { name_en: string; name_vi: string }, lang: Lang): s
 
 export function countryName(c: { name_en: string; name_vi: string }, lang: Lang): string {
   return lang === 'vi' ? c.name_vi : c.name_en;
+}
+
+/** Picks the Vietnamese variant of a data field on /vi/ pages, the English source otherwise. */
+export function pick<T>(lang: Lang, en: T, vi: T): T {
+  return lang === 'vi' ? vi : en;
 }

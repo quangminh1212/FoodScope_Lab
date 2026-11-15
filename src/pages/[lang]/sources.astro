@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/base-layout.astro';
 import Num from '../../components/num.astro';
 import { fish, methodologyFile, safetyFile, speciesFile, MERCURY_MATCH } from '../../lib/data';
-import { fill, fishName, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { fill, fishName, langStaticPaths, localizePath, pick, t, type Lang } from '../../lib/i18n';
 import { DATA_RETRIEVED } from '../../config';
 import { fmtDate } from '../../lib/format';
 
@@ -39,7 +39,7 @@ const usedBy = (row: string) =>
                 <th scope="row"><a href={localizePath(lang, `/fish/${f.id}/`)}>{fishName(f, lang)}</a></th>
                 <td>
                   <a href={f.source.url} rel="external">{f.source.name}, {f.source.id}</a>
-                  <span class="sci" lang="en">{f.source.description}</span>
+                  <span class="sci" lang={enAttr} data-keep-en={enAttr && 'source-title'}>{f.source.description}</span>
                 </td>
               </tr>
             ))
@@ -59,7 +59,7 @@ const usedBy = (row: string) =>
           {
             safetyFile.mercury.map((m) => (
               <tr>
-                <th scope="row" lang="en"><a href={m.source_url} rel="external">{m.species_match}</a></th>
+                <th scope="row"><a href={m.source_url} rel="external">{pick(lang, m.species_match, m.species_match_vi)}</a></th>
                 <td class="num"><Num lang={lang} value={m.mean_ppm} compact /></td>
                 <td>{m.fda_epa_category ? d.hgCategory[m.fda_epa_category] : d.hgCategory.none}</td>
                 <td>{usedBy(m.species_match).map((f) => fishName(f, lang)).join(', ')}</td>
@@ -76,8 +76,13 @@ const usedBy = (row: string) =>
     {
       safetyFile.guidance.map((g) => (
         <article>
-          <h3 lang="en">{g.authority}</h3>
-          <p lang={enAttr}>{g.summary}</p>
+          <h3>{pick(lang, g.authority, g.authority_vi)}</h3>
+          {lang !== 'en' && (
+            <p class="meta-line">
+              <cite lang="en" data-keep-en="source-title">{g.authority}</cite>
+            </p>
+          )}
+          <p>{pick(lang, g.summary, g.summary_vi)}</p>
           <p><a href={g.url} rel="external">{g.url.replace(/^https?:\/\//, '')}</a></p>
         </article>
       ))
@@ -86,11 +91,14 @@ const usedBy = (row: string) =>
 
   <section aria-labelledby="ref-h" class="prose sources-list">
     <h2 id="ref-h">{s.references}</h2>
-    <ul lang={enAttr}>
+    <ul>
       {
         methodologyFile.reference_values.map((r) => (
           <li>
-            <strong>{r.name}:</strong> {r.value}. <a href={r.url} rel="external">{r.source}</a>
+            <strong>{pick(lang, r.name, r.name_vi)}:</strong> {pick(lang, r.value, r.value_vi)}.{' '}
+            <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
+              {r.source}
+            </a>
           </li>
         ))
       }
@@ -99,11 +107,11 @@ const usedBy = (row: string) =>
 
   <section aria-labelledby="cav-h" class="prose">
     <h2 id="cav-h">{s.caveats}</h2>
-    <ul lang={enAttr}>{speciesFile.caveats.map((c) => <li>{c}</li>)}</ul>
+    <ul>{pick(lang, speciesFile.caveats, speciesFile.caveats_vi).map((c) => <li>{c}</li>)}</ul>
   </section>
 
   <section aria-labelledby="sus-h" class="prose">
     <h2 id="sus-h">{s.sustainability}</h2>
-    <ul lang={enAttr}>{safetyFile.sustainability_notes.map((c) => <li>{c}</li>)}</ul>
+    <ul>{pick(lang, safetyFile.sustainability_notes, safetyFile.sustainability_notes_vi).map((c) => <li>{c}</li>)}</ul>
   </section>
 </BaseLayout>

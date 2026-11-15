@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CSP_DIRECTIVES, CSP_META, resolveSiteEnv } from '../src/site-env.mjs';
+import { checkViLang } from './check-vi-lang.mjs';
 
 const { siteUrl, base } = resolveSiteEnv(process.env);
 const siteOrigin = new URL(siteUrl).origin;
@@ -227,6 +228,11 @@ checkLinks('manifest.webmanifest', pageUrl('manifest.webmanifest'), [
   manifest.scope,
   ...manifest.icons.map((i) => i.src),
 ]);
+
+// /vi/ pages: no untranslated lang="en" text unless marked data-keep-en.
+const viLang = checkViLang(dist);
+if (viLang.pages === 0) errors.push('no HTML pages under dist/vi/');
+errors.push(...viLang.errors);
 
 const big = all.filter((f) => statSync(f).size > 10 * 1024 * 1024);
 for (const f of big) errors.push(`file over 10 MB: ${relative(dist, f)}`);
