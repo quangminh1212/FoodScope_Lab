@@ -148,6 +148,10 @@ The defaults in `src/site-env.mjs` build for the project site
 | `FOODSCOPE_CONTACT_URL` | `https://github.com/quangminh1212/FoodScope_Lab/issues` | Public corrections/contact page |
 | `FOODSCOPE_PRODUCTION` | unset | `1` turns on the release gate |
 
+On Windows, run local production builds from PowerShell, or set
+`MSYS_NO_PATHCONV=1` in Git Bash: MSYS rewrites `FOODSCOPE_BASE=/FoodScope_Lab`
+to a Windows path, which the build now rejects.
+
 `.github/workflows/deploy-pages.yml` runs on every push to `main` (and on
 demand): `npm ci`, `check`, `test`, `FOODSCOPE_PRODUCTION=1 npm run build`,
 `verify-dist`, `verify-production`, then uploads `dist/` with
