@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/base-layout.astro';
 import { methodologyFile } from '../../lib/data';
 import { renderMarkdown } from '../../lib/markdown';
-import { langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { langStaticPaths, localizePath, pick, t, type Lang } from '../../lib/i18n';
 import { LAST_MODIFIED, SCORE_VERSION, absUrl } from '../../config';
 import ContactText from '../../components/contact-text.astro';
 import { fmtDate } from '../../lib/format';
@@ -11,8 +11,13 @@ export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const m = d.methodology;
-const specHtml = renderMarkdown(methodologyFile.score_method_markdown, { headingShift: 1, dropFirstH1: true, idPrefix: 'spec-' });
+const specHtml = renderMarkdown(pick(lang, methodologyFile.score_method_markdown, methodologyFile.score_method_markdown_vi), {
+  headingShift: 1,
+  dropFirstH1: true,
+  idPrefix: 'spec-',
+});
 const enAttr = lang === 'en' ? undefined : 'en';
+const pseudocode = pick(lang, methodologyFile.score_pseudocode, methodologyFile.score_pseudocode_vi);
 
 const gradeBands = [
   { g: 'A', cond: 'S ≥ 32' },
@@ -88,12 +93,12 @@ const jsonLd = [
   <section aria-labelledby="spec-h" class="prose">
     <h2 id="spec-h">{m.fullSpec}</h2>
     {lang !== 'en' && <p class="meta-line">{m.fullSpecNote}</p>}
-    <div lang={enAttr} set:html={specHtml} />
+    <div set:html={specHtml} />
   </section>
 
   <section aria-labelledby="code-h">
     <h2 id="code-h">{m.pseudocode}</h2>
-    <pre tabindex="0" aria-labelledby="code-h" lang="en"><code>{methodologyFile.score_pseudocode}</code></pre>
+    <pre tabindex="0" aria-labelledby="code-h" translate="no"><code>{pseudocode}</code></pre>
   </section>
 
   <section aria-labelledby="ref-h">
@@ -102,13 +107,17 @@ const jsonLd = [
       <table>
         <caption id="ref-cap">{m.refCaption}</caption>
         <thead><tr><th scope="col">{m.refName}</th><th scope="col">{m.refValue}</th><th scope="col">{m.refSource}</th></tr></thead>
-        <tbody lang={enAttr}>
+        <tbody>
           {
             methodologyFile.reference_values.map((r) => (
               <tr>
-                <th scope="row">{r.name}</th>
-                <td>{r.value}</td>
-                <td><a href={r.url} rel="external">{r.source}</a></td>
+                <th scope="row">{pick(lang, r.name, r.name_vi)}</th>
+                <td>{pick(lang, r.value, r.value_vi)}</td>
+                <td>
+                  <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
+                    {r.source}
+                  </a>
+                </td>
               </tr>
             ))
           }

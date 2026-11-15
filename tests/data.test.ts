@@ -87,3 +87,36 @@ describe('exports and rendering', () => {
     expect(keys(ui.vi)).toEqual(keys(ui.en));
   });
 });
+
+describe('Vietnamese translations of source passages', () => {
+  it('exist for every rendered English passage and are not English copies', async () => {
+    const { safetyFile } = await import('../src/lib/data');
+    const pairs: [string, string][] = [];
+    for (const s of speciesFile.species) {
+      pairs.push([s.form, s.form_vi]);
+      if (s.notes) pairs.push([s.notes, s.notes_vi]);
+    }
+    speciesFile.caveats.forEach((c, i) => pairs.push([c, speciesFile.caveats_vi[i] ?? '']));
+    for (const c of countries) {
+      pairs.push([c.national_fish_advice.summary, c.national_fish_advice.summary_vi]);
+      pairs.push([c.labeling_rules, c.labeling_rules_vi]);
+      expect(c.commonly_retailed_species_vi).toHaveLength(c.commonly_retailed_species.length);
+    }
+    for (const m of safetyFile.mercury) pairs.push([m.species_match, m.species_match_vi]);
+    for (const g of safetyFile.guidance) pairs.push([g.summary, g.summary_vi]);
+    safetyFile.sustainability_notes.forEach((n, i) => pairs.push([n, safetyFile.sustainability_notes_vi[i] ?? '']));
+    for (const r of methodologyFile.reference_values) pairs.push([r.name, r.name_vi]);
+    pairs.push([methodologyFile.score_method_markdown, methodologyFile.score_method_markdown_vi]);
+    for (const [en, vi] of pairs) {
+      expect(vi, en).toBeTruthy();
+      expect(vi, en).not.toBe(en);
+    }
+  });
+
+  it('Vietnamese spec markdown renders like the English one', () => {
+    const html = renderMarkdown(methodologyFile.score_method_markdown_vi, { headingShift: 1, dropFirstH1: true });
+    expect(html).not.toMatch(/<h1/);
+    expect(html).toContain('<table');
+    expect(html).not.toContain('**');
+  });
+});

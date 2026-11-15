@@ -1,7 +1,7 @@
 ---
 import Num from './num.astro';
 import type { FishRecord } from '../lib/data';
-import { fill, t, type Lang } from '../lib/i18n';
+import { fill, pick, t, type Lang } from '../lib/i18n';
 import { DATA_RETRIEVED } from '../config';
 import { fmtDate } from '../lib/format';
 
@@ -91,7 +91,7 @@ const isTableRow = m.source_url !== ADVICE_URL;
   }
   <dt>{d.fishDetail.mercuryRow}</dt>
   <dd>
-    <span lang="en">{m.species_match}</span>
+    <span>{pick(lang, m.species_match, m.species_match_vi)}</span>
     <br />
     <a href={m.source_url} rel="external">{isTableRow ? d.fishDetail.hgTableLink : d.fishDetail.adviceLink}</a>
   </dd>

@@ -24,7 +24,7 @@ Paths below are relative to the base path (`/FoodScope_Lab` on GitHub Pages).
 | `/fish/<id>/` | Nutrition label, score breakdown, mercury panel, sources (27 pages) |
 | `/compare/` | Side-by-side comparison of up to four fish (`?fish=a,b,c`) |
 | `/countries/` and `/countries/<code>/` | Retail species, labelling rules and national advice per country |
-| `/methodology/` | Full score specification, pseudocode, reference values, standards checklist |
+| `/methodology/` | Full score specification, pseudocode, reference values |
 | `/sources/` | Bibliography: composition records, FDA mercury rows, advice, caveats |
 | `/data/` | CSV and JSON downloads (CC BY 4.0), citation, field notes |
 | `/about/`, `/privacy/`, `/disclaimer/` | Independence, corrections, changelog, privacy notice, disclaimer |
@@ -38,6 +38,11 @@ Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
 - Astro 5 static output, TypeScript (strict), zod for data validation, Vitest.
 - `src/data/*.json`: source datasets (species composition, mercury and advice,
   country rules, methodology). Validated by `src/lib/schema.ts` at build time.
+  Every English source passage shown on a page has a Vietnamese counterpart in
+  a sibling `*_vi` field (for example `notes_vi`, `summary_vi`,
+  `score_method_markdown_vi`); `/vi/` pages render it via `pick()` in
+  `src/lib/i18n.ts`. Numeric fields are shared. Source titles and citations stay
+  in English and carry `lang="en" data-keep-en="source-title"`.
 - `src/lib/score.ts`: the FoodScope Score. `src/lib/data.ts` joins datasets.
 - `src/lib/i18n.ts`: English and Vietnamese UI strings.
 - `src/pages/[lang]/…`: localized pages. `src/components/`: shared components.
@@ -48,6 +53,9 @@ Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
 - `public/`: favicon, generated PNG icons, web manifest (relative URLs),
   `_headers`, `_redirects`, `.nojekyll`.
 - `scripts/generate-icons.mjs`: regenerates PNG icons and the OG image (pure Node).
+- `scripts/check-vi-lang.mjs`: fails when a page under `dist/vi/` has a
+  `lang="en"` element without `data-keep-en` (run by `verify-dist` and
+  `tests/vi-lang.test.ts`).
 - `scripts/verify-dist.mjs`: post-build checks (pages present, no inline
   script/style, one `h1`, canonical, valid JSON-LD, no duplicate ids, CSP
   `<meta>` matching `_headers`, and every internal `href`/`src`/refresh/JSON-LD/
@@ -102,8 +110,6 @@ Requires Node 20 or newer (tested with Node 24).
   (repeated as `<meta>` tags where headers are unavailable, see Deployment),
   no cookies, no analytics, GDPR-style privacy notice.
 - Data: open formats (CSV with UTF-8 BOM, JSON), CC BY 4.0, explicit citation.
-
-The full checklist is published on the methodology page.
 
 ## Deployment
 

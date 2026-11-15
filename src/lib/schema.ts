@@ -25,6 +25,7 @@ export const speciesSchema = z
     name_vi: z.string().min(1),
     scientific_name: z.string().min(1),
     form: z.string().min(1),
+    form_vi: z.string().min(1),
     production: z.enum(['farmed', 'wild', 'mixed']),
     water_type: z.enum(['marine', 'freshwater', 'diadromous']),
     per_100g: per100gSchema,
@@ -37,6 +38,7 @@ export const speciesSchema = z
       })
       .strict(),
     notes: z.string(),
+    notes_vi: z.string(),
   })
   .strict();
 
@@ -44,12 +46,16 @@ export const speciesFileSchema = z
   .object({
     species: z.array(speciesSchema).min(1),
     caveats: z.array(z.string()),
+    caveats_vi: z.array(z.string()),
   })
-  .strict();
+  .strict()
+  .refine((f) => f.caveats_vi.length === f.caveats.length, 'caveats_vi must match caveats')
+  .refine((f) => f.species.every((s) => (s.notes === '') === (s.notes_vi === '')), 'notes_vi must be present when notes is');
 
 export const mercurySchema = z
   .object({
     species_match: z.string().min(1),
+    species_match_vi: z.string().min(1),
     mean_ppm: z.number().finite().nonnegative().nullable(),
     fda_epa_category: z.enum(['best-choice', 'good-choice', 'choices-to-avoid']).nullable(),
     source_url: z.string().url(),
@@ -57,7 +63,13 @@ export const mercurySchema = z
   .strict();
 
 export const guidanceSchema = z
-  .object({ authority: z.string().min(1), summary: z.string().min(1), url: z.string().url() })
+  .object({
+    authority: z.string().min(1),
+    authority_vi: z.string().min(1),
+    summary: z.string().min(1),
+    summary_vi: z.string().min(1),
+    url: z.string().url(),
+  })
   .strict();
 
 export const safetyFileSchema = z
@@ -65,8 +77,10 @@ export const safetyFileSchema = z
     mercury: z.array(mercurySchema).min(1),
     guidance: z.array(guidanceSchema),
     sustainability_notes: z.array(z.string()),
+    sustainability_notes_vi: z.array(z.string()),
   })
-  .strict();
+  .strict()
+  .refine((f) => f.sustainability_notes_vi.length === f.sustainability_notes.length, 'sustainability_notes_vi must match');
 
 export const countrySchema = z
   .object({
@@ -75,23 +89,47 @@ export const countrySchema = z
     name_vi: z.string().min(1),
     major_retailers: z.array(z.string()),
     commonly_retailed_species: z.array(z.string()),
-    national_composition_table: z.object({ name: z.string(), url: z.string().url() }).strict(),
+    commonly_retailed_species_vi: z.array(z.string().min(1)),
+    national_composition_table: z
+      .object({ name: z.string(), name_vi: z.string().min(1), url: z.string().url() })
+      .strict(),
     national_fish_advice: z
-      .object({ authority: z.string(), summary: z.string(), url: z.string().url() })
+      .object({
+        authority: z.string(),
+        authority_vi: z.string().min(1),
+        summary: z.string(),
+        summary_vi: z.string().min(1),
+        url: z.string().url(),
+      })
       .strict(),
     labeling_rules: z.string(),
+    labeling_rules_vi: z.string().min(1),
     sources: z.array(z.string().url()),
   })
-  .strict();
+  .strict()
+  .refine((c) => c.commonly_retailed_species_vi.length === c.commonly_retailed_species.length, {
+    message: 'commonly_retailed_species_vi must match commonly_retailed_species',
+  });
 
 export const countriesFileSchema = z.object({ countries: z.array(countrySchema).min(1) }).strict();
 
 export const methodologyFileSchema = z
   .object({
     score_method_markdown: z.string().min(1),
+    score_method_markdown_vi: z.string().min(1),
     score_pseudocode: z.string().min(1),
+    score_pseudocode_vi: z.string().min(1),
     reference_values: z.array(
-      z.object({ name: z.string(), value: z.string(), source: z.string(), url: z.string().url() }).strict(),
+      z
+        .object({
+          name: z.string(),
+          name_vi: z.string().min(1),
+          value: z.string(),
+          value_vi: z.string().min(1),
+          source: z.string(),
+          url: z.string().url(),
+        })
+        .strict(),
     ),
     web_standards_checklist: z.array(z.string()),
   })

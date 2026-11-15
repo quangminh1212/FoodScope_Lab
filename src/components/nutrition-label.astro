@@ -1,7 +1,7 @@
 ---
 import Num from './num.astro';
 import { UNVERIFIED_VALUES, type FishRecord } from '../lib/data';
-import { fill, t, type Lang } from '../lib/i18n';
+import { fill, pick, t, type Lang } from '../lib/i18n';
 import { fmtPercent } from '../lib/format';
 
 interface Props {
@@ -58,7 +58,7 @@ const energyPct = pct(p.energy_kj, RI.energy_kj);
 
 <div class="table-scroll" role="region" tabindex="0" aria-labelledby={`label-cap-${fish.id}`}>
   <table class="label-table">
-    <caption id={`label-cap-${fish.id}`}>{fill(d.fishDetail.labelCaption, { form: fish.form })}</caption>
+    <caption id={`label-cap-${fish.id}`}>{fill(d.fishDetail.labelCaption, { form: pick(lang, fish.form, fish.form_vi) })}</caption>
     <thead>
       <tr>
         <th scope="col">{d.fishDetail.labelTitle}</th>

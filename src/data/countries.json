@@ -27,16 +27,33 @@
         "Atlantic salmon (imported, cá hồi)",
         "Canned sardines in tomato sauce"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá tra (pangasius)",
+        "Cá basa",
+        "Cá rô phi / cá diêu hồng",
+        "Cá lóc",
+        "Cá chép",
+        "Cá bạc má / cá nục",
+        "Cá thu (cá thu vạch)",
+        "Cá cơm",
+        "Cá ngừ vằn / cá ngừ vây vàng (tươi và đóng hộp)",
+        "Cá hồi Đại Tây Dương (nhập khẩu)",
+        "Cá mòi đóng hộp sốt cà chua"
+      ],
       "national_composition_table": {
         "name": "Vietnamese Food Composition Table (Bảng thành phần thực phẩm Việt Nam), National Institute of Nutrition (Viện Dinh dưỡng), 2007. A full PDF copy is listed on FAO/INFOODS. I found no newer national edition.",
+        "name_vi": "Bảng thành phần thực phẩm Việt Nam (Vietnamese Food Composition Table), Viện Dinh dưỡng, 2007. Bản PDF đầy đủ được liệt kê trên FAO/INFOODS. Chúng tôi không tìm thấy ấn bản quốc gia nào mới hơn.",
         "url": "https://www.fao.org/infoods/infoods/tables-and-databases/asia/en/"
       },
       "national_fish_advice": {
         "authority": "National Institute of Nutrition (NIN) / Ministry of Health (food-based dietary guidelines '10 tips on proper nutrition, 2013–2020')",
+        "authority_vi": "Viện Dinh dưỡng Quốc gia (NIN) / Bộ Y tế (hướng dẫn chế độ ăn dựa trên thực phẩm “10 lời khuyên dinh dưỡng hợp lý, giai đoạn 2013–2020”)",
         "summary": "The guidelines advise eating protein from both plant and animal sources and specifically to 'increase the intake of shrimp, crab, fish and beans/peas'. I found no official Vietnamese guidance giving a number of fish meals per week, and no mercury advice for pregnant women. Report these as null rather than borrowing US or other foreign figures, which some local commercial health sites do.",
+        "summary_vi": "Hướng dẫn khuyến nghị phối hợp đạm thực vật và đạm động vật, và cụ thể là “tăng cường ăn tôm, cua, cá và các loại đậu đỗ”. Chúng tôi không tìm thấy hướng dẫn chính thức nào của Việt Nam nêu số bữa cá mỗi tuần, cũng như khuyến nghị về thủy ngân cho phụ nữ mang thai. Các mục này được ghi là null thay vì vay mượn số liệu của Hoa Kỳ hay nước khác, như một số trang thông tin sức khỏe thương mại trong nước vẫn làm.",
         "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/vietnam/en/"
       },
       "labeling_rules": "Labeling is set by Decree 43/2017/ND-CP as amended by Decree 111/2021/ND-CP. Nutrition content is set by MOH Circular 29/2023/TT-BYT (in force 15 Feb 2024; mandatory by 31 Dec 2025, and non-compliant labels banned from 1 Jan 2026). Five items are mandatory: energy (kcal), protein (g), carbohydrate (g), fat (g) and sodium (mg), stated per 100 g/100 ml or per serving. %DRV is optional, and nutrients below the Annex I thresholds may be left off. Caveat: Circular 30/2026/TT-BYT on the same topic took effect on 10 Jul 2026 and may replace 29/2023, so check which is current on vbpl.vn. Fresh, unpackaged fish is generally outside the rules for prepackaged foods.",
+      "labeling_rules_vi": "Việc ghi nhãn hàng hóa được quy định tại Nghị định 43/2017/NĐ-CP, được sửa đổi bởi Nghị định 111/2021/NĐ-CP. Nội dung ghi nhãn dinh dưỡng được quy định tại Thông tư 29/2023/TT-BYT của Bộ Y tế (có hiệu lực từ 15/02/2024; bắt buộc áp dụng chậm nhất ngày 31/12/2025 và cấm lưu hành nhãn không phù hợp từ 01/01/2026). Năm chỉ tiêu bắt buộc gồm: năng lượng (kcal), chất đạm (g), carbohydrat (g), chất béo (g) và natri (mg), tính trên 100 g/100 ml hoặc trên một khẩu phần. Tỷ lệ %DRV là không bắt buộc, và các chất dinh dưỡng thấp hơn ngưỡng tại Phụ lục I có thể không cần ghi. Lưu ý: Thông tư 30/2026/TT-BYT về cùng nội dung có hiệu lực từ ngày 10/07/2026 và có thể thay thế Thông tư 29/2023, vì vậy cần tra cứu văn bản đang có hiệu lực trên vbpl.vn. Cá tươi, không bao gói sẵn nhìn chung không thuộc phạm vi các quy định dành cho thực phẩm bao gói sẵn.",
       "sources": [
         "https://english.luatvietnam.vn/y-te/circular-29-2023-tt-byt-presentation-of-nutrition-facts-labels-286693-d1.html",
         "https://vanban.vcci.com.vn/thong-tu-292023tt-byt-huong-dan-noi-dung-cach-ghi-thanh-phan-dinh-duong-gia-tri-dinh-duong-tren-nhan-thuc-pham",
@@ -75,16 +92,34 @@
         "Mahi-mahi",
         "Canned sardines"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá hồi Đại Tây Dương (nuôi)",
+        "Cá hồi đỏ / cá hồi hồng / cá hồi bạc (tự nhiên, kể cả đóng hộp)",
+        "Cá ngừ đóng hộp (cá ngừ vằn loại “light”, cá ngừ vây dài loại “white”)",
+        "Cá minh thái Alaska (phi lê, cá tẩm bột dạng que, surimi)",
+        "Cá rô phi",
+        "Cá tuyết Đại Tây Dương / Thái Bình Dương",
+        "Cá nheo Mỹ",
+        "Cá tra (swai)",
+        "Cá hồi vân",
+        "Cá bơn lưỡi ngựa Thái Bình Dương",
+        "Cá dũa (mahi-mahi)",
+        "Cá mòi đóng hộp"
+      ],
       "national_composition_table": {
         "name": "USDA FoodData Central (Foundation Foods, SR Legacy, FNDDS), USDA Agricultural Research Service. Cite each value by its FDC ID.",
+        "name_vi": "USDA FoodData Central (Foundation Foods, SR Legacy, FNDDS), Cục Nghiên cứu Nông nghiệp thuộc Bộ Nông nghiệp Hoa Kỳ (USDA ARS). Mỗi giá trị được trích dẫn theo mã FDC ID tương ứng.",
         "url": "https://fdc.nal.usda.gov/"
       },
       "national_fish_advice": {
         "authority": "U.S. FDA and U.S. EPA (joint 'Advice about Eating Fish', 2017, revised 2019)",
+        "authority_vi": "Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ (FDA) và Cơ quan Bảo vệ Môi trường Hoa Kỳ (EPA) (khuyến nghị chung “Advice about Eating Fish”, 2017, sửa đổi năm 2019)",
         "summary": "This advice is for people who are or may become pregnant, are breastfeeding, and for children. It sorts about 62 fish types by mercury into 'Best Choices' (2–3 servings a week), 'Good Choices' (1 serving a week) and 'Choices to Avoid' (e.g., king mackerel, marlin, orange roughy, shark, swordfish, tilefish from the Gulf of Mexico, bigeye tuna). One adult serving is 4 oz (about 113 g); a child's serving runs from 1 oz at age 2 to 4 oz by age 11. 'Best Choices' fish make up almost 90% of the fish eaten in the US. The 2020–2025 Dietary Guidelines advise at least 8 oz of seafood a week for adults.",
+        "summary_vi": "Khuyến nghị này dành cho người đang hoặc có thể mang thai, người đang cho con bú và trẻ em. Khoảng 62 loại cá được phân theo mức thủy ngân thành ba nhóm: “Lựa chọn tốt nhất” (2–3 khẩu phần mỗi tuần), “Lựa chọn tốt” (1 khẩu phần mỗi tuần) và “Nên tránh” (ví dụ cá thu vua, cá cờ marlin, cá orange roughy, cá mập, cá kiếm, cá đầu vuông ở Vịnh Mexico, cá ngừ mắt to). Một khẩu phần của người lớn là 4 oz (khoảng 113 g); khẩu phần của trẻ em tăng từ 1 oz lúc 2 tuổi đến 4 oz khi 11 tuổi. Cá thuộc nhóm “Lựa chọn tốt nhất” chiếm gần 90% lượng cá tiêu thụ tại Hoa Kỳ. Hướng dẫn Chế độ ăn 2020–2025 khuyến nghị người lớn ăn ít nhất 8 oz thủy sản mỗi tuần.",
         "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
       },
       "labeling_rules": "Rules are in 21 CFR 101.9 (Nutrition Facts, 2016 format). Energy is shown as 'Calories' (kcal only). Values are per serving, based on the Reference Amounts Customarily Consumed (RACC, 21 CFR 101.12): fish without sauce about 85 g cooked / 110 g raw, and canned fish 55 g. Mandatory: calories, total fat, saturated fat, trans fat, cholesterol, sodium, total carbohydrate, dietary fiber, total sugars, added sugars, protein, vitamin D, calcium, iron and potassium, with %DV. Raw single-ingredient fish is exempt from the Nutrition Facts panel. Point-of-sale nutrition data for the 20 most frequently eaten raw fish is voluntary (21 CFR 101.45 and Appendix C to Part 101). Country-of-origin and wild/farmed labeling under USDA COOL (7 CFR Part 60) applies to fish and shellfish.",
+      "labeling_rules_vi": "Quy định nằm tại 21 CFR 101.9 (bảng Nutrition Facts, mẫu năm 2016). Năng lượng được ghi là “Calories” (chỉ dùng kcal). Giá trị tính theo khẩu phần, dựa trên Lượng tham chiếu thường tiêu thụ (RACC, 21 CFR 101.12): cá không kèm nước sốt khoảng 85 g đã nấu / 110 g sống, cá đóng hộp 55 g. Các chỉ tiêu bắt buộc: năng lượng, tổng chất béo, chất béo bão hòa, chất béo chuyển hóa, cholesterol, natri, tổng carbohydrat, chất xơ, tổng đường, đường bổ sung, protein, vitamin D, canxi, sắt và kali, kèm %DV. Cá sống đơn thành phần được miễn bảng Nutrition Facts. Thông tin dinh dưỡng tại điểm bán cho 20 loại cá sống được tiêu thụ phổ biến nhất là tự nguyện (21 CFR 101.45 và Phụ lục C của Phần 101). Quy định ghi nhãn xuất xứ và phương thức khai thác tự nhiên/nuôi trồng theo chương trình USDA COOL (7 CFR Phần 60) áp dụng cho cá và động vật có vỏ.",
       "sources": [
         "https://www.fda.gov/food/consumers/advice-about-eating-fish",
         "https://www.epa.gov/choose-fish-and-shellfish-wisely/epa-fda-advice-about-eating-fish-and-shellfish",
@@ -120,16 +155,34 @@
         "Okhotsk Atka mackerel (hokke)",
         "Canned tuna"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá hồi chum / cá hồi Đại Tây Dương / cá hồi vân biển (sake, saamon)",
+        "Cá ngừ vằn (katsuo)",
+        "Cá ngừ vây xanh / cá ngừ mắt to / cá ngừ vây vàng (maguro)",
+        "Cá cam Nhật Bản (buri, hamachi)",
+        "Cá thu Nhật (saba)",
+        "Cá sòng Nhật Bản (aji)",
+        "Cá mòi Nhật Bản (iwashi)",
+        "Cá thu đao (sanma)",
+        "Cá tuyết Thái Bình Dương (tara)",
+        "Cá tráp đỏ (madai)",
+        "Cá thu Atka Okhotsk (hokke)",
+        "Cá ngừ đóng hộp"
+      ],
       "national_composition_table": {
         "name": "Standard Tables of Food Composition in Japan 2020 (8th Revised Edition), MEXT (later supplemented by a 2023 enlarged edition)",
+        "name_vi": "Bảng thành phần thực phẩm tiêu chuẩn của Nhật Bản 2020 (Standard Tables of Food Composition in Japan, ấn bản sửa đổi lần thứ 8), Bộ Giáo dục, Văn hóa, Thể thao, Khoa học và Công nghệ Nhật Bản (MEXT); được bổ sung bằng ấn bản mở rộng năm 2023",
         "url": "https://www.mext.go.jp/a_menu/syokuhinseibun/mext_01110.html"
       },
       "national_fish_advice": {
         "authority": "Ministry of Health, Labour and Welfare (MHLW), 'Advice for pregnant women on fish consumption and mercury' (妊婦への魚介類の摂食と水銀に関する注意事項, 2003; revised 2005; Q&A revised 2010)",
+        "authority_vi": "Bộ Y tế, Lao động và Phúc lợi Nhật Bản (MHLW), “Lưu ý cho phụ nữ mang thai về việc ăn hải sản và thủy ngân” (妊婦への魚介類の摂食と水銀に関する注意事項, 2003; sửa đổi năm 2005; phần Hỏi–Đáp sửa đổi năm 2010)",
         "summary": "MHLW stresses that fish is nutritious and that pregnant women should not stop eating it. Instead they should avoid eating large amounts of a few high-mercury species, and the general public is not restricted. Species and limits as I understand the 2005 notice (the official PDF did not parse here, so check it before publishing): about 80 g once a week for swordfish, bluefin tuna, bigeye tuna and splendid alfonsino (kinmedai); about 80 g twice a week for species such as southern bluefin tuna and yellowback seabream; bottlenose dolphin about 80 g once every two months. Common fish such as skipjack, canned tuna, salmon, horse mackerel, sardine and saury carry no special restriction.",
+        "summary_vi": "MHLW nhấn mạnh rằng cá giàu dinh dưỡng và phụ nữ mang thai không nên ngừng ăn cá; thay vào đó, cần tránh ăn nhiều một số ít loài có hàm lượng thủy ngân cao, còn người dân nói chung không bị hạn chế. Các loài và giới hạn theo cách hiểu của chúng tôi về thông báo năm 2005 (bản PDF chính thức không trích xuất được văn bản, cần đối chiếu trước khi công bố): khoảng 80 g mỗi tuần một lần đối với cá kiếm, cá ngừ vây xanh, cá ngừ mắt to và cá kinmedai (splendid alfonsino); khoảng 80 g mỗi tuần hai lần đối với các loài như cá ngừ vây xanh phương Nam và cá tráp lưng vàng; cá heo mũi chai khoảng 80 g mỗi hai tháng một lần. Các loài cá thông dụng như cá ngừ vằn, cá ngừ đóng hộp, cá hồi, cá sòng, cá mòi và cá thu đao không có hạn chế đặc biệt.",
         "url": "https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/suigin/"
       },
       "labeling_rules": "Rules are in the Food Labeling Act and the Food Labeling Standards (Consumer Affairs Agency, 2015; nutrition labeling mandatory for prepackaged processed foods since April 2020). Mandatory: energy (kcal), protein, fat, carbohydrate, and sodium expressed as salt equivalent (食塩相当量, g). Values may be given per 100 g, per serving, per package or per other unit, with the unit stated. Saturated fat and dietary fiber are recommended; other nutrients are voluntary. Fresh fish (生鮮食品) needs no nutrition panel but must show name and origin (catch area or country), and 'thawed' (解凍) or 'farmed' (養殖) where these apply.",
+      "labeling_rules_vi": "Quy định nằm trong Luật Ghi nhãn Thực phẩm và Tiêu chuẩn Ghi nhãn Thực phẩm (Cơ quan Người tiêu dùng Nhật Bản, 2015; ghi nhãn dinh dưỡng bắt buộc đối với thực phẩm chế biến bao gói sẵn từ tháng 4/2020). Các chỉ tiêu bắt buộc: năng lượng (kcal), protein, chất béo, carbohydrat và natri quy đổi thành lượng muối tương đương (食塩相当量, g). Giá trị có thể tính trên 100 g, trên khẩu phần, trên bao gói hoặc trên đơn vị khác, với điều kiện ghi rõ đơn vị. Chất béo bão hòa và chất xơ được khuyến khích ghi; các chất dinh dưỡng khác là tự nguyện. Cá tươi sống (生鮮食品) không cần bảng dinh dưỡng nhưng phải ghi tên và xuất xứ (vùng đánh bắt hoặc quốc gia), cùng các cụm “đã rã đông” (解凍) hoặc “nuôi trồng” (養殖) khi áp dụng.",
       "sources": [
         "https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/suigin/",
         "https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/qa/051102-1.html",
@@ -164,16 +217,33 @@
         "Atlantic salmon (imported)",
         "Canned tuna (skipjack)"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá thu Nhật (godeungeo)",
+        "Cá hố (galchi)",
+        "Cá đù vàng (jogi, gulbi)",
+        "Cá minh thái Alaska (myeongtae, đông lạnh và khô)",
+        "Cá tuyết Thái Bình Dương (daegu)",
+        "Cá thu đao (kkongchi)",
+        "Cá cơm Nhật Bản (myeolchi, khô)",
+        "Cá bơn vỉ (gwangeo)",
+        "Cá mú đá Hàn Quốc (ureok)",
+        "Cá hồi Đại Tây Dương (nhập khẩu)",
+        "Cá ngừ đóng hộp (cá ngừ vằn)"
+      ],
       "national_composition_table": {
         "name": "Korean Food Composition Table / Database (국가표준식품성분표), Rural Development Administration (RDA), National Institute of Agricultural Sciences. Revised about every 5 years and updated online each year since 2019; Korea's FAO/INFOODS data centre.",
+        "name_vi": "Bảng/Cơ sở dữ liệu thành phần thực phẩm Hàn Quốc (국가표준식품성분표), Cục Phát triển Nông thôn (RDA), Viện Khoa học Nông nghiệp Quốc gia. Được sửa đổi khoảng 5 năm một lần và cập nhật trực tuyến hằng năm từ 2019; là trung tâm dữ liệu FAO/INFOODS của Hàn Quốc.",
         "url": "https://koreanfood.rda.go.kr/eng/fctFoodSrchEng/main"
       },
       "national_fish_advice": {
         "authority": "Ministry of Food and Drug Safety (MFDS)",
+        "authority_vi": "Bộ An toàn Thực phẩm và Dược phẩm Hàn Quốc (MFDS)",
         "summary": "MFDS advice for women who are pregnant, breastfeeding or of childbearing age is to limit large predatory deep-sea fish (e.g., fresh tuna, billfish/swordfish, shark) to about 100 g or less a week, which the press equated to one small can of tuna. MFDS also promotes oily 'blue-backed' fish such as mackerel as a good protein source in pregnancy. MFDS reports that average blood mercury in Koreans is about 28% of the tolerable weekly intake and falling. The guidance is dated around 2014 (a 2017 MFDS update is cited elsewhere), so check the exact current limits for general fish and canned tuna on mfds.go.kr; I could not confirm them here.",
+        "summary_vi": "MFDS khuyến nghị phụ nữ mang thai, cho con bú hoặc trong độ tuổi sinh đẻ hạn chế các loài cá săn mồi lớn ở biển sâu (ví dụ cá ngừ tươi, cá cờ/cá kiếm, cá mập) ở mức khoảng 100 g trở xuống mỗi tuần, tương đương một hộp cá ngừ nhỏ theo cách quy đổi của báo chí. MFDS cũng khuyến khích ăn các loài cá béo “lưng xanh” như cá thu như một nguồn đạm tốt trong thai kỳ. Theo MFDS, nồng độ thủy ngân trung bình trong máu của người Hàn Quốc vào khoảng 28% lượng ăn vào hằng tuần chấp nhận được và đang giảm. Hướng dẫn này có từ khoảng năm 2014 (một số nguồn trích dẫn bản cập nhật năm 2017 của MFDS), vì vậy cần kiểm tra giới hạn hiện hành đối với cá nói chung và cá ngừ đóng hộp trên mfds.go.kr; chúng tôi chưa xác nhận được các giới hạn này.",
         "url": "https://www.mfds.go.kr/brd/m_100/view.do?seq=24909"
       },
       "labeling_rules": "Rules are in the MFDS Food Labeling Standard (식품등의 표시기준), under the Act on Labeling and Advertising of Foods. Nine nutrients are mandatory: energy (kcal), carbohydrate, sugars, protein, fat, saturated fat, trans fat, cholesterol and sodium, with % of daily reference values. Values are per total contents, per unit/serving, or per 100 g/100 ml. Nutrition labeling covers most processed foods (259 categories), and the April 2025 amendment widened its scope. Notice 2025-60, due to take effect 1 Jan 2028, revises the serving and reference-amount terms. Fresh fish has no nutrition panel but country-of-origin labeling is mandatory.",
+      "labeling_rules_vi": "Quy định nằm trong Tiêu chuẩn Ghi nhãn Thực phẩm của MFDS (식품등의 표시기준), theo Luật về Ghi nhãn và Quảng cáo Thực phẩm. Chín chỉ tiêu dinh dưỡng bắt buộc: năng lượng (kcal), carbohydrat, đường, protein, chất béo, chất béo bão hòa, chất béo chuyển hóa, cholesterol và natri, kèm % giá trị tham chiếu hằng ngày. Giá trị tính trên toàn bộ sản phẩm, trên đơn vị/khẩu phần hoặc trên 100 g/100 ml. Ghi nhãn dinh dưỡng áp dụng cho phần lớn thực phẩm chế biến (259 nhóm), và bản sửa đổi tháng 4/2025 đã mở rộng phạm vi áp dụng. Thông báo 2025-60, dự kiến có hiệu lực từ 01/01/2028, sửa đổi các thuật ngữ về khẩu phần và lượng tham chiếu. Cá tươi không có bảng dinh dưỡng nhưng bắt buộc ghi nhãn xuất xứ.",
       "sources": [
         "https://mfds.go.kr/mfds/eng/html/sub01/MFDS-DE01-10-05-L0001.jsp",
         "https://www.mfds.go.kr/brd/m_100/view.do?seq=24909",
@@ -212,16 +282,34 @@
         "Kippers / herring",
         "Canned sardines and pilchards"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá tuyết Đại Tây Dương",
+        "Cá tuyết chấm đen (haddock)",
+        "Cá hồi Đại Tây Dương (nuôi, kể cả hun khói)",
+        "Cá ngừ đóng hộp (cá ngừ vằn, cá ngừ vây vàng)",
+        "Cá thu Đại Tây Dương (kể cả hun khói)",
+        "Cá minh thái Alaska (cá tẩm bột dạng que)",
+        "Cá bơn sao (plaice)",
+        "Cá vược châu Âu",
+        "Cá tráp vàng",
+        "Cá hồi vân",
+        "Cá trích hun khói (kipper) / cá trích",
+        "Cá mòi và cá mòi lớn (pilchard) đóng hộp"
+      ],
       "national_composition_table": {
         "name": "McCance and Widdowson's 'Composition of Foods Integrated Dataset' (CoFID), Office for Health Improvement and Disparities / Public Health England",
+        "name_vi": "Bộ dữ liệu tích hợp về thành phần thực phẩm McCance and Widdowson (Composition of Foods Integrated Dataset, CoFID), Văn phòng Cải thiện Sức khỏe và Giảm Chênh lệch (OHID) / Cơ quan Y tế Công cộng Anh (PHE)",
         "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid"
       },
       "national_fish_advice": {
         "authority": "NHS (Department of Health and Social Care), based on SACN/COT advice",
+        "authority_vi": "Dịch vụ Y tế Quốc gia Anh (NHS) (Bộ Y tế và Chăm sóc Xã hội), dựa trên khuyến nghị của Ủy ban Tư vấn Khoa học về Dinh dưỡng (SACN) và Ủy ban Độc chất học (COT)",
         "summary": "Adults should eat at least 2 portions of fish a week (about 140 g each), with 1 oily. Women who may become pregnant, are pregnant or breastfeeding, and girls should have no more than 2 portions of oily fish a week; sea bream, sea bass, turbot, halibut, rock salmon and crab count towards that limit. Fresh tuna does not count as oily fish. In pregnancy, eat no more than 4 medium cans or 2 fresh steaks of tuna a week, and avoid shark, swordfish and marlin.",
+        "summary_vi": "Người trưởng thành nên ăn ít nhất 2 khẩu phần cá mỗi tuần (khoảng 140 g mỗi khẩu phần), trong đó có 1 khẩu phần cá béo. Phụ nữ có thể mang thai, đang mang thai hoặc cho con bú và trẻ em gái nên ăn không quá 2 khẩu phần cá béo mỗi tuần; cá tráp biển, cá vược biển, cá bơn turbot, cá bơn lưỡi ngựa, cá mập gai (rock salmon) và cua được tính vào giới hạn này. Cá ngừ tươi không được tính là cá béo. Trong thai kỳ, chỉ ăn tối đa 4 hộp cá ngừ cỡ vừa hoặc 2 miếng cá ngừ tươi mỗi tuần, và tránh cá mập, cá kiếm và cá cờ marlin.",
         "url": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/"
       },
       "labeling_rules": "Retained Regulation (EU) No 1169/2011 applies as assimilated law, via the Food Information Regulations 2014 in England. The mandatory back-of-pack declaration is per 100 g/100 ml: energy (kJ and kcal), fat, saturates, carbohydrate, sugars, protein and salt. Per-portion values and %RI (reference intake: 8400 kJ/2000 kcal) are optional. The colour-coded front-of-pack scheme (DHSC/FSA 2013 guidance) is voluntary. Unprocessed single-ingredient fish is exempt (Annex V). Fishery products must also show the commercial name, scientific name, production method (caught or farmed), catch area and fishing gear, under retained Reg. (EU) 1379/2013.",
+      "labeling_rules_vi": "Quy định (EU) số 1169/2011 tiếp tục áp dụng dưới dạng luật được tiếp nhận (assimilated law), thông qua Quy định về Thông tin Thực phẩm 2014 (Food Information Regulations 2014) tại Anh. Bảng công bố dinh dưỡng bắt buộc ở mặt sau bao bì tính trên 100 g/100 ml: năng lượng (kJ và kcal), chất béo, chất béo bão hòa, carbohydrat, đường, protein và muối. Giá trị theo khẩu phần và %RI (lượng tham chiếu: 8400 kJ/2000 kcal) là tùy chọn. Hệ thống nhãn mặt trước theo mã màu (hướng dẫn DHSC/FSA năm 2013) là tự nguyện. Cá đơn thành phần chưa chế biến được miễn (Phụ lục V). Sản phẩm thủy sản còn phải ghi tên thương mại, tên khoa học, phương thức sản xuất (đánh bắt hay nuôi trồng), vùng đánh bắt và ngư cụ, theo Quy định (EU) 1379/2013 được tiếp nhận.",
       "sources": [
         "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
         "https://www.nhs.uk/start-for-life/pregnancy/healthy-eating-in-pregnancy/",
@@ -255,16 +343,33 @@
         "Redfish (Rotbarsch)",
         "Sprats (Sprotten)"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá minh thái Alaska (Alaska-Seelachs, kể cả cá tẩm bột dạng que)",
+        "Cá hồi Đại Tây Dương (Lachs, kể cả hun khói)",
+        "Cá ngừ đóng hộp (Thunfisch)",
+        "Cá trích Đại Tây Dương (Hering: Matjes, Bismarck, Rollmops)",
+        "Cá tra (pangasius)",
+        "Cá tuyết đen (Seelachs)",
+        "Cá tuyết Đại Tây Dương (Kabeljau)",
+        "Cá hồi vân (Forelle)",
+        "Cá thu Đại Tây Dương (Makrele hun khói)",
+        "Cá hồng biển sâu (Rotbarsch)",
+        "Cá trích cơm (Sprotten)"
+      ],
       "national_composition_table": {
         "name": "Bundeslebensmittelschlüssel (BLS) 4.0, German Nutrient Database, Max Rubner-Institut (MRI). Free to use since its December 2025 release.",
+        "name_vi": "Bundeslebensmittelschlüssel (BLS) 4.0, Cơ sở dữ liệu dinh dưỡng Đức, Viện Max Rubner (MRI). Được sử dụng miễn phí kể từ bản phát hành tháng 12/2025.",
         "url": "https://www.blsdb.de/"
       },
       "national_fish_advice": {
         "authority": "Deutsche Gesellschaft für Ernährung (DGE) for intake frequency; Bundesinstitut für Risikobewertung (BfR) for pregnancy and contaminants",
+        "authority_vi": "Hội Dinh dưỡng Đức (DGE) về tần suất ăn; Viện Đánh giá Rủi ro Liên bang Đức (BfR) về thai kỳ và chất ô nhiễm",
         "summary": "DGE recommends eating fish 1–2 times a week, including fatty sea fish such as salmon, mackerel or herring for EPA and DHA (about 250 mg EPA+DHA a day). Pregnant and breastfeeding women should keep eating fish, but the BfR advises limiting or avoiding large predatory species with high methylmercury levels, such as tuna, swordfish, shark, marlin and pike.",
+        "summary_vi": "DGE khuyến nghị ăn cá 1–2 lần mỗi tuần, trong đó có cá biển béo như cá hồi, cá thu hoặc cá trích để cung cấp EPA và DHA (khoảng 250 mg EPA+DHA mỗi ngày). Phụ nữ mang thai và cho con bú nên tiếp tục ăn cá, nhưng BfR khuyến nghị hạn chế hoặc tránh các loài săn mồi lớn có hàm lượng methyl thủy ngân cao như cá ngừ, cá kiếm, cá mập, cá cờ marlin và cá chó (pike).",
         "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/"
       },
       "labeling_rules": "EU Regulation (EU) No 1169/2011 (LMIV) applies. The mandatory declaration is per 100 g/100 ml: energy (kJ and kcal), fat, saturates, carbohydrate, sugars, protein and salt. Per-portion values and %RI (8400 kJ/2000 kcal) are optional. Nutri-Score has been voluntary since Nov 2020. Unprocessed single-ingredient fish is exempt from the nutrition declaration (Annex V). Fishery products must show the commercial and Latin names, production method, FAO catch area or country of farming, and gear category, under Reg. (EU) 1379/2013 Art. 35.",
+      "labeling_rules_vi": "Áp dụng Quy định (EU) số 1169/2011 (LMIV). Bảng công bố dinh dưỡng bắt buộc tính trên 100 g/100 ml: năng lượng (kJ và kcal), chất béo, chất béo bão hòa, carbohydrat, đường, protein và muối. Giá trị theo khẩu phần và %RI (8400 kJ/2000 kcal) là tùy chọn. Nutri-Score được áp dụng tự nguyện từ tháng 11/2020. Cá đơn thành phần chưa chế biến được miễn công bố dinh dưỡng (Phụ lục V). Sản phẩm thủy sản phải ghi tên thương mại và tên Latinh, phương thức sản xuất, vùng đánh bắt theo FAO hoặc quốc gia nuôi, và nhóm ngư cụ, theo Điều 35 Quy định (EU) 1379/2013.",
       "sources": [
         "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/",
         "https://www.bfr.bund.de/cm/343/fischverzehr-in-schwangerschaft-und-stillzeit-einige-fischarten-weisen-hohe-methylquecksilber-gehalte-auf.pdf",
@@ -299,16 +404,34 @@
         "Gilthead sea bream (dorade royale)",
         "Rainbow trout (truite)"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá hồi Đại Tây Dương (saumon, kể cả hun khói)",
+        "Cá tuyết Đại Tây Dương (cabillaud)",
+        "Cá ngừ đóng hộp (thon albacore/listao)",
+        "Cá tuyết đen (lieu noir)",
+        "Cá minh thái Alaska (colin d'Alaska)",
+        "Cá tuyết meluc châu Âu (merlu)",
+        "Cá mòi đóng hộp (sardines à l'huile)",
+        "Cá thu Đại Tây Dương (maquereau)",
+        "Cá bơn sole (sole)",
+        "Cá vược châu Âu (bar)",
+        "Cá tráp vàng (dorade royale)",
+        "Cá hồi vân (truite)"
+      ],
       "national_composition_table": {
         "name": "Ciqual: French food composition table (Table de composition nutritionnelle des aliments Ciqual), ANSES",
+        "name_vi": "Ciqual: bảng thành phần dinh dưỡng thực phẩm của Pháp (Table de composition nutritionnelle des aliments Ciqual), Cơ quan An toàn Thực phẩm, Môi trường và Lao động Pháp (ANSES)",
         "url": "https://ciqual.anses.fr/"
       },
       "national_fish_advice": {
         "authority": "ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail); Santé publique France (Manger Bouger)",
+        "authority_vi": "Cơ quan An toàn Thực phẩm, Môi trường và Lao động Pháp (ANSES – Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail); Cơ quan Y tế Công cộng Pháp (Santé publique France, chương trình Manger Bouger)",
         "summary": "Eat fish twice a week: one oily fish (salmon, sardine, mackerel, herring) and one other fish (e.g., coley, hake, cod, sole). Vary species and where you buy. Eat eel only as a rare exception. Pregnant or breastfeeding women and children under 3 should limit wild predatory fish (monkfish, sea bass, bonito, halibut, pike, sea bream, skate, tuna) and avoid swordfish, marlin, siki, shark and lamprey. Strongly bioaccumulating freshwater fish (eel, barbel, bream, carp, catfish): at most once every 2 months for vulnerable groups and twice a month for everyone else. The core basis is ANSES opinion 2012-SA-0202.",
+        "summary_vi": "Ăn cá hai lần mỗi tuần: một lần cá béo (cá hồi, cá mòi, cá thu, cá trích) và một lần cá khác (ví dụ cá tuyết đen, cá tuyết meluc, cá tuyết, cá bơn sole). Đa dạng loài cá và nơi mua. Chỉ ăn cá chình trong trường hợp rất hãn hữu. Phụ nữ mang thai hoặc cho con bú và trẻ em dưới 3 tuổi nên hạn chế các loài cá săn mồi tự nhiên (cá vây chân, cá vược biển, cá ngừ bonito, cá bơn lưỡi ngựa, cá chó, cá tráp biển, cá đuối, cá ngừ) và tránh cá kiếm, cá cờ marlin, cá mập siki, cá mập và cá mút đá. Với các loài cá nước ngọt tích lũy sinh học mạnh (cá chình, cá barbel, cá vền, cá chép, cá da trơn): nhóm dễ bị tổn thương ăn tối đa mỗi 2 tháng một lần, những người khác tối đa hai lần mỗi tháng. Cơ sở chính là ý kiến khoa học 2012-SA-0202 của ANSES.",
         "url": "https://www.anses.fr/fr/content/manger-du-poisson-pourquoi-comment"
       },
       "labeling_rules": "EU Regulation (EU) No 1169/2011 (INCO) applies. The mandatory declaration is per 100 g/100 ml: energy (kJ and kcal), fat, saturates, carbohydrate, sugars, protein and salt. Per-portion values and %RI are optional. Nutri-Score is a voluntary front-of-pack logo (2017 decree; revised algorithm in 2024 places oily fish more favourably). Unprocessed single-ingredient fish is exempt (Annex V). Fishery products must show the commercial and scientific names, production method, catch zone and gear, under Reg. (EU) 1379/2013.",
+      "labeling_rules_vi": "Áp dụng Quy định (EU) số 1169/2011 (INCO). Bảng công bố dinh dưỡng bắt buộc tính trên 100 g/100 ml: năng lượng (kJ và kcal), chất béo, chất béo bão hòa, carbohydrat, đường, protein và muối. Giá trị theo khẩu phần và %RI là tùy chọn. Nutri-Score là biểu tượng mặt trước bao bì tự nguyện (nghị định năm 2017; thuật toán sửa đổi năm 2024 xếp cá béo ở vị trí thuận lợi hơn). Cá đơn thành phần chưa chế biến được miễn (Phụ lục V). Sản phẩm thủy sản phải ghi tên thương mại và tên khoa học, phương thức sản xuất, vùng đánh bắt và ngư cụ, theo Quy định (EU) 1379/2013.",
       "sources": [
         "https://www.anses.fr/fr/content/manger-du-poisson-pourquoi-comment",
         "https://www.anses.fr/fr/content/poissons-et-produits-de-la-peche-synthese-des-recommandations-de-lagence",
@@ -342,16 +465,34 @@
         "Canned pink/red salmon",
         "Canned sardines"
       ],
+      "commonly_retailed_species_vi": [
+        "Cá hồi Đại Tây Dương (nuôi tại Tasmania)",
+        "Cá chẽm (barramundi)",
+        "Cá ngừ đóng hộp (cá ngừ vằn, cá ngừ vây vàng)",
+        "Cá basa / cá tra (nhập khẩu)",
+        "Cá hoki",
+        "Cá chai (flathead)",
+        "Cá hồng (snapper)",
+        "Cá mập gummy (“flake”)",
+        "Cá ling",
+        "Cá đục (whiting)",
+        "Cá hồi hồng/cá hồi đỏ đóng hộp",
+        "Cá mòi đóng hộp"
+      ],
       "national_composition_table": {
         "name": "Australian Food Composition Database (AFCD, formerly NUTTAB), Food Standards Australia New Zealand (FSANZ)",
+        "name_vi": "Cơ sở dữ liệu thành phần thực phẩm Úc (AFCD, trước đây là NUTTAB), Cơ quan Tiêu chuẩn Thực phẩm Úc – New Zealand (FSANZ)",
         "url": "https://afcd.foodstandards.gov.au/"
       },
       "national_fish_advice": {
         "authority": "Food Standards Australia New Zealand (FSANZ), mercury in fish advice (last reviewed Dec 2020; portion advice unchanged since 2011)",
+        "authority_vi": "Cơ quan Tiêu chuẩn Thực phẩm Úc – New Zealand (FSANZ), khuyến nghị về thủy ngân trong cá (rà soát lần cuối tháng 12/2020; khuyến nghị về khẩu phần không đổi từ năm 2011)",
         "summary": "Most fish is safe and recommended. The Australian Dietary Guidelines suggest 2–3 serves of fish a week. FSANZ's limits for pregnant women, women planning pregnancy and children up to 6 years (to verify against the Dec 2020 FSANZ brochure): shark (flake) or billfish (swordfish, broadbill, marlin) at most 1 serve per fortnight with no other fish that fortnight; orange roughy (deep-sea perch) or catfish at most 1 serve a week with no other fish that week. For the rest of the population, shark or billfish at most 1 serve a week with no other fish that week. A serve is 150 g for adults and 75 g for children.",
+        "summary_vi": "Phần lớn các loại cá đều an toàn và được khuyến khích ăn. Hướng dẫn Chế độ ăn của Úc đề xuất 2–3 suất cá mỗi tuần. Giới hạn của FSANZ cho phụ nữ mang thai, phụ nữ dự định mang thai và trẻ em đến 6 tuổi (cần đối chiếu với tờ thông tin FSANZ tháng 12/2020): cá mập (flake) hoặc cá mỏ dài (cá kiếm, broadbill, cá cờ marlin) tối đa 1 suất mỗi hai tuần và không ăn loại cá nào khác trong hai tuần đó; cá orange roughy (cá rô biển sâu) hoặc cá da trơn tối đa 1 suất mỗi tuần và không ăn loại cá nào khác trong tuần đó. Với những người còn lại, cá mập hoặc cá mỏ dài tối đa 1 suất mỗi tuần và không ăn loại cá nào khác trong tuần đó. Một suất là 150 g với người lớn và 75 g với trẻ em.",
         "url": "https://www.foodstandards.gov.au/consumer/chemicals/mercury"
       },
       "labeling_rules": "Rules are in the Australia New Zealand Food Standards Code, Standard 1.2.8 (Nutrition information requirements). The Nutrition Information Panel gives values per serving and per 100 g (or 100 ml): energy in kJ (kcal optional), protein, fat, saturated fat, carbohydrate, sugars and sodium, plus any nutrient that is the subject of a claim. The Health Star Rating is a voluntary front-of-pack scheme. Unpackaged fish and single-ingredient fish are exempt from the panel. The Country of Origin Food Labelling Information Standard 2016 applies, and fish sold unpackaged at retail must show country of origin.",
+      "labeling_rules_vi": "Quy định nằm trong Bộ Tiêu chuẩn Thực phẩm Úc – New Zealand, Tiêu chuẩn 1.2.8 (Yêu cầu về thông tin dinh dưỡng). Bảng Thông tin Dinh dưỡng ghi giá trị trên khẩu phần và trên 100 g (hoặc 100 ml): năng lượng bằng kJ (kcal là tùy chọn), protein, chất béo, chất béo bão hòa, carbohydrat, đường và natri, cùng mọi chất dinh dưỡng là đối tượng của một công bố (claim). Hệ thống xếp hạng sao sức khỏe (Health Star Rating) là chương trình mặt trước bao bì tự nguyện. Cá không bao gói và cá đơn thành phần được miễn bảng này. Áp dụng Tiêu chuẩn Thông tin Ghi nhãn Xuất xứ Thực phẩm 2016 (Country of Origin Food Labelling Information Standard 2016), và cá bán lẻ không bao gói phải ghi rõ quốc gia xuất xứ.",
       "sources": [
         "https://www.foodstandards.gov.au/consumer/chemicals/mercury",
         "https://www.foodstandards.gov.au/sites/default/files/consumer/chemicals/mercury/Documents/Mercury%20in%20Fish%20brochure%20Dec%202020%20Final.pdf",

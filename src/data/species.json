@@ -6,6 +6,7 @@
       "name_vi": "Cá hồi Đại Tây Dương (nuôi)",
       "scientific_name": "Salmo salar",
       "form": "raw",
+      "form_vi": "sống",
       "production": "farmed",
       "water_type": "diadromous",
       "per_100g": {
@@ -27,7 +28,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175167/nutrients",
         "description": "Fish, salmon, Atlantic, farmed, raw"
       },
-      "notes": "EPA 0.862 g + DHA 1.104 g."
+      "notes": "EPA 0.862 g + DHA 1.104 g.",
+      "notes_vi": "EPA 0,862 g + DHA 1,104 g."
     },
     {
       "id": "sockeye-salmon-wild",
@@ -35,6 +37,7 @@
       "name_vi": "Cá hồi đỏ (sockeye, tự nhiên)",
       "scientific_name": "Oncorhynchus nerka",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "diadromous",
       "per_100g": {
@@ -56,7 +59,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173691/nutrients",
         "description": "Fish, salmon, sockeye, raw"
       },
-      "notes": "EPA 0.251 g + DHA 0.471 g. The FDC entry has no scientific name, so the species name is the standard one for sockeye."
+      "notes": "EPA 0.251 g + DHA 0.471 g. The FDC entry has no scientific name, so the species name is the standard one for sockeye.",
+      "notes_vi": "EPA 0,251 g + DHA 0,471 g. Bản ghi FDC không có tên khoa học, vì vậy tên loài được ghi theo tên chuẩn của cá hồi đỏ (sockeye)."
     },
     {
       "id": "pink-salmon-wild",
@@ -64,6 +68,7 @@
       "name_vi": "Cá hồi hồng (tự nhiên)",
       "scientific_name": "Oncorhynchus gorbuscha",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "diadromous",
       "per_100g": {
@@ -85,7 +90,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175138/nutrients",
         "description": "Fish, salmon, pink, raw"
       },
-      "notes": "EPA 0.182 g + DHA 0.333 g."
+      "notes": "EPA 0.182 g + DHA 0.333 g.",
+      "notes_vi": "EPA 0,182 g + DHA 0,333 g."
     },
     {
       "id": "rainbow-trout-farmed",
@@ -93,6 +99,7 @@
       "name_vi": "Cá hồi vân / cá hồi cầu vồng (nuôi)",
       "scientific_name": "Oncorhynchus mykiss",
       "form": "raw",
+      "form_vi": "sống",
       "production": "farmed",
       "water_type": "freshwater",
       "per_100g": {
@@ -114,7 +121,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173717/nutrients",
         "description": "Fish, trout, rainbow, farmed, raw"
       },
-      "notes": "EPA 0.217 g + DHA 0.516 g. FDC lists the old name Salmo gairdneri; the current valid name is Oncorhynchus mykiss."
+      "notes": "EPA 0.217 g + DHA 0.516 g. FDC lists the old name Salmo gairdneri; the current valid name is Oncorhynchus mykiss.",
+      "notes_vi": "EPA 0,217 g + DHA 0,516 g. FDC ghi tên cũ Salmo gairdneri; tên hợp lệ hiện hành là Oncorhynchus mykiss."
     },
     {
       "id": "atlantic-cod",
@@ -122,6 +130,7 @@
       "name_vi": "Cá tuyết Đại Tây Dương",
       "scientific_name": "Gadus morhua",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -143,7 +152,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/171955/nutrients",
         "description": "Fish, cod, Atlantic, raw"
       },
-      "notes": "EPA 0.064 g + DHA 0.120 g."
+      "notes": "EPA 0.064 g + DHA 0.120 g.",
+      "notes_vi": "EPA 0,064 g + DHA 0,120 g."
     },
     {
       "id": "haddock",
@@ -151,6 +161,7 @@
       "name_vi": "Cá tuyết chấm đen (haddock)",
       "scientific_name": "Melanogrammus aeglefinus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -172,7 +183,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/171964/nutrients",
         "description": "Fish, haddock, raw"
       },
-      "notes": "EPA 0.042 g + DHA 0.089 g. Sodium of 213 mg is high for raw white fish; this is the value as published."
+      "notes": "EPA 0.042 g + DHA 0.089 g. Sodium of 213 mg is high for raw white fish; this is the value as published.",
+      "notes_vi": "EPA 0,042 g + DHA 0,089 g. Hàm lượng natri 213 mg là cao đối với cá thịt trắng sống; đây là giá trị đúng như nguồn công bố."
     },
     {
       "id": "alaska-pollock",
@@ -180,6 +192,7 @@
       "name_vi": "Cá minh thái Alaska",
       "scientific_name": "Gadus chalcogrammus (FDC: Theragra chalcogramma)",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -201,7 +214,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173725/nutrients",
         "description": "Fish, pollock, Alaska, raw"
       },
-      "notes": "EPA 0.075 g + DHA 0.160 g. This entry has no selenium, B12 or vitamin D values, so they are null. A separate entry, FDC 175130 ('raw (may contain additives to retain moisture)'), exists and was not used."
+      "notes": "EPA 0.075 g + DHA 0.160 g. This entry has no selenium, B12 or vitamin D values, so they are null. A separate entry, FDC 175130 ('raw (may contain additives to retain moisture)'), exists and was not used.",
+      "notes_vi": "EPA 0,075 g + DHA 0,160 g. Bản ghi này không có giá trị selen, B12 và vitamin D nên các trường đó để null. Có một bản ghi riêng, FDC 175130 (“sống (có thể chứa phụ gia giữ ẩm)”), nhưng không được sử dụng."
     },
     {
       "id": "tilapia",
@@ -209,6 +223,7 @@
       "name_vi": "Cá rô phi",
       "scientific_name": "Oreochromis spp.",
       "form": "raw",
+      "form_vi": "sống",
       "production": "farmed",
       "water_type": "freshwater",
       "per_100g": {
@@ -230,7 +245,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175176/nutrients",
         "description": "Fish, tilapia, raw"
       },
-      "notes": "EPA 0.005 g + DHA 0.086 g. The FDC entry gives no scientific name; Oreochromis spp. is inferred from the common name. The entry does not say farmed or wild, but retail tilapia is almost all farmed."
+      "notes": "EPA 0.005 g + DHA 0.086 g. The FDC entry gives no scientific name; Oreochromis spp. is inferred from the common name. The entry does not say farmed or wild, but retail tilapia is almost all farmed.",
+      "notes_vi": "EPA 0,005 g + DHA 0,086 g. Bản ghi FDC không nêu tên khoa học; Oreochromis spp. được suy ra từ tên thông thường. Bản ghi không nêu là cá nuôi hay tự nhiên, nhưng cá rô phi bán lẻ hầu như đều là cá nuôi."
     },
     {
       "id": "pangasius",
@@ -238,6 +254,7 @@
       "name_vi": "Cá tra (cá basa / swai)",
       "scientific_name": "Pangasianodon hypophthalmus",
       "form": "raw (flesh only, frozen and chilled retail fillets)",
+      "form_vi": "sống (chỉ phần thịt, phi lê bán lẻ đông lạnh và ướp lạnh)",
       "production": "farmed",
       "water_type": "freshwater",
       "per_100g": {
@@ -259,7 +276,8 @@
         "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
         "description": "Pangasius, flesh only, raw (6 samples, 6 products, frozen and chilled. Also known as Vietnamese river cobbler and basa)"
       },
-      "notes": "USDA has no generic SR Legacy or Foundation entry, only Branded ones. CoFID lists EPA as 'Tr' (trace) and DHA as 0.01 g/100 g, so the 10 mg per-100 g-food figure is DHA only and is rounded to 0.01 g. The CoFID per-100 g-fatty-acid sheet gives EPA 0.14 g and DHA 1.05 g per 100 g FA. Total fatty acids are about 1.13 g/100 g food (0.49 g SFA is 43.46% of FA), so the derived total is about 1.6 mg EPA + 11.9 mg DHA = 13 mg. The published 10 mg is kept. CoFID cites 'DH, Nutrient analysis of fish and fish products, 2013'. The Vietnam FCT 2007 has no cá tra/basa entry."
+      "notes": "USDA has no generic SR Legacy or Foundation entry, only Branded ones. CoFID lists EPA as 'Tr' (trace) and DHA as 0.01 g/100 g, so the 10 mg per-100 g-food figure is DHA only and is rounded to 0.01 g. The CoFID per-100 g-fatty-acid sheet gives EPA 0.14 g and DHA 1.05 g per 100 g FA. Total fatty acids are about 1.13 g/100 g food (0.49 g SFA is 43.46% of FA), so the derived total is about 1.6 mg EPA + 11.9 mg DHA = 13 mg. The published 10 mg is kept. CoFID cites 'DH, Nutrient analysis of fish and fish products, 2013'. The Vietnam FCT 2007 has no cá tra/basa entry.",
+      "notes_vi": "USDA không có bản ghi chung trong SR Legacy hoặc Foundation, chỉ có các bản ghi sản phẩm thương hiệu (Branded). CoFID ghi EPA là “Tr” (vết) và DHA là 0,01 g/100 g, nên con số 10 mg trên 100 g thực phẩm chỉ là DHA và đã được làm tròn thành 0,01 g. Bảng tính theo 100 g axit béo của CoFID cho EPA 0,14 g và DHA 1,05 g trên 100 g axit béo. Tổng axit béo khoảng 1,13 g/100 g thực phẩm (0,49 g SFA chiếm 43,46% tổng axit béo), nên tổng suy ra vào khoảng 1,6 mg EPA + 11,9 mg DHA = 13 mg. Giá trị công bố 10 mg được giữ nguyên. CoFID trích dẫn “DH, Nutrient analysis of fish and fish products, 2013”. Bảng thành phần thực phẩm Việt Nam 2007 không có mục cá tra/basa."
     },
     {
       "id": "channel-catfish-farmed",
@@ -267,6 +285,7 @@
       "name_vi": "Cá nheo Mỹ (nuôi)",
       "scientific_name": "Ictalurus punctatus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "farmed",
       "water_type": "freshwater",
       "per_100g": {
@@ -288,7 +307,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175165/nutrients",
         "description": "Fish, catfish, channel, farmed, raw"
       },
-      "notes": "EPA 0.017 g + DHA 0.057 g."
+      "notes": "EPA 0.017 g + DHA 0.057 g.",
+      "notes_vi": "EPA 0,017 g + DHA 0,057 g."
     },
     {
       "id": "common-carp",
@@ -296,6 +316,7 @@
       "name_vi": "Cá chép",
       "scientific_name": "Cyprinus carpio",
       "form": "raw",
+      "form_vi": "sống",
       "production": "mixed",
       "water_type": "freshwater",
       "per_100g": {
@@ -317,7 +338,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/171952/nutrients",
         "description": "Fish, carp, raw"
       },
-      "notes": "EPA 0.238 g + DHA 0.114 g. Production is not stated in the source. Vitamin D of 24.7 ug is unusually high for a lean freshwater fish; it is reported as published and should be checked before it drives a score. Selenium 12.6 ug is not analytical: derivation BFZN (\"Based on another form of the food or similar food\"), 0 data points."
+      "notes": "EPA 0.238 g + DHA 0.114 g. Production is not stated in the source. Vitamin D of 24.7 ug is unusually high for a lean freshwater fish; it is reported as published and should be checked before it drives a score. Selenium 12.6 ug is not analytical: derivation BFZN (\"Based on another form of the food or similar food\"), 0 data points.",
+      "notes_vi": "EPA 0,238 g + DHA 0,114 g. Nguồn không nêu phương thức sản xuất. Hàm lượng vitamin D 24,7 µg là cao bất thường đối với một loài cá nước ngọt ít béo; giá trị được giữ đúng như công bố và cần được kiểm tra trước khi dùng để chấm điểm. Giá trị selen 12,6 µg không phải số liệu phân tích: mã suy dẫn BFZN (“dựa trên một dạng khác của thực phẩm hoặc thực phẩm tương tự”), 0 điểm dữ liệu."
     },
     {
       "id": "atlantic-mackerel",
@@ -325,6 +347,7 @@
       "name_vi": "Cá thu Đại Tây Dương (cá saba)",
       "scientific_name": "Scomber scombrus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -346,7 +369,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175119/nutrients",
         "description": "Fish, mackerel, Atlantic, raw"
       },
-      "notes": "EPA 0.898 g + DHA 1.401 g."
+      "notes": "EPA 0.898 g + DHA 1.401 g.",
+      "notes_vi": "EPA 0,898 g + DHA 1,401 g."
     },
     {
       "id": "pacific-saury",
@@ -354,6 +378,7 @@
       "name_vi": "Cá thu đao",
       "scientific_name": "Cololabis saira",
       "form": "raw (with skin)",
+      "form_vi": "sống (còn da)",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -375,7 +400,8 @@
         "url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10173_7",
         "description": "魚介類/＜魚類＞/さんま/皮つき/生 (Pacific saury, with integument, raw)"
       },
-      "notes": "EPA 1500 mg + DHA 2200 mg per 100 g edible portion (fatty acid table, MODE=4 view). Protein is the Kjeldahl value; protein from amino acid composition is 16.3 g. Fat is total lipid; triacylglycerol equivalent is 22.7 g. Saturated fat is 4.84 g of fatty acids. Not in USDA SR Legacy."
+      "notes": "EPA 1500 mg + DHA 2200 mg per 100 g edible portion (fatty acid table, MODE=4 view). Protein is the Kjeldahl value; protein from amino acid composition is 16.3 g. Fat is total lipid; triacylglycerol equivalent is 22.7 g. Saturated fat is 4.84 g of fatty acids. Not in USDA SR Legacy.",
+      "notes_vi": "EPA 1500 mg + DHA 2200 mg trên 100 g phần ăn được (bảng axit béo, chế độ xem MODE=4). Protein là giá trị theo phương pháp Kjeldahl; protein tính từ thành phần axit amin là 16,3 g. Chất béo là tổng lipid; lượng tương đương triacylglycerol là 22,7 g. Chất béo bão hòa là 4,84 g axit béo. Không có trong USDA SR Legacy."
     },
     {
       "id": "atlantic-herring",
@@ -383,6 +409,7 @@
       "name_vi": "Cá trích Đại Tây Dương",
       "scientific_name": "Clupea harengus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -404,7 +431,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175116/nutrients",
         "description": "Fish, herring, Atlantic, raw"
       },
-      "notes": "EPA 0.709 g + DHA 0.862 g. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+      "notes": "EPA 0.709 g + DHA 0.862 g. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points.",
+      "notes_vi": "EPA 0,709 g + DHA 0,862 g. Giá trị selen 36,5 µg là giá trị gán, không phải đo: trong tệp CSV SR Legacy, mã suy dẫn là CAZN (“tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”), với 0 điểm dữ liệu."
     },
     {
       "id": "pacific-herring",
@@ -412,6 +440,7 @@
       "name_vi": "Cá trích Thái Bình Dương",
       "scientific_name": "Clupea pallasii",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -433,7 +462,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173669/nutrients",
         "description": "Fish, herring, Pacific, raw"
       },
-      "notes": "EPA 0.969 g + DHA 0.689 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+      "notes": "EPA 0.969 g + DHA 0.689 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points.",
+      "notes_vi": "EPA 0,969 g + DHA 0,689 g. Nguồn không có giá trị vitamin D nên trường này để null. Giá trị selen 36,5 µg là giá trị gán, không phải đo: trong tệp CSV SR Legacy, mã suy dẫn là CAZN (“tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”), với 0 điểm dữ liệu."
     },
     {
       "id": "european-anchovy",
@@ -441,6 +471,7 @@
       "name_vi": "Cá cơm châu Âu",
       "scientific_name": "Engraulis encrasicolus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -462,7 +493,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/174182/nutrients",
         "description": "Fish, anchovy, european, raw"
       },
-      "notes": "EPA 0.538 g + DHA 0.911 g. Selenium is confirmed as imputed: FDC derivation says 'Calculated from different food; From average values for food category', 0 data points. The source has no vitamin D value, so it is null."
+      "notes": "EPA 0.538 g + DHA 0.911 g. Selenium is confirmed as imputed: FDC derivation says 'Calculated from different food; From average values for food category', 0 data points. The source has no vitamin D value, so it is null.",
+      "notes_vi": "EPA 0,538 g + DHA 0,911 g. Đã xác nhận selen là giá trị gán: mục suy dẫn của FDC ghi “tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”, 0 điểm dữ liệu. Nguồn không có giá trị vitamin D nên trường này để null."
     },
     {
       "id": "sardine-canned-in-oil",
@@ -470,6 +502,7 @@
       "name_vi": "Cá mòi đóng hộp ngâm dầu",
       "scientific_name": "Sardina pilchardus / Clupea harengus (FDC lists Clupea harengus harengus)",
       "form": "canned-in-oil (drained solids with bone)",
+      "form_vi": "đóng hộp ngâm dầu (phần cái đã chắt, còn xương)",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -491,7 +524,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175139/nutrients",
         "description": "Fish, sardine, Atlantic, canned in oil, drained solids with bone"
       },
-      "notes": "EPA 0.473 g + DHA 0.509 g. FDC gives the species as Clupea harengus harengus, which means canned juvenile herring sold as 'sardines'. Fat includes some of the packing oil. Selenium 52.7 ug is not analytical: derivation BFSN (\"Based on another form of the food or similar food; Concentration adjustment; Solids\"), 0 data points. The species attribution (Clupea harengus harengus) could not be confirmed against the SR Legacy CSV, which carries no scientific names."
+      "notes": "EPA 0.473 g + DHA 0.509 g. FDC gives the species as Clupea harengus harengus, which means canned juvenile herring sold as 'sardines'. Fat includes some of the packing oil. Selenium 52.7 ug is not analytical: derivation BFSN (\"Based on another form of the food or similar food; Concentration adjustment; Solids\"), 0 data points. The species attribution (Clupea harengus harengus) could not be confirmed against the SR Legacy CSV, which carries no scientific names.",
+      "notes_vi": "EPA 0,473 g + DHA 0,509 g. FDC ghi loài là Clupea harengus harengus, tức cá trích non đóng hộp được bán dưới tên “cá mòi”. Chất béo bao gồm một phần dầu ngâm. Giá trị selen 52,7 µg không phải số liệu phân tích: mã suy dẫn BFSN (“dựa trên một dạng khác của thực phẩm hoặc thực phẩm tương tự; hiệu chỉnh nồng độ; phần cái”), 0 điểm dữ liệu. Chưa thể xác nhận tên loài (Clupea harengus harengus) bằng tệp CSV SR Legacy vì tệp này không chứa tên khoa học."
     },
     {
       "id": "canned-light-tuna-in-water",
@@ -499,6 +533,7 @@
       "name_vi": "Cá ngừ đóng hộp loại light (chủ yếu cá ngừ vằn), ngâm nước",
       "scientific_name": "Katsuwonus pelamis (predominantly; not specified in FDC entry)",
       "form": "canned-in-water (drained solids)",
+      "form_vi": "đóng hộp ngâm nước (phần cái đã chắt)",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -520,7 +555,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173709/nutrients",
         "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
       },
-      "notes": "EPA 0.028 g + DHA 0.196 g. The FDC entry names no species; 'light' tuna is mostly skipjack."
+      "notes": "EPA 0.028 g + DHA 0.196 g. The FDC entry names no species; 'light' tuna is mostly skipjack.",
+      "notes_vi": "EPA 0,028 g + DHA 0,196 g. Bản ghi FDC không nêu loài; cá ngừ loại “light” chủ yếu là cá ngừ vằn."
     },
     {
       "id": "canned-albacore-in-water",
@@ -528,6 +564,7 @@
       "name_vi": "Cá ngừ vây dài (albacore) đóng hộp ngâm nước",
       "scientific_name": "Thunnus alalunga",
       "form": "canned-in-water (drained solids)",
+      "form_vi": "đóng hộp ngâm nước (phần cái đã chắt)",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -549,7 +586,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175158/nutrients",
         "description": "Fish, tuna, white, canned in water, drained solids"
       },
-      "notes": "EPA 0.233 g + DHA 0.629 g. In the US, 'white' canned tuna must be albacore."
+      "notes": "EPA 0.233 g + DHA 0.629 g. In the US, 'white' canned tuna must be albacore.",
+      "notes_vi": "EPA 0,233 g + DHA 0,629 g. Tại Hoa Kỳ, cá ngừ đóng hộp loại “white” bắt buộc phải là cá ngừ vây dài (albacore)."
     },
     {
       "id": "yellowfin-tuna",
@@ -557,6 +595,7 @@
       "name_vi": "Cá ngừ vây vàng (cá ngừ đại dương)",
       "scientific_name": "Thunnus albacares",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -578,7 +617,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175159/nutrients",
         "description": "Fish, tuna, fresh, yellowfin, raw"
       },
-      "notes": "EPA 0.012 g + DHA 0.088 g."
+      "notes": "EPA 0.012 g + DHA 0.088 g.",
+      "notes_vi": "EPA 0,012 g + DHA 0,088 g."
     },
     {
       "id": "skipjack-tuna",
@@ -586,6 +626,7 @@
       "name_vi": "Cá ngừ vằn",
       "scientific_name": "Katsuwonus pelamis",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -607,7 +648,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175156/nutrients",
         "description": "Fish, tuna, fresh, skipjack, raw"
       },
-      "notes": "EPA 0.071 g + DHA 0.185 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+      "notes": "EPA 0.071 g + DHA 0.185 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points.",
+      "notes_vi": "EPA 0,071 g + DHA 0,185 g. Nguồn không có giá trị vitamin D nên trường này để null. Giá trị selen 36,5 µg là giá trị gán, không phải đo: trong tệp CSV SR Legacy, mã suy dẫn là CAZN (“tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”), với 0 điểm dữ liệu."
     },
     {
       "id": "swordfish",
@@ -615,6 +657,7 @@
       "name_vi": "Cá kiếm",
       "scientific_name": "Xiphias gladius",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -636,7 +679,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173703/nutrients",
         "description": "Fish, swordfish, raw"
       },
-      "notes": "EPA 0.108 g + DHA 0.648 g. Swordfish is on the FDA/EPA 'Choices to Avoid' list for high mercury; mercury data is not part of this dataset."
+      "notes": "EPA 0.108 g + DHA 0.648 g. Swordfish is on the FDA/EPA 'Choices to Avoid' list for high mercury; mercury data is not part of this dataset.",
+      "notes_vi": "EPA 0,108 g + DHA 0,648 g. Cá kiếm nằm trong danh sách “Nên tránh” của FDA/EPA do hàm lượng thủy ngân cao; dữ liệu thủy ngân không thuộc bộ dữ liệu thành phần này."
     },
     {
       "id": "mahi-mahi",
@@ -644,6 +688,7 @@
       "name_vi": "Cá dũa / cá nục heo (mahi-mahi)",
       "scientific_name": "Coryphaena hippurus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -665,7 +710,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/171959/nutrients",
         "description": "Fish, mahimahi, raw"
       },
-      "notes": "EPA 0.020 g + DHA 0.088 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+      "notes": "EPA 0.020 g + DHA 0.088 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points.",
+      "notes_vi": "EPA 0,020 g + DHA 0,088 g. Nguồn không có giá trị vitamin D nên trường này để null. Giá trị selen 36,5 µg là giá trị gán, không phải đo: trong tệp CSV SR Legacy, mã suy dẫn là CAZN (“tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”), với 0 điểm dữ liệu."
     },
     {
       "id": "halibut",
@@ -673,6 +719,7 @@
       "name_vi": "Cá bơn lưỡi ngựa (halibut)",
       "scientific_name": "Hippoglossus hippoglossus and H. stenolepis",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -694,7 +741,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/174200/nutrients",
         "description": "Fish, halibut, Atlantic and Pacific, raw"
       },
-      "notes": "EPA 0.066 g + DHA 0.128 g. A combined Atlantic and Pacific entry; USDA has no Pacific-only entry."
+      "notes": "EPA 0.066 g + DHA 0.128 g. A combined Atlantic and Pacific entry; USDA has no Pacific-only entry.",
+      "notes_vi": "EPA 0,066 g + DHA 0,128 g. Đây là bản ghi gộp Đại Tây Dương và Thái Bình Dương; USDA không có bản ghi riêng cho cá bơn lưỡi ngựa Thái Bình Dương."
     },
     {
       "id": "sea-bass-mixed",
@@ -702,6 +750,7 @@
       "name_vi": "Cá vược biển (hỗn hợp loài)",
       "scientific_name": "Centropristis striata and Lateolabrax japonicus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "mixed",
       "water_type": "marine",
       "per_100g": {
@@ -723,7 +772,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/175142/nutrients",
         "description": "Fish, sea bass, mixed species, raw"
       },
-      "notes": "EPA 0.161 g + DHA 0.434 g. This is NOT barramundi (Lates calcarifer, cá chẽm). USDA has no barramundi entry. The FAO/INFOODS uFiSh 1.0 lists Lates calcarifer datasets from ASEAN sources; they were not extracted here. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+      "notes": "EPA 0.161 g + DHA 0.434 g. This is NOT barramundi (Lates calcarifer, cá chẽm). USDA has no barramundi entry. The FAO/INFOODS uFiSh 1.0 lists Lates calcarifer datasets from ASEAN sources; they were not extracted here. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points.",
+      "notes_vi": "EPA 0,161 g + DHA 0,434 g. Đây KHÔNG phải cá chẽm (Lates calcarifer, barramundi). USDA không có bản ghi cá chẽm. Cơ sở dữ liệu FAO/INFOODS uFiSh 1.0 có các bộ dữ liệu Lates calcarifer từ nguồn ASEAN nhưng chưa được trích xuất ở đây. Giá trị selen 36,5 µg là giá trị gán, không phải đo: trong tệp CSV SR Legacy, mã suy dẫn là CAZN (“tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”), với 0 điểm dữ liệu."
     },
     {
       "id": "florida-pompano",
@@ -731,6 +781,7 @@
       "name_vi": "Cá chim Florida (loài gần, dùng thay cho cá chim vây vàng)",
       "scientific_name": "Trachinotus carolinus",
       "form": "raw",
+      "form_vi": "sống",
       "production": "wild",
       "water_type": "marine",
       "per_100g": {
@@ -752,7 +803,8 @@
         "url": "https://fdc.nal.usda.gov/food-details/173682/nutrients",
         "description": "Fish, pompano, florida, raw"
       },
-      "notes": "EPA 0.175 g + DHA 0.393 g. This is Florida pompano (T. carolinus), a congener of the golden pompano (Trachinotus blochii) farmed and sold in Vietnam and Asia. No primary table found for T. blochii: not in USDA, not in Vietnam FCT 2007, not in uFiSh 1.0. Label it as a proxy on the site, or drop it. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+      "notes": "EPA 0.175 g + DHA 0.393 g. This is Florida pompano (T. carolinus), a congener of the golden pompano (Trachinotus blochii) farmed and sold in Vietnam and Asia. No primary table found for T. blochii: not in USDA, not in Vietnam FCT 2007, not in uFiSh 1.0. Label it as a proxy on the site, or drop it. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points.",
+      "notes_vi": "EPA 0,175 g + DHA 0,393 g. Đây là cá chim Florida (T. carolinus), loài cùng chi với cá chim vây vàng (Trachinotus blochii) được nuôi và bán tại Việt Nam và châu Á. Không tìm thấy bảng gốc nào cho T. blochii: không có trong USDA, Bảng thành phần thực phẩm Việt Nam 2007 hay uFiSh 1.0. Trên trang, loài này được ghi rõ là loài thay thế. Giá trị selen 36,5 µg là giá trị gán, không phải đo: trong tệp CSV SR Legacy, mã suy dẫn là CAZN (“tính từ thực phẩm khác; từ giá trị trung bình của nhóm thực phẩm”), với 0 điểm dữ liệu."
     },
     {
       "id": "snakehead",
@@ -760,6 +812,7 @@
       "name_vi": "Cá quả / cá lóc",
       "scientific_name": "Channa striata",
       "form": "raw",
+      "form_vi": "sống",
       "production": "mixed",
       "water_type": "freshwater",
       "per_100g": {
@@ -781,7 +834,8 @@
         "url": "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/VTN_FCT_2007.pdf",
         "description": "Cá quả – Fish, snake head (100 g edible portion; refuse 40%)"
       },
-      "notes": "Source values: water 78.0 g, 97 kcal / 406 kJ, protein 18.2 g, fat 2.7 g, carbohydrate 0.0 g, ash 1.1 g, calcium 90 mg, phosphorus 240 mg. Sodium, selenium, B12, vitamin D, saturated fat, EPA and DHA are '-' (not analysed), so they are null. The table prints cholesterol as 600 mg, which is implausible for fish muscle (likely a typo, e.g. for 60 mg). It is set to null rather than published. The entry gives no species name; Channa striata is the usual species called cá quả/cá lóc."
+      "notes": "Source values: water 78.0 g, 97 kcal / 406 kJ, protein 18.2 g, fat 2.7 g, carbohydrate 0.0 g, ash 1.1 g, calcium 90 mg, phosphorus 240 mg. Sodium, selenium, B12, vitamin D, saturated fat, EPA and DHA are '-' (not analysed), so they are null. The table prints cholesterol as 600 mg, which is implausible for fish muscle (likely a typo, e.g. for 60 mg). It is set to null rather than published. The entry gives no species name; Channa striata is the usual species called cá quả/cá lóc.",
+      "notes_vi": "Giá trị theo nguồn: nước 78,0 g, 97 kcal / 406 kJ, protein 18,2 g, chất béo 2,7 g, carbohydrat 0,0 g, tro 1,1 g, canxi 90 mg, phospho 240 mg. Natri, selen, B12, vitamin D, chất béo bão hòa, EPA và DHA được ghi “-” (không phân tích) nên để null. Bảng in cholesterol là 600 mg, một giá trị không hợp lý đối với thịt cá (nhiều khả năng là lỗi in, chẳng hạn của 60 mg), nên được để null thay vì công bố. Mục này không nêu tên loài; Channa striata là loài thường được gọi là cá quả/cá lóc."
     }
   ],
   "caveats": [
@@ -795,5 +849,17 @@
     "This dataset contains no mercury values. Those need to come from the FDA 'Mercury Levels in Commercial Fish and Shellfish (1990-2012)' table in a separate task. Production (wild/farmed) follows the source description where one is given; where it is not given, the value is labelled mixed or inferred, as explained in each entry's notes.",
     "Search sources consulted: https://www.fao.org/infoods/infoods/tables-and-databases/faoinfoods-databases (uFiSh and the Vietnam FCT links); https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid (CoFID 2021 xlsx).",
     "Non-USDA sources were checked on 2026-11-15. MEXT 10173: the general table and the fatty-acid view (MODE=4: EPA 1500 mg, DHA 2200 mg, SFA 4.84 g) match. CoFID 2021 16-382: the 1.3, 1.4, 1.5 and 1.12 sheets match. Vietnam FCT 2007 STT 382 / 8022 (FAO PDF): the proximates, Ca 90 mg, P 240 mg and the printed cholesterol 600 mg are confirmed."
+  ],
+  "caveats_vi": [
+    "Mọi giá trị USDA đã được đối chiếu ngày 2026-11-15 với tệp CSV tải xuống chính thức của FoodData Central SR Legacy (FoodData_Central_sr_legacy_food_csv_2018-04.zip), do khóa DEMO_KEY của API trả về lỗi HTTP 429 OVER_RATE_LIMIT. SR Legacy là bộ dữ liệu đã đóng băng nên các giá trị trùng khớp với API. Cả 24 mã FDC ID được trích dẫn đều khớp với mô tả và mọi giá trị đều khớp. Mã chất dinh dưỡng: 208 kcal, 268 kJ, 203 protein, 204 tổng chất béo, 606 chất béo bão hòa, 601 cholesterol, 307 Na, 317 Se, 418 B12, 328 vitamin D (D2+D3, µg), 629 = 20:5 n-3 (EPA), 621 = 22:6 n-3 (DHA). epa_dha_mg = (EPA g + DHA g) × 1000.",
+    "Giá trị selen đúng bằng 36,5 µg xuất hiện ở cá cơm, cả hai loài cá trích, cá ngừ vằn, cá dũa, cá vược biển và cá chim Florida. Ở tất cả các trường hợp này, mã suy dẫn SR Legacy là CAZN (tính từ giá trị trung bình của nhóm thực phẩm), với 0 điểm dữ liệu. Cần coi đây là giá trị gán tạm thời, không phải giá trị đo. Cá chép (12,6 µg, BFZN) và cá mòi đóng hộp (52,7 µg, BFSN) cũng không phải số liệu phân tích. Mọi giá trị selen khác của USDA đều là số liệu phân tích (mã A).",
+    "Null nghĩa là nguồn gốc không cung cấp giá trị. USDA không có vitamin D cho cá minh thái Alaska, cá trích Thái Bình Dương, cá cơm châu Âu, cá ngừ vằn và cá dũa. Cá minh thái Alaska (FDC 173725) còn thiếu cả selen và B12. Cá lóc chỉ có các thành phần chính (năng lượng, protein, chất béo) trong Bảng thành phần thực phẩm Việt Nam 2007.",
+    "Cá tra/basa/swai chỉ có bản ghi sản phẩm thương hiệu (Branded) trong USDA FDC, vì vậy bản ghi 16-382 của CoFID 2021 (Vương quốc Anh) được dùng thay thế (đây là mẫu bán lẻ tại Anh). Các trang dữ liệu CoFID được dùng: 1.3 Thành phần chính, 1.4 Chất vô cơ, 1.5 Vitamin, 1.12 PUFA trên 100 g thực phẩm. EPA được ghi là “Tr” (vết), nên con số 10 mg EPA+DHA chỉ là DHA. Tính từ trang dữ liệu theo 100 g axit béo, tổng vào khoảng 13 mg.",
+    "Các khoảng trống dữ liệu chưa tìm thấy hoặc chưa sử dụng bảng gốc: cá chim vây vàng (Trachinotus blochii; cá chim Florida T. carolinus được dùng làm loài thay thế có ghi rõ) và cá chẽm (Lates calcarifer; bản ghi USDA “cá vược biển, hỗn hợp loài” bao gồm các loài khác). FAO/INFOODS uFiSh 1.0 (https://www.fao.org/fileadmin/templates/food_composition/documents/uFiSh1.0.xlsx) có các bộ dữ liệu tham chiếu cho Lates calcarifer và Channa striata, có thể bổ sung các khoảng trống này trong lần cập nhật sau. Chúng chưa được trích xuất ở đây.",
+    "Mục cá lóc trong Bảng thành phần thực phẩm Việt Nam 2007 in cholesterol là 600 mg/100 g. Giá trị này không hợp lý đối với thịt cá, nên được để null và cần đối chiếu với sách in trước khi sử dụng.",
+    "Một số giá trị USDA trông bất thường nhưng vẫn được giữ nguyên như công bố: vitamin D của cá chép 24,7 µg và natri của cá tuyết chấm đen 213 mg. Giá trị của cá thu đao đã được đối chiếu ngày 2026-11-15 với cơ sở dữ liệu trực tuyến ấn bản thứ 8 của Nhật Bản (bổ sung 2023). Hàm lượng chất béo (25,6 g) là tổng lipid, và chất béo của cá thu đao biến động lớn theo mùa.",
+    "Bộ dữ liệu thành phần này không chứa giá trị thủy ngân. Các giá trị đó được lấy từ bảng “Mercury Levels in Commercial Fish and Shellfish (1990-2012)” của FDA trong một bước riêng. Phương thức sản xuất (tự nhiên/nuôi) theo mô tả của nguồn nếu có; nếu nguồn không nêu, giá trị được ghi là hỗn hợp hoặc suy luận, như giải thích trong ghi chú của từng mục.",
+    "Các nguồn tra cứu đã tham khảo: https://www.fao.org/infoods/infoods/tables-and-databases/faoinfoods-databases (uFiSh và các liên kết tới Bảng thành phần thực phẩm Việt Nam); https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid (tệp xlsx CoFID 2021).",
+    "Các nguồn ngoài USDA đã được đối chiếu ngày 2026-11-15. MEXT 10173: bảng tổng hợp và chế độ xem axit béo (MODE=4: EPA 1500 mg, DHA 2200 mg, SFA 4,84 g) trùng khớp. CoFID 2021 16-382: các trang 1.3, 1.4, 1.5 và 1.12 trùng khớp. Bảng thành phần thực phẩm Việt Nam 2007, STT 382 / 8022 (bản PDF của FAO): các thành phần chính, Ca 90 mg, P 240 mg và giá trị cholesterol in 600 mg đã được xác nhận."
   ]
 }
