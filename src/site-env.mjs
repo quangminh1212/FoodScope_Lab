@@ -33,6 +33,14 @@ export const REFERRER_POLICY = 'strict-origin-when-cross-origin';
 /** Normalises a base path to "" (root) or "/segment[/segment]" without a trailing slash. */
 export function normalizeBase(raw) {
   const trimmed = String(raw ?? '').trim().replace(/^\/+|\/+$/g, '');
+  // A drive letter, space or backslash means the shell rewrote the value, e.g.
+  // Git Bash (MSYS) turns "/FoodScope_Lab" into "C:/Program Files/Git/FoodScope_Lab".
+  if (/[:\s\\]/.test(trimmed)) {
+    throw new Error(
+      `FOODSCOPE_BASE must be a URL path such as /FoodScope_Lab, got "${raw}". ` +
+        'In Git Bash set MSYS_NO_PATHCONV=1 or build from PowerShell.',
+    );
+  }
   return trimmed ? `/${trimmed}` : '';
 }
 

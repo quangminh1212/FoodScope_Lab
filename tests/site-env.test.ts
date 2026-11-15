@@ -36,6 +36,12 @@ describe('resolveSiteEnv', () => {
     expect(normalizeBase('/')).toBe('');
     expect(normalizeBase('//a/b//')).toBe('/a/b');
   });
+
+  it('rejects a base path rewritten by the shell (Git Bash/MSYS)', () => {
+    expect(() => normalizeBase('/C:/Program Files/Git/FoodScope_Lab')).toThrow(/FOODSCOPE_BASE/);
+    expect(() => normalizeBase('a b')).toThrow();
+    expect(() => normalizeBase('\\FoodScope_Lab')).toThrow();
+  });
 });
 
 describe('productionProblems', () => {
@@ -46,7 +52,7 @@ describe('productionProblems', () => {
   it('rejects placeholder site and contact URLs and non-https contacts', () => {
     expect(productionProblems({ siteUrl: 'https://foodscope-lab.example', contactUrl: DEFAULT_CONTACT_URL })).toHaveLength(1);
     expect(productionProblems({ siteUrl: DEFAULT_SITE_URL, contactUrl: 'https://issues.invalid/x' })).toHaveLength(1);
-    expect(productionProblems({ siteUrl: DEFAULT_SITE_URL, contactUrl: 'mailto:someone@mail.com' })).toHaveLength(1);
+    expect(productionProblems({ siteUrl: DEFAULT_SITE_URL, contactUrl: 'mailto:someone@example.com' })).toHaveLength(1);
     expect(productionProblems({ siteUrl: DEFAULT_SITE_URL, contactUrl: 'not a url' })).toHaveLength(1);
   });
 });
