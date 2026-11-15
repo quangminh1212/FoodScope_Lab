@@ -1,0 +1,31 @@
+{
+  "name": "foodscope-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FoodScope Lab: bilingual (en/vi) static report comparing the nutrition and mercury of fish sold in supermarkets.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "validate-data": "vitest run tests/data.test.ts",
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "verify-dist": "node scripts/verify-dist.mjs",
+    "ci": "npm run check && npm test && npm run build && npm run verify-dist"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
