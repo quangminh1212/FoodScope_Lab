@@ -1,0 +1,190 @@
+{
+  "country_code": "VN",
+  "snapshot_date": "2026-11-15",
+  "scope_en": "A dated sample of category labels and short product names visible in the public online catalogs of three supermarket retailers operating in Vietnam. Broad groups are normalized for comparison; retailer labels and example product names are kept in Vietnamese. Catalogs vary by location and date. This is not a complete store or SKU census, and these listings do not provide standardized nutrition data, so no FoodScope grade is inferred.",
+  "scope_vi": "Bản ghi theo ngày về nhãn ngành hàng và tên ngắn của một số sản phẩm hiển thị trên danh mục trực tuyến công khai của ba nhà bán lẻ siêu thị tại Việt Nam. Các nhóm lớn được chuẩn hóa để tiện đối chiếu; nhãn của nhà bán lẻ và tên sản phẩm mẫu được giữ bằng tiếng Việt. Danh mục có thể khác theo địa điểm và thời gian. Đây không phải thống kê đầy đủ mọi cửa hàng hay SKU; các trang này cũng không cung cấp dữ liệu dinh dưỡng chuẩn hóa nên FoodScope không tự suy ra điểm.",
+  "retailers": [
+    { "id": "coop-online", "name": "Co.op Online", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+    { "id": "bach-hoa-xanh", "name": "Bách Hóa Xanh", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+    { "id": "aeoneshop", "name": "AEONESHOP", "source_url": "https://aeoneshop.com/bulk-purchase" }
+  ],
+  "categories": [
+    {
+      "id": "fresh-produce",
+      "name_en": "Fresh vegetables, fruit and mushrooms",
+      "name_vi": "Rau củ, trái cây và nấm tươi",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Rau củ, trái cây", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Rau lá; củ, quả; trái cây; nấm các loại", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Rau Củ Quả; Trái Cây", "source_url": "https://aeoneshop.com/products/category/213/rau-cu-qua/" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Cà Chua Bi 300g", "source_url": "https://aeoneshop.com/products/category/213/rau-cu-qua/" },
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Rau Dền 300g", "source_url": "https://aeoneshop.com/products/category/213/rau-cu-qua/" },
+        { "retailer_id": "aeoneshop", "name_vi": "Song Khang Nấm Đùi Gà Việt Nam 200g", "source_url": "https://aeoneshop.com/products/category/213/rau-cu-qua/" }
+      ]
+    },
+    {
+      "id": "meat-poultry",
+      "name_en": "Meat and poultry",
+      "name_vi": "Thịt và gia cầm",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Thịt, trứng, hải sản", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Thịt heo; thịt bò; thịt gà, vịt", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thịt", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Thịt Heo Xay 300g", "source_url": "https://aeoneshop.com/products/highlight/3914/th%E1%BB%8Bt-h%E1%BA%A3i-s%E1%BA%A3n" },
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Thịt Nạm Bò 500g", "source_url": "https://aeoneshop.com/products/highlight/3914/th%E1%BB%8Bt-h%E1%BA%A3i-s%E1%BA%A3n" },
+        { "retailer_id": "aeoneshop", "name_vi": "3F Đùi Tỏi Gà 500g", "source_url": "https://aeoneshop.com/products/highlight/2044/th%E1%BB%8Bt-h%E1%BA%A3i-s%E1%BA%A3n" }
+      ]
+    },
+    {
+      "id": "seafood",
+      "name_en": "Fish and seafood",
+      "name_vi": "Cá và hải sản",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Thịt, trứng, hải sản", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Cá, hải sản; thủy hải sản, thịt đông", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thủy Hải Sản", "source_url": "https://aeoneshop.com/products/category/223/thuy-hai-san/pages/1-3" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Cá Lóc Fillet 300g", "source_url": "https://aeoneshop.com/products/category/223/thuy-hai-san/pages/1-3" },
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Tôm Thẻ 20-30 200g", "source_url": "https://aeoneshop.com/products/category/223/thuy-hai-san/pages/1-3" },
+        { "retailer_id": "aeoneshop", "name_vi": "AVN Cá Thu Cắt Khúc 300g", "source_url": "https://aeoneshop.com/products/category/223/thuy-hai-san/pages/1-3" }
+      ]
+    },
+    {
+      "id": "eggs",
+      "name_en": "Eggs",
+      "name_vi": "Trứng",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Thịt, trứng, hải sản", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Trứng gà, vịt, cút", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Trứng", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "Hộp 10 Quả Trứng Gà Tươi 60g", "source_url": "https://aeoneshop.com/product/52118/hop-10-qua-trung-ga-tuoi-60g" }
+      ]
+    },
+    {
+      "id": "prepared-foods",
+      "name_en": "Prepared and ready-to-eat foods",
+      "name_vi": "Thực phẩm sơ chế và chế biến sẵn",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Thức ăn chế biến, bún tươi", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Hàng mát chế biến; bún tươi, mì nưa; xúc xích, lạp xưởng, giò chả", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thực Phẩm Sơ Chế Sẵn; Chế Biến Sẵn; Dimsum - Chả Giò; Sushi; Sashimi", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "Vissan Giò Lụa Đặc Biệt 500g", "source_url": "https://aeoneshop.com/products/highlight/1738/th%E1%BB%8Bt-h%E1%BA%A3i-s%E1%BA%A3n" },
+        { "retailer_id": "aeoneshop", "name_vi": "Thọ Phát Bánh Bao Trà Xanh Phô Mai 280g (70gx4)", "source_url": "https://aeoneshop.com/products/category/205/dong-lanh---thit-nguoi" },
+        { "retailer_id": "aeoneshop", "name_vi": "TOPVALU Mì Ý Sốt Trứng Cá Tuyết Kiểu Nhật 340g", "source_url": "https://aeoneshop.com/products/category/205/dong-lanh---thit-nguoi" }
+      ]
+    },
+    {
+      "id": "frozen-chilled",
+      "name_en": "Frozen and chilled foods",
+      "name_vi": "Thực phẩm đông lạnh và bảo quản mát",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Thực phẩm đông, mát", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Hàng đông chế biến; viên đông, viên mát; thủy hải sản, thịt đông", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thực Phẩm Đông Lạnh/Mát; Rau Củ Quả Đông Lạnh", "source_url": "https://aeoneshop.com/products/category/208/rau-cu-qua-dong-lanh" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "Trần Gia Rau Quả Hỗn Hợp 500g", "source_url": "https://aeoneshop.com/products/category/208/rau-cu-qua-dong-lanh" },
+        { "retailer_id": "aeoneshop", "name_vi": "Andros Việt Quất Đông Lạnh 300g", "source_url": "https://aeoneshop.com/products/category/208/rau-cu-qua-dong-lanh" },
+        { "retailer_id": "aeoneshop", "name_vi": "Sài Gòn Food Bắp Ngọt Đông Lạnh 500g", "source_url": "https://aeoneshop.com/products/category/208/rau-cu-qua-dong-lanh" }
+      ]
+    },
+    {
+      "id": "dairy",
+      "name_en": "Milk and dairy products",
+      "name_vi": "Sữa và sản phẩm từ sữa",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Sữa, sản phẩm từ sữa", "source_url": "https://cooponline.vn/c/sua-san-pham-tu-sua" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Sữa tươi; sữa chua; sữa đặc; sữa hạt, sữa đậu", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Sản Phẩm Từ Sữa/Sữa Tươi; Sữa", "source_url": "https://aeoneshop.com/products/category/209/san-pham-tu-sua" }
+      ],
+      "examples": [
+        { "retailer_id": "coop-online", "name_vi": "Sữa tươi tiệt trùng Dalat ít đường 4x180ml", "source_url": "https://cooponline.vn/c/sua-san-pham-tu-sua" },
+        { "retailer_id": "coop-online", "name_vi": "Sữa chua Đà Lạt Milk tự nhiên 500g", "source_url": "https://cooponline.vn/c/sua-chua-an" },
+        { "retailer_id": "coop-online", "name_vi": "Sữa lên men Betagen hương cam chai 700ml", "source_url": "https://cooponline.vn/c/sua-san-pham-tu-sua" }
+      ]
+    },
+    {
+      "id": "staples-dry-foods",
+      "name_en": "Rice, grains and dry foods",
+      "name_vi": "Gạo, ngũ cốc và thực phẩm khô",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Gia vị, gạo, thực phẩm khô", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Gạo, nếp; đậu, nấm, đồ khô; mì, hủ tiếu chay; ngũ cốc, yến mạch", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thực Phẩm Khô", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "coop-online", "name_vi": "Gạo thơm ST25 Plus lúa tôm Neptune 5kg", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" },
+        { "retailer_id": "coop-online", "name_vi": "Yến mạch ăn liền Quaker gói 1kg", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" },
+        { "retailer_id": "coop-online", "name_vi": "Mì khô gà cay Samyang 140g", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" }
+      ]
+    },
+    {
+      "id": "seasonings",
+      "name_en": "Seasonings and cooking ingredients",
+      "name_vi": "Gia vị và nguyên liệu nấu ăn",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Gia vị, gạo, thực phẩm khô", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Nước mắm; nước tương; dầu ăn; hạt nêm, bột ngọt, bột canh; đường; muối; tiêu, sa tế, ớt bột", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Gia Vị", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "coop-online", "name_vi": "Nước tương Nam Dương thượng hạng PET 500ml", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" },
+        { "retailer_id": "coop-online", "name_vi": "Hạt nêm Neptune 4in1 380g", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" },
+        { "retailer_id": "coop-online", "name_vi": "Sốt dầu dấm salad Nam Dương chai 250g", "source_url": "https://cooponline.vn/c/gia-vi-gao-thuc-pham-kho" }
+      ]
+    },
+    {
+      "id": "bakery-snacks",
+      "name_en": "Bakery, confectionery and snacks",
+      "name_vi": "Bánh mì, bánh kẹo và đồ ăn vặt",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Bánh, kẹo, snack", "source_url": "https://cooponline.vn/c/banh-keo-snack-nhan-hang-coop" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Bánh tươi; bánh snack; kẹo cứng; bánh quy; bánh bông lan", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Bánh Kẹo; Bánh Mì", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "coop-online", "name_vi": "Kẹo matcha sữa Co.op Select 100g", "source_url": "https://cooponline.vn/c/banh-keo-snack-nhan-hang-coop" },
+        { "retailer_id": "coop-online", "name_vi": "Socola nho khô Co.op Select 37g", "source_url": "https://cooponline.vn/c/banh-keo-snack-nhan-hang-coop" },
+        { "retailer_id": "coop-online", "name_vi": "Rong biển ăn liền Co.op Select 5g x 3 gói", "source_url": "https://cooponline.vn/c/banh-keo-snack-nhan-hang-coop" }
+      ]
+    },
+    {
+      "id": "beverages",
+      "name_en": "Beverages",
+      "name_vi": "Thức uống",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Thức uống", "source_url": "https://cooponline.vn/danh-muc-san-pham-app-live" },
+        { "retailer_id": "bach-hoa-xanh", "label_vi": "Nước ngọt; bia; nước trà; nước ép trái cây; nước suối; cà phê", "source_url": "https://www.bachhoaxanh.com/hat-nem-chay" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thức Uống", "source_url": "https://aeoneshop.com/products/category/82/thuc-uong/" }
+      ],
+      "examples": [
+        { "retailer_id": "aeoneshop", "name_vi": "TH True Juice Nước Táo Đào Tự Nhiên 350ml", "source_url": "https://aeoneshop.com/products/category/82/thuc-uong/" },
+        { "retailer_id": "aeoneshop", "name_vi": "Kirin Trà Xanh Nhật Không Đường 345ml", "source_url": "https://aeoneshop.com/products/category/82/thuc-uong/" },
+        { "retailer_id": "aeoneshop", "name_vi": "LaVie Nước Khoáng 500ml", "source_url": "https://aeoneshop.com/products/category/82/thuc-uong/" }
+      ]
+    },
+    {
+      "id": "baby-nutrition",
+      "name_en": "Baby foods and nutrition products",
+      "name_vi": "Thực phẩm cho bé và sản phẩm dinh dưỡng",
+      "retailer_labels": [
+        { "retailer_id": "coop-online", "label_vi": "Sản phẩm cho bé; sữa, thực phẩm cho bé", "source_url": "https://cooponline.vn/c/sua-thuc-pham-cho-be" },
+        { "retailer_id": "aeoneshop", "label_vi": "Thực Phẩm Dinh Dưỡng", "source_url": "https://aeoneshop.com/bulk-purchase" }
+      ],
+      "examples": [
+        { "retailer_id": "coop-online", "name_vi": "Cháo tươi Cây Thị bào ngư nấm bào ngư gói 240g", "source_url": "https://cooponline.vn/c/sua-thuc-pham-cho-be" },
+        { "retailer_id": "coop-online", "name_vi": "Cháo tươi Cây Thị tôm rau ngót gói 240g", "source_url": "https://cooponline.vn/c/sua-thuc-pham-cho-be" },
+        { "retailer_id": "coop-online", "name_vi": "Sản phẩm dinh dưỡng công thức Nan Supremepro 3 hộp thiếc 800g", "source_url": "https://cooponline.vn/c/sua-thuc-pham-cho-be" }
+      ]
+    }
+  ]
+}

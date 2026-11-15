@@ -23,7 +23,7 @@ Paths below are relative to the base path (`/FoodScope_Lab` on GitHub Pages).
 | `/fish/` | Sortable and filterable table of all fish (works without JS, server-sorted by score) |
 | `/fish/<id>/` | Nutrition label, score breakdown, mercury panel, sources (27 pages) |
 | `/compare/` | Side-by-side comparison of up to four fish (`?fish=a,b,c`) |
-| `/countries/` and `/countries/<code>/` | Retail species, labelling rules and national advice per country |
+| `/countries/` and `/countries/<code>/` | Retail species, labelling rules and national advice; Vietnam also has a source-linked snapshot of supermarket food categories |
 | `/methodology/` | Full score specification, pseudocode, reference values |
 | `/sources/` | Bibliography: composition records, FDA mercury rows, advice, caveats |
 | `/data/` | CSV and JSON downloads (CC BY 4.0), citation, field notes |
@@ -31,7 +31,8 @@ Paths below are relative to the base path (`/FoodScope_Lab` on GitHub Pages).
 
 Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
 `robots.txt`, `sitemap.xml` (with `hreflang` alternates),
-`/data/foodscope-fish-2026.csv` and `/data/foodscope-fish-2026.json`.
+`/data/foodscope-fish-2026.csv`, `/data/foodscope-fish-2026.json` and
+`/data/retail-food-categories-vn.json`.
 
 ## Stack and layout
 
@@ -89,6 +90,7 @@ Requires Node 22 or newer (tested with Node 24).
 - Mercury: US FDA “Mercury Levels in Commercial Fish and Shellfish (1990–2012)”;
   tiers follow FDA/EPA fish advice.
 - Labelling and advice: national authorities, linked per country.
+- Vietnam supermarket categories: a dated, source-linked sample from the public online catalogs of Co.op Online, Bách Hóa Xanh and AEONESHOP, which operate in Vietnam. Retailer labels and short product names are preserved in Vietnamese; the categories are normalized for comparison. This is not a complete store or SKU census, and catalog listings are not used to infer nutrition values or grades.
 - All values were retrieved or checked on 2026-11-15. `null` means “not reported
   in source”; it is never treated as zero and never imputed.
 
@@ -99,6 +101,12 @@ Requires Node 22 or newer (tested with Node 24).
 3. If the score rules change, bump `SCORE_VERSION` in `src/config.ts`, update
    `methodology.json` and add a changelog entry in `src/lib/i18n.ts` (`about`).
 4. Update `LAST_MODIFIED` / `DATA_RETRIEVED` in `src/config.ts`.
+
+The Vietnam supermarket category snapshot is maintained in
+`src/data/retail-food-categories-vn.json`. Refresh its snapshot date when the
+catalog pages are checked; keep retailer category labels and product examples
+linked to the public listing that supports them. Do not treat this sample as a
+complete inventory or as nutrition data.
 
 ## Standards
 

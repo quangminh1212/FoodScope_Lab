@@ -120,6 +120,65 @@ export const countrySchema = z
 
 export const countriesFileSchema = z.object({ countries: z.array(countrySchema).min(1) }).strict();
 
+const retailFoodRetailerSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    name: z.string().min(1),
+    source_url: z.string().url(),
+  })
+  .strict();
+
+const retailFoodLabelSchema = z
+  .object({
+    retailer_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    label_vi: z.string().min(1),
+    source_url: z.string().url(),
+  })
+  .strict();
+
+const retailFoodExampleSchema = z
+  .object({
+    retailer_id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    name_vi: z.string().min(1),
+    source_url: z.string().url(),
+  })
+  .strict();
+
+const retailFoodCategorySchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    name_en: z.string().min(1),
+    name_vi: z.string().min(1),
+    retailer_labels: z.array(retailFoodLabelSchema).min(1),
+    examples: z.array(retailFoodExampleSchema).min(1),
+  })
+  .strict();
+
+export const retailFoodMarketSchema = z
+  .object({
+    country_code: z.string().regex(/^[A-Z]{2}$/),
+    snapshot_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    scope_en: z.string().min(1),
+    scope_vi: z.string().min(1),
+    retailers: z.array(retailFoodRetailerSchema).min(2),
+    categories: z.array(retailFoodCategorySchema).min(1),
+  })
+  .strict()
+  .refine((market) => new Set(market.retailers.map((r) => r.id)).size === market.retailers.length, {
+    message: 'retailer ids must be unique',
+  })
+  .refine((market) => new Set(market.categories.map((c) => c.id)).size === market.categories.length, {
+    message: 'food category ids must be unique',
+  })
+  .refine((market) => {
+    const retailerIds = new Set(market.retailers.map((r) => r.id));
+    return market.categories.every((category) =>
+      [...category.retailer_labels, ...category.examples].every((item) => retailerIds.has(item.retailer_id)),
+    );
+  }, 'each category label and example must refer to a listed retailer');
+
+export type RetailFoodMarket = z.infer<typeof retailFoodMarketSchema>;
+
 export const methodologyFileSchema = z
   .object({
     score_method_markdown: z.string().min(1),

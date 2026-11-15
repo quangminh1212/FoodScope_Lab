@@ -1,14 +1,17 @@
 import speciesJson from '../data/species.json';
 import safetyJson from '../data/safety.json';
 import countriesJson from '../data/countries.json';
+import retailFoodMarketJson from '../data/retail-food-categories-vn.json';
 import methodologyJson from '../data/methodology.json';
 import {
   countriesFileSchema,
   methodologyFileSchema,
   safetyFileSchema,
   speciesFileSchema,
+  retailFoodMarketSchema,
   type Country,
   type MercuryRow,
+  type RetailFoodMarket,
   type Species,
 } from './schema';
 import { foodscope, type ScoreResult } from './score';
@@ -18,6 +21,7 @@ import { speciesIdsForRetailString } from './retail';
 export const speciesFile = speciesFileSchema.parse(speciesJson);
 export const safetyFile = safetyFileSchema.parse(safetyJson);
 export const countriesFile = countriesFileSchema.parse(countriesJson);
+export const vietnamRetailFoodMarket: RetailFoodMarket = retailFoodMarketSchema.parse(retailFoodMarketJson);
 export const methodologyFile = methodologyFileSchema.parse(methodologyJson);
 
 /**

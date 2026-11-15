@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/base-layout.astro';
 import GradeBadge from '../../../components/grade-badge.astro';
-import { countries, getFish } from '../../../lib/data';
+import { countries, getFish, vietnamRetailFoodMarket } from '../../../lib/data';
 import { speciesIdsForRetailString } from '../../../lib/retail';
 import { datasetRef } from '../../../lib/jsonld';
 import { absUrl } from '../../../config';
@@ -16,6 +16,18 @@ const d = t(lang);
 const c = countries.find((x) => x.code.toLowerCase() === Astro.params.code)!;
 const name = countryName(c, lang);
 const path = `/countries/${c.code.toLowerCase()}/`;
+const market = c.code === vietnamRetailFoodMarket.country_code ? vietnamRetailFoodMarket : undefined;
+const retailersById = new Map(market?.retailers.map((r) => [r.id, r]) ?? []);
+const marketSources = market
+  ? [...new Set([
+      ...market.retailers.map((r) => r.source_url),
+      ...market.categories.flatMap((category) => [
+        ...category.retailer_labels.map((label) => label.source_url),
+        ...category.examples.map((example) => example.source_url),
+      ]),
+    ])]
+  : [];
+const countrySources = [...new Set([...c.sources, ...marketSources])];
 const items = c.commonly_retailed_species.map((s, i) => ({
   label: pick(lang, s, c.commonly_retailed_species_vi[i] ?? s),
   records: speciesIdsForRetailString(s).map(getFish),
@@ -102,6 +114,63 @@ const jsonLd = [
     <p class="meta-line">{d.countryDetail.retailersNote}</p>
   </section>
 
+  {
+    market && (
+      <section aria-labelledby="food-categories-h">
+        <h2 id="food-categories-h">{d.countryDetail.foodCategories}</h2>
+        <p class="lede">{pick(lang, market.scope_en, market.scope_vi)}</p>
+        <p class="meta-line">{d.countryDetail.snapshotDate}: {market.snapshot_date}</p>
+        <div class="table-scroll" tabindex="0" aria-labelledby="food-categories-caption">
+          <table>
+            <caption id="food-categories-caption">{d.countryDetail.foodCategoriesCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{d.countryDetail.foodGroup}</th>
+                <th scope="col">{d.countryDetail.retailCategoryNames}</th>
+                <th scope="col">{d.countryDetail.exampleProducts}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {market.categories.map((category) => (
+                <tr>
+                  <th scope="row">{pick(lang, category.name_en, category.name_vi)}</th>
+                  <td>
+                    <ul>
+                      {category.retailer_labels.map((label) => {
+                        const retailer = retailersById.get(label.retailer_id)!;
+                        return (
+                          <li>
+                            <a href={label.source_url} rel="external">
+                              {retailer.name}: <span lang="vi">{label.label_vi}</span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      {category.examples.map((example) => {
+                        const retailer = retailersById.get(example.retailer_id)!;
+                        return (
+                          <li>
+                            <a href={example.source_url} lang="vi" rel="external">
+                              {retailer.name}: {example.name_vi}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
   <section aria-labelledby="advice-h" class="prose">
     <h2 id="advice-h">{d.countryDetail.advice}</h2>
     <p><strong>{pick(lang, advice.authority, advice.authority_vi)}</strong></p>
@@ -124,7 +193,7 @@ const jsonLd = [
     <h2 id="src-h">{d.countryDetail.sources}</h2>
     <ol>
       {
-        c.sources.map((u) => (
+        countrySources.map((u) => (
           <li>
             <a href={u} rel="external">
               {u.replace(/^https?:\/\//, '')}
