@@ -1,0 +1,19 @@
+FoodScope Lab dataset licence
+
+The compiled dataset in src/data/ and the published files
+/data/foodscope-fish-2026.csv and /data/foodscope-fish-2026.json are licensed
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt the data for any purpose, including commercially, as
+long as you give appropriate credit, link to the licence, and indicate whether
+changes were made. Suggested credit:
+
+  FoodScope Lab (2026). Supermarket fish nutrition and mercury dataset,
+  FoodScope Score v1.0. CC BY 4.0.
+
+Underlying source values remain subject to the terms of their original
+publishers. USDA FoodData Central is in the public domain (CC0); US FDA tables
+are works of the US Government; check national food composition tables and
+regulations before reuse.
