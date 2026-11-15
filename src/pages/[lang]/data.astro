@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
+import { vietnamRetailFoodMarket } from '../../lib/data';
 import { datasetJsonLd } from '../../lib/jsonld';
 import { langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
 import { DATA_LICENSE_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, absUrl, withBase } from '../../config';
@@ -9,6 +10,7 @@ const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const x = d.data;
 const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish nutrition and mercury dataset, FoodScope Score v${SCORE_VERSION} [Data set]. ${absUrl(localizePath(lang, '/data/'))} (CC BY 4.0).`;
+const marketCitation = `${SITE_NAME} (${vietnamRetailFoodMarket.snapshot_date.slice(0, 4)}). Vietnam supermarket food-category snapshot, checked ${vietnamRetailFoodMarket.snapshot_date} [Data set]. ${absUrl(withBase('/data/retail-food-categories-vn.json'))} (CC BY 4.0).`;
 ---
 
 <BaseLayout
@@ -34,6 +36,11 @@ const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish 
       <p>{x.json}</p>
       <a class="btn btn-primary" href={withBase('/data/foodscope-fish-2026.json')} download type="application/json">foodscope-fish-2026.json</a>
     </li>
+    <li class="card">
+      <h3>{x.marketCategoriesTitle}</h3>
+      <p>{x.marketCategoriesBody}</p>
+      <a class="btn btn-primary" href={withBase('/data/retail-food-categories-vn.json')} download type="application/json">retail-food-categories-vn.json</a>
+    </li>
   </ul>
 
   <section class="prose" aria-labelledby="lic-h">
@@ -45,6 +52,8 @@ const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish 
   <section class="prose" aria-labelledby="cite-h">
     <h2 id="cite-h">{x.citation}</h2>
     <p><code lang={lang === 'en' ? undefined : 'en'} data-keep-en={lang === 'en' ? undefined : 'citation'}>{citation}</code></p>
+    <p><strong>{x.marketCategoriesTitle}</strong></p>
+    <p><code lang={lang === 'en' ? undefined : 'en'} data-keep-en={lang === 'en' ? undefined : 'citation'}>{marketCitation}</code></p>
     {x.citationNote && <p class="meta-line">{x.citationNote}</p>}
   </section>
 
