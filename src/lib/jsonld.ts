@@ -4,7 +4,9 @@ import {
   LAST_MODIFIED,
   SCORE_VERSION,
   SITE_NAME,
-  SITE_URL,
+  HOME_URL,
+  absUrl,
+  withBase,
 } from '../config';
 import { countries, fish } from './data';
 import { localizePath, t, type Lang } from './i18n';
@@ -22,12 +24,12 @@ export function datasetRef(lang: Lang): Record<string, unknown> {
   return {
     '@type': 'Dataset',
     name: `${SITE_NAME}: ${d.fishIndex.metaTitle}`,
-    url: new URL(localizePath(lang, '/fish/'), SITE_URL).href,
+    url: absUrl(localizePath(lang, '/fish/')),
     license: DATA_LICENSE_URL,
     version: SCORE_VERSION,
     distribution: [
-      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/foodscope-fish-2026.csv', SITE_URL).href },
-      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/data/foodscope-fish-2026.json', SITE_URL).href },
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absUrl(withBase('/data/foodscope-fish-2026.csv')) },
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: absUrl(withBase('/data/foodscope-fish-2026.json')) },
     ],
   };
 }
@@ -40,10 +42,10 @@ export function datasetJsonLd(lang: Lang): Record<string, unknown> {
     '@type': 'Dataset',
     name: `${SITE_NAME}: ${d.fishIndex.metaTitle}`,
     description: d.fishIndex.description,
-    url: new URL(localizePath(lang, '/fish/'), SITE_URL).href,
+    url: absUrl(localizePath(lang, '/fish/')),
     license: DATA_LICENSE_URL,
     isAccessibleForFree: true,
-    creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL + '/' },
+    creator: { '@type': 'Organization', name: SITE_NAME, url: HOME_URL },
     datePublished: DATE_PUBLISHED,
     dateModified: LAST_MODIFIED,
     version: SCORE_VERSION,
@@ -70,12 +72,12 @@ export function datasetJsonLd(lang: Lang): Record<string, unknown> {
       {
         '@type': 'DataDownload',
         encodingFormat: 'text/csv',
-        contentUrl: new URL('/data/foodscope-fish-2026.csv', SITE_URL).href,
+        contentUrl: absUrl(withBase('/data/foodscope-fish-2026.csv')),
       },
       {
         '@type': 'DataDownload',
         encodingFormat: 'application/json',
-        contentUrl: new URL('/data/foodscope-fish-2026.json', SITE_URL).href,
+        contentUrl: absUrl(withBase('/data/foodscope-fish-2026.json')),
       },
     ],
   };

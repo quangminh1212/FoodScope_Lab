@@ -1,9 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { SITE_URL } from './src/config.ts';
+import { resolveSiteEnv } from './src/site-env.mjs';
+
+// Defaults: https://quangminh1212.github.io + /FoodScope_Lab (GitHub Pages
+// project site). Override with FOODSCOPE_SITE_URL / FOODSCOPE_BASE.
+/** @type {Record<string, string | undefined>} */
+const env = /** @type {any} */ (globalThis).process?.env ?? {};
+const { siteUrl, base } = resolveSiteEnv(env);
 
 export default defineConfig({
-  site: SITE_URL,
+  site: siteUrl,
+  base: base || '/',
   trailingSlash: 'always',
   build: {
     format: 'directory',

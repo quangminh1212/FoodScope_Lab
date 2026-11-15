@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
 import FishTable from '../../components/fish-table.astro';
-import { DATE_PUBLISHED, LAST_MODIFIED, SITE_NAME, SITE_URL } from '../../config';
+import { DATE_PUBLISHED, HOME_URL, LAST_MODIFIED, SITE_NAME, absUrl, withBase } from '../../config';
 import { countries, fishSorted } from '../../lib/data';
 import { findings } from '../../lib/findings';
 import { countryName, fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
@@ -16,7 +16,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    url: new URL(localizePath(lang, '/'), SITE_URL).href,
+    url: absUrl(localizePath(lang, '/')),
     inLanguage: lang,
     description: d.home.description,
   },
@@ -24,8 +24,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
-    url: SITE_URL + '/',
-    logo: new URL('/icon-512.png', SITE_URL).href,
+    url: HOME_URL,
+    logo: absUrl(withBase('/icon-512.png')),
   },
 ];
 ---

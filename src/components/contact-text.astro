@@ -1,0 +1,23 @@
+---
+// Renders a UI string, replacing {contact} with a link to the public
+// corrections page (GitHub Issues) and {github-privacy} with a link to
+// GitHub's privacy statement.
+import { CONTACT_URL, GITHUB_PRIVACY_URL } from '../config';
+
+interface Props {
+  text: string;
+}
+
+const links: Record<string, { href: string; label: string }> = {
+  contact: { href: CONTACT_URL, label: 'GitHub Issues' },
+  'github-privacy': { href: GITHUB_PRIVACY_URL, label: 'GitHub General Privacy Statement' },
+};
+const chunks = Astro.props.text.split(/\{(contact|github-privacy)\}/);
+---
+
+{
+  chunks.map((chunk, i) => {
+    const link = i % 2 === 1 ? links[chunk] : undefined;
+    return link ? <a href={link.href} rel="noopener">{link.label}</a> : chunk;
+  })
+}

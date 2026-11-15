@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
 import { datasetJsonLd } from '../../lib/jsonld';
-import { langStaticPaths, t, type Lang } from '../../lib/i18n';
-import { DATA_LICENSE_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, SITE_URL } from '../../config';
+import { langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { DATA_LICENSE_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, absUrl, withBase } from '../../config';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const x = d.data;
-const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish nutrition and mercury dataset, FoodScope Score v${SCORE_VERSION} [Data set]. ${SITE_URL}/${lang}/data/ (CC BY 4.0).`;
+const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish nutrition and mercury dataset, FoodScope Score v${SCORE_VERSION} [Data set]. ${absUrl(localizePath(lang, '/data/'))} (CC BY 4.0).`;
 ---
 
 <BaseLayout
@@ -27,12 +27,12 @@ const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish 
     <li class="card">
       <h3>CSV</h3>
       <p>{x.csv}</p>
-      <a class="btn btn-primary" href="/data/foodscope-fish-2026.csv" download type="text/csv">foodscope-fish-2026.csv</a>
+      <a class="btn btn-primary" href={withBase('/data/foodscope-fish-2026.csv')} download type="text/csv">foodscope-fish-2026.csv</a>
     </li>
     <li class="card">
       <h3>JSON</h3>
       <p>{x.json}</p>
-      <a class="btn btn-primary" href="/data/foodscope-fish-2026.json" download type="application/json">foodscope-fish-2026.json</a>
+      <a class="btn btn-primary" href={withBase('/data/foodscope-fish-2026.json')} download type="application/json">foodscope-fish-2026.json</a>
     </li>
   </ul>
 

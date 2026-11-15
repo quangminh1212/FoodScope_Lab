@@ -1,10 +1,12 @@
-// Release gate for a production deploy (not part of `npm run ci`, because the
-// repository ships with reserved .example placeholders until the owner supplies
-// real values). Run after `FOODSCOPE_PRODUCTION=1 npm run build`.
-// Fails when dist/ still contains a placeholder host or an unfilled
-// "[...]" legal placeholder (privacy controller, hosting provider, retention).
+// Release gate for a production deploy. Run after
+// `FOODSCOPE_PRODUCTION=1 npm run build` (the build itself already refuses a
+// placeholder site or contact URL, see src/site-env.mjs). Fails when dist/
+// still contains a placeholder host, an unfilled "[...]" legal placeholder, a
+// mailto: link (contact goes through the public contact URL), or no link to
+// the configured contact URL.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { resolveSiteEnv } from '../src/site-env.mjs';
 
 const dist = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
@@ -30,13 +32,21 @@ const checks = [
     why: 'unfilled [placeholder]',
   },
 ];
+const { contactUrl } = resolveSiteEnv(process.env);
 const errors = [];
+let contactLinks = 0;
 for (const file of files) {
   const rel = relative(dist, file).replace(/\\/g, '/');
   const src = readFileSync(file, 'utf8');
   for (const { re, why } of checks) {
     const m = src.match(re);
     if (m) errors.push(`${rel}: ${why}: "${m[0]}"`);
+  }
+  // The root language chooser redirects at once and has no footer.
+  if (rel.endsWith('.html')) {
+    if (/href="mailto:/i.test(src)) errors.push(`${rel}: mailto: link (use the contact URL)`);
+    if (src.includes(`href="${contactUrl}"`)) contactLinks++;
+    else if (rel !== 'index.html') errors.push(`${rel}: no link to the contact URL ${contactUrl}`);
   }
 }
 
@@ -45,4 +55,4 @@ if (errors.length) {
   for (const e of errors.slice(0, 50)) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`verify-production: OK (${files.length} files scanned)`);
+console.log(`verify-production: OK (${files.length} files scanned, contact link on ${contactLinks} pages)`);

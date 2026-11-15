@@ -1,1 +1,2 @@
+# Netlify / Cloudflare Pages only (GitHub Pages ignores it). Assumes FOODSCOPE_BASE="".
 / /en/ 302
