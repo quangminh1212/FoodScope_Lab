@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import { langStaticPaths, t, type Lang } from '../../lib/i18n';
+import { CONTACT_EMAIL, LAST_MODIFIED } from '../../config';
+import { fmtDate } from '../../lib/format';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const p = d.privacy;
+const parts = (text: string) => text.split('{email}');
+---
+
+<BaseLayout
+  lang={lang}
+  path="/privacy/"
+  title={p.metaTitle}
+  description={p.description}
+  breadcrumbs={[{ name: d.nav.privacy, path: '/privacy/' }]}
+>
+  <h1>{p.title}</h1>
+  <p class="meta-line">{d.footer.updated}: <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time></p>
+  <div class="prose">
+    {
+      p.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          <p>
+            {parts(s.p).map((chunk, i) => (
+              <Fragment>
+                {i > 0 && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+                {chunk}
+              </Fragment>
+            ))}
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

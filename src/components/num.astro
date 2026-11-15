@@ -1,0 +1,33 @@
+---
+/**
+ * Renders a sourced number as <data value="..."> with locale formatting and a
+ * non-breaking space before the unit. Null renders "—" plus "not reported in
+ * source" (visible, or screen-reader only in compact table cells). A null is
+ * never shown as zero.
+ */
+import { fmtNumber } from '../lib/format';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  value: number | null | undefined;
+  unit?: string;
+  max?: number;
+  min?: number;
+  compact?: boolean;
+}
+const { lang, value, unit, max = 3, min = 0, compact = false } = Astro.props;
+const d = t(lang);
+const text = value == null ? '' : fmtNumber(value, lang, max, min) + (unit ? ` ${unit}` : '');
+---
+
+{
+  value == null ? (
+    <span class="na" title={d.notReported}>
+      <span aria-hidden="true">—</span>
+      {compact ? <span class="visually-hidden">{d.notReported}</span> : <span> {d.notReported}</span>}
+    </span>
+  ) : (
+    <data value={String(value)}>{text}</data>
+  )
+}

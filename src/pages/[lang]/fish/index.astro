@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/base-layout.astro';
+import FishTable from '../../../components/fish-table.astro';
+import { datasetJsonLd } from '../../../lib/jsonld';
+import { countries, fishSorted } from '../../../lib/data';
+import { countryName, langStaticPaths, localizePath, t, type Lang } from '../../../lib/i18n';
+import { GRADES } from '../../../lib/score';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  path="/fish/"
+  title={d.fishIndex.metaTitle}
+  description={d.fishIndex.description}
+  breadcrumbs={[{ name: d.nav.fish, path: '/fish/' }]}
+  jsonLd={[datasetJsonLd(lang)]}
+  current="fish"
+>
+  <h1>{d.fishIndex.title}</h1>
+  <p class="lede">{d.fishIndex.lede}</p>
+  <p class="notice">{d.disclaimerShort} <a href={localizePath(lang, '/methodology/')}>{d.methodLink}</a></p>
+
+  <p id="fish-nojs" class="meta-line">{d.filters.noJs}</p>
+  <form id="fish-filters" class="filters" hidden aria-labelledby="filters-legend">
+    <span id="filters-legend" class="visually-hidden">{d.filters.legend}</span>
+    <label class="field">
+      {d.filters.country}
+      <select name="country">
+        <option value="">{d.filters.any}</option>
+        {countries.map((c) => <option value={c.code}>{countryName(c, lang)}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      {d.filters.water}
+      <select name="water">
+        <option value="">{d.filters.any}</option>
+        {(['marine', 'freshwater', 'diadromous'] as const).map((w) => <option value={w}>{d.waterValues[w]}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      {d.filters.production}
+      <select name="production">
+        <option value="">{d.filters.any}</option>
+        {(['farmed', 'wild', 'mixed'] as const).map((w) => <option value={w}>{d.productionValues[w]}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      {d.filters.form}
+      <select name="form">
+        <option value="">{d.filters.any}</option>
+        {(['raw', 'canned'] as const).map((w) => <option value={w}>{d.formValues[w]}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      {d.filters.grade}
+      <select name="grade">
+        <option value="">{d.filters.any}</option>
+        {GRADES.map((g) => <option value={g}>{g}</option>)}
+        <option value="none">{d.grade.notRated}</option>
+      </select>
+    </label>
+    <button class="btn" type="reset">{d.filters.reset}</button>
+  </form>
+  <p id="fish-status" class="status" role="status" aria-live="polite" data-template={d.filters.showing}></p>
+
+  <FishTable lang={lang} records={fishSorted} caption={d.fishIndex.caption} id="fish-table" sortable />
+
+  <h2>{d.fishIndex.downloads}</h2>
+  <ul>
+    <li><a href="/data/foodscope-fish-2026.csv" download type="text/csv">{d.data.csv}</a></li>
+    <li><a href="/data/foodscope-fish-2026.json" download type="application/json">{d.data.json}</a></li>
+    <li><a href={localizePath(lang, '/data/')}>{d.nav.data}</a></li>
+  </ul>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/fish-table';
+</script>

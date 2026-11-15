@@ -1,0 +1,50 @@
+---
+import Num from './num.astro';
+import type { FishRecord } from '../lib/data';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  fish: FishRecord;
+}
+const { lang, fish } = Astro.props;
+const d = t(lang);
+const m = fish.mercury;
+const tier = fish.score.status === 'RATED' ? fish.score.hg_tier : null;
+const warn = tier === 'Hg2' || tier === 'Hg3';
+---
+
+<dl class="facts">
+  <dt>{d.fishDetail.mercuryMean}</dt>
+  <dd>
+    {
+      m.mean_ppm == null ? (
+        <span class="na">— {d.fishDetail.mercuryNull}</span>
+      ) : (
+        <Fragment>
+          <Num lang={lang} value={m.mean_ppm} unit="mg/kg" /> (= ppm)
+        </Fragment>
+      )
+    }
+  </dd>
+  <dt>{d.fishDetail.mercuryCategory}</dt>
+  <dd>{m.fda_epa_category ? d.hgCategory[m.fda_epa_category] : d.hgCategory.none}</dd>
+  {
+    tier && (
+      <Fragment>
+        <dt>{d.fishDetail.mercuryTier}</dt>
+        <dd>
+          <span class:list={['tag', warn && 'tag-warn']}>
+            {tier}: {d.hgTier[tier]}
+          </span>
+        </dd>
+      </Fragment>
+    )
+  }
+  <dt>{d.fishDetail.mercuryRow}</dt>
+  <dd>
+    <span lang="en">{m.species_match}</span>
+    <br />
+    <a href={m.source_url} rel="external">FDA, Mercury Levels in Commercial Fish and Shellfish (1990–2012)</a>
+  </dd>
+</dl>
