@@ -60,6 +60,9 @@ Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
   script/style, one `h1`, canonical, valid JSON-LD, no duplicate ids, CSP
   `<meta>` matching `_headers`, and every internal `href`/`src`/refresh/JSON-LD/
   sitemap/robots/manifest URL resolving to a file in `dist/` under the base path).
+- `scripts/check-a11y.mjs`: axe-core WCAG 2.2 A/AA run over every built page in
+  headless Chromium, light and dark color schemes (`npm run test:a11y`).
+- `.htmlvalidate.json`: html-validate config for `npm run validate:html`.
 
 ## Scripts
 
@@ -69,7 +72,9 @@ npm run dev            # local dev server
 npm run check          # astro check (types + templates)
 npm test               # unit tests (score, data integrity)
 npm run build          # static build into dist/
-npm run verify-dist    # post-build checks (incl. hreflang reciprocity)
+npm run verify-dist    # post-build checks (incl. hreflang reciprocity and internal links)
+npm run validate:html  # html-validate over dist/**/*.html
+npm run test:a11y      # axe-core WCAG 2.2 A/AA in headless Chromium, light + dark
 npm run ci             # all of the above in order (also run by .github/workflows/ci.yml)
 npm run verify-production # release gate: placeholder hosts, [..] placeholders, mailto:, missing contact link
 npm run generate-icons # after changing the logo geometry
@@ -110,6 +115,24 @@ Requires Node 20 or newer (tested with Node 24).
   (repeated as `<meta>` tags where headers are unavailable, see Deployment),
   no cookies, no analytics, GDPR-style privacy notice.
 - Data: open formats (CSV with UTF-8 BOM, JSON), CC BY 4.0, explicit citation.
+
+### Automated standards checks
+
+Run after `npm run build`; each exits non-zero on the first failing page set.
+`npm run ci` runs them all in order, and both `.github/workflows/ci.yml` and
+`.github/workflows/deploy-pages.yml` run them before anything is published.
+
+| Script | Standard | What it checks |
+| --- | --- | --- |
+| `npm run validate:html` | WHATWG HTML conformance | [html-validate](https://html-validate.org/) with `html-validate:recommended` over every `dist/**/*.html` (config: `.htmlvalidate.json`; only `no-trailing-whitespace` is off, because it reports whitespace inside Astro's compressed output, not a conformance error). |
+| `npm run test:a11y` | WCAG 2.0/2.1/2.2 level A and AA | [axe-core](https://github.com/dequelabs/axe-core) rules tagged `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, `wcag22aa`, run in headless Chromium (Playwright) on every built page, once with `prefers-color-scheme: light` and once with `dark`, so colour contrast is checked in both themes (`scripts/check-a11y.mjs`). |
+| `npm run verify-dist` | Site integrity | Expected pages, CSP and head metadata, hreflang reciprocity, and every internal `href`/`src` in HTML, sitemap, robots.txt and the manifest resolving to a built file under the base path. |
+
+`test:a11y` needs Playwright's Chromium once per machine:
+`npx playwright install chromium` (Linux CI: `npx playwright install --with-deps chromium`).
+It serves `dist/` on a loopback port under the configured base path and shuts
+the server down when it finishes. Automated rules cover only part of WCAG;
+keyboard, screen reader and zoom checks remain manual.
 
 ## Deployment
 
