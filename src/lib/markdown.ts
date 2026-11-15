@@ -95,14 +95,14 @@ export function renderMarkdown(md: string, opts: RenderOptions = {}): string {
       const capId = `${idPrefix}table-${tableCount}`;
       const capText = lastHeading.replace(/^\d+\.\s*/, '') || `Table ${tableCount}`;
       out.push(
-        `<div class="table-scroll" role="region" tabindex="0" aria-labelledby="${capId}">` +
+        `<section class="table-scroll" tabindex="0" aria-labelledby="${capId}">` +
           `<table><caption id="${capId}">${inline(capText)}</caption><thead><tr>` +
           head.map((c) => `<th scope="col">${inline(c)}</th>`).join('') +
           '</tr></thead><tbody>' +
           rows
             .map((r) => '<tr>' + r.map((c, j) => (j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('') + '</tr>')
             .join('') +
-          '</tbody></table></div>',
+          '</tbody></table></section>',
       );
       continue;
     }

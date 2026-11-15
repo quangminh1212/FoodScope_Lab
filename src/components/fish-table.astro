@@ -28,7 +28,7 @@ const cols = [
 const sv = (v: number | null) => (v == null ? '' : String(v));
 ---
 
-<div class="table-scroll" role="region" tabindex="0" aria-labelledby={`${id}-caption`}>
+<section class="table-scroll" tabindex="0" aria-labelledby={`${id}-caption`}>
   <table
     id={id}
     data-sortable={sortable ? 'true' : undefined}
@@ -123,5 +123,5 @@ const sv = (v: number | null) => (v == null ? '' : String(v));
       }
     </tbody>
   </table>
-</div>
+</section>
 <p class="meta-line">— = {d.notReported}. {d.per100}.</p>

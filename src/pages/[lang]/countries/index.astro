@@ -24,7 +24,7 @@ const stats = countries.map((c) => ({
 >
   <h1>{d.countriesIndex.title}</h1>
   <p class="lede">{d.countriesIndex.lede}</p>
-  <div class="table-scroll" role="region" tabindex="0" aria-labelledby="countries-caption">
+  <section class="table-scroll" tabindex="0" aria-labelledby="countries-caption">
     <table>
       <caption id="countries-caption">{d.countriesIndex.title}</caption>
       <thead>
@@ -50,6 +50,6 @@ const stats = countries.map((c) => ({
         }
       </tbody>
     </table>
-  </div>
+  </section>
   <p class="meta-line">{d.countryDetail.retailersNote}</p>
 </BaseLayout>

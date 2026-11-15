@@ -70,7 +70,7 @@ const jsonLd = [
   </section>
 
   <div class="two-col">
-    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="bands-cap">
+    <section class="table-scroll" tabindex="0" aria-labelledby="bands-cap">
       <table>
         <caption id="bands-cap">{m.gradeTableCaption}</caption>
         <thead><tr><th scope="col">{m.band}</th><th scope="col">{m.condition}</th></tr></thead>
@@ -78,8 +78,8 @@ const jsonLd = [
           {gradeBands.map((b) => <tr><th scope="row">{b.g}: {d.grade.text[b.g]}</th><td>{b.cond}</td></tr>)}
         </tbody>
       </table>
-    </div>
-    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="tiers-cap">
+    </section>
+    <section class="table-scroll" tabindex="0" aria-labelledby="tiers-cap">
       <table>
         <caption id="tiers-cap">{m.tierTableCaption}</caption>
         <thead><tr><th scope="col">{m.band}</th><th scope="col">{m.condition}</th><th scope="col">{m.effect}</th></tr></thead>
@@ -87,7 +87,7 @@ const jsonLd = [
           {tiers.map((x) => <tr><th scope="row">{x.t}<span class="sci">{d.hgTier[x.t]}</span></th><td>{x.cond}</td><td>{x.eff}</td></tr>)}
         </tbody>
       </table>
-    </div>
+    </section>
   </div>
 
   <section aria-labelledby="spec-h" class="prose">
@@ -103,7 +103,7 @@ const jsonLd = [
 
   <section aria-labelledby="ref-h">
     <h2 id="ref-h">{m.references}</h2>
-    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="ref-cap">
+    <section class="table-scroll" tabindex="0" aria-labelledby="ref-cap">
       <table>
         <caption id="ref-cap">{m.refCaption}</caption>
         <thead><tr><th scope="col">{m.refName}</th><th scope="col">{m.refValue}</th><th scope="col">{m.refSource}</th></tr></thead>
@@ -123,7 +123,7 @@ const jsonLd = [
           }
         </tbody>
       </table>
-    </div>
+    </section>
   </section>
 
   <section aria-labelledby="std-h" class="prose">

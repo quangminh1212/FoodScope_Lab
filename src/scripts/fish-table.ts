@@ -133,7 +133,12 @@ if (table) {
         announce();
       }, 0);
     });
-    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters();
+      writeUrl();
+      announce();
+    });
   }
   if (noJs) noJs.hidden = true;
   readUrl();

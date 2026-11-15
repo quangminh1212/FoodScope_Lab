@@ -56,7 +56,7 @@ const hasUnverified = rows.some((r) => unverified.has(r.key) && r.value != null)
 const energyPct = pct(p.energy_kj, RI.energy_kj);
 ---
 
-<div class="table-scroll" role="region" tabindex="0" aria-labelledby={`label-cap-${fish.id}`}>
+<section class="table-scroll" tabindex="0" aria-labelledby={`label-cap-${fish.id}`}>
   <table class="label-table">
     <caption id={`label-cap-${fish.id}`}>{fill(d.fishDetail.labelCaption, { form: pick(lang, fish.form, fish.form_vi) })}</caption>
     <thead>
@@ -127,6 +127,6 @@ const energyPct = pct(p.energy_kj, RI.energy_kj);
       }
     </tbody>
   </table>
-</div>
+</section>
 {hasUnverified && <p class="meta-line"><span aria-hidden="true">* </span>{d.fishDetail.unverified}</p>}
 <p class="meta-line">{d.fishDetail.riNote}</p>
