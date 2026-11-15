@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import { langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const x = d.disclaimer;
+---
+
+<BaseLayout
+  lang={lang}
+  path="/disclaimer/"
+  title={x.metaTitle}
+  description={x.description}
+  breadcrumbs={[{ name: d.nav.disclaimer, path: '/disclaimer/' }]}
+>
+  <h1>{x.title}</h1>
+  <div class="prose">
+    {x.paragraphs.map((p) => <p>{p}</p>)}
+    <p><a href={localizePath(lang, '/methodology/')}>{d.nav.methodology}</a></p>
+  </div>
+</BaseLayout>

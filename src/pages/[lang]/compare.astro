@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import GradeBadge from '../../components/grade-badge.astro';
+import Num from '../../components/num.astro';
+import { fishSorted, type FishRecord } from '../../lib/data';
+import { fishName, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { fmtNumber } from '../../lib/format';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const DEFAULT = ['atlantic-salmon-farmed', 'pangasius', 'canned-light-tuna-in-water'];
+const records = fishSorted;
+const isDefault = (f: FishRecord) => DEFAULT.includes(f.id);
+
+type Cell = { kind: 'num'; value: number | null; unit?: string } | { kind: 'text'; text: string } | { kind: 'grade' } | { kind: 'score' };
+const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
+  { label: d.grade.final, cell: () => ({ kind: 'grade' }) },
+  { label: d.table.score, cell: () => ({ kind: 'score' }) },
+  { label: d.form, cell: (f) => ({ kind: 'text', text: d.formValues[f.formCategory] }) },
+  { label: d.production, cell: (f) => ({ kind: 'text', text: d.productionValues[f.production] }) },
+  { label: `${d.nutrients.energy} (kJ)`, cell: (f) => ({ kind: 'num', value: f.per_100g.energy_kj }) },
+  { label: `${d.nutrients.energy} (kcal)`, cell: (f) => ({ kind: 'num', value: f.per_100g.energy_kcal }) },
+  { label: `${d.nutrients.protein} (g)`, cell: (f) => ({ kind: 'num', value: f.per_100g.protein_g }) },
+  { label: `${d.nutrients.fat} (g)`, cell: (f) => ({ kind: 'num', value: f.per_100g.fat_g }) },
+  { label: `${d.nutrients.satFat} (g)`, cell: (f) => ({ kind: 'num', value: f.per_100g.saturated_fat_g }) },
+  { label: `${d.nutrients.epaDha} (mg)`, cell: (f) => ({ kind: 'num', value: f.per_100g.epa_dha_mg }) },
+  { label: `${d.nutrients.sodium} (mg)`, cell: (f) => ({ kind: 'num', value: f.per_100g.sodium_mg }) },
+  { label: `${d.nutrients.vitD} (µg)`, cell: (f) => ({ kind: 'num', value: f.per_100g.vitamin_d_ug }) },
+  { label: `${d.nutrients.b12} (µg)`, cell: (f) => ({ kind: 'num', value: f.per_100g.vitamin_b12_ug }) },
+  { label: `${d.nutrients.selenium} (µg)`, cell: (f) => ({ kind: 'num', value: f.per_100g.selenium_ug }) },
+  { label: `${d.nutrients.mercury} (mg/kg)`, cell: (f) => ({ kind: 'num', value: f.mercury.mean_ppm }) },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  path="/compare/"
+  title={d.compare.metaTitle}
+  description={d.compare.description}
+  breadcrumbs={[{ name: d.nav.compare, path: '/compare/' }]}
+  current="compare"
+>
+  <h1>{d.compare.title}</h1>
+  <p class="lede">{d.compare.lede}</p>
+
+  <form id="compare-form" method="get" action={localizePath(lang, '/compare/')} data-limit={d.compare.limit} data-selected={d.compare.selected}>
+    <fieldset class="check-grid">
+      <legend>{d.compare.choose}</legend>
+      {
+        records.map((f) => (
+          <label>
+            <input type="checkbox" name="fish" value={f.id} checked={isDefault(f)} data-name={fishName(f, lang)} />
+            {fishName(f, lang)}
+          </label>
+        ))
+      }
+    </fieldset>
+    <p class="no-print"><button class="btn btn-primary" type="submit" data-compare-submit>{d.compare.submit}</button></p>
+  </form>
+  <noscript><p class="meta-line">{d.compare.noJs}</p></noscript>
+  <p id="compare-status" class="status" role="status" aria-live="polite"></p>
+
+  <div class="table-scroll" role="region" tabindex="0" aria-labelledby="compare-caption">
+    <table id="compare-table">
+      <caption id="compare-caption">{d.compare.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{d.compare.attribute}</th>
+          {
+            records.map((f) => (
+              <th scope="col" data-col={f.id} hidden={!isDefault(f)}>
+                <a href={localizePath(lang, `/fish/${f.id}/`)}>{fishName(f, lang)}</a>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {records.map((f) => {
+                const c = r.cell(f);
+                return (
+                  <td data-col={f.id} hidden={!isDefault(f)} class:list={[c.kind === 'num' && 'num']}>
+                    {c.kind === 'grade' && <GradeBadge lang={lang} grade={f.score.grade} />}
+                    {c.kind === 'score' &&
+                      (f.score.status === 'RATED' ? (
+                        <data value={String(f.score.S)}>{fmtNumber(f.score.S, lang, 1, 1)}</data>
+                      ) : (
+                        <span class="na">{d.grade.notRated}</span>
+                      ))}
+                    {c.kind === 'text' && c.text}
+                    {c.kind === 'num' && <Num lang={lang} value={c.value} compact />}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="meta-line">— = {d.notReported}. {d.per100}.</p>
+</BaseLayout>
+
+<script>
+  import '../../scripts/compare';
+</script>

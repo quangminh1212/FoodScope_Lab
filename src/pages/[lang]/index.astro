@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import FishTable from '../../components/fish-table.astro';
+import { DATE_PUBLISHED, LAST_MODIFIED, SITE_NAME, SITE_URL } from '../../config';
+import { countries, fishSorted } from '../../lib/data';
+import { findings } from '../../lib/findings';
+import { countryName, fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { fmtDate } from '../../lib/format';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: new URL(localizePath(lang, '/'), SITE_URL).href,
+    inLanguage: lang,
+    description: d.home.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL + '/',
+    logo: new URL('/icon-512.png', SITE_URL).href,
+  },
+];
+---
+
+<BaseLayout lang={lang} path="/" title={d.home.metaTitle} description={d.home.description} jsonLd={jsonLd} current="home">
+  <h1>{d.home.title}</h1>
+  <p class="lede">{fill(d.home.lede, { n: fishSorted.length })}</p>
+  <p class="meta-line">
+    <time datetime={DATE_PUBLISHED}>{fmtDate(DATE_PUBLISHED, lang)}</time>
+    {LAST_MODIFIED !== DATE_PUBLISHED && <Fragment> · {fmtDate(LAST_MODIFIED, lang)}</Fragment>}
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href={localizePath(lang, '/fish/')}>{d.home.ctaTable}</a>
+    <a class="btn" href={localizePath(lang, '/methodology/')}>{d.home.ctaMethod}</a>
+  </div>
+
+  <section aria-labelledby="findings-h">
+    <h2 id="findings-h">{d.home.findingsTitle}</h2>
+    <ul class="prose">
+      {findings(lang).map((f) => <li>{f}</li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="top-h">
+    <h2 id="top-h">{d.home.topTitle}</h2>
+    <FishTable lang={lang} records={fishSorted.slice(0, 8)} caption={d.home.topCaption} id="top-fish" />
+    <p><a href={localizePath(lang, '/fish/')}>{d.home.ctaTable}</a></p>
+  </section>
+
+  <section aria-labelledby="countries-h">
+    <h2 id="countries-h">{d.home.countriesTitle}</h2>
+    <p>{d.home.countriesLede}</p>
+    <ul class="card-grid">
+      {
+        countries.map((c) => (
+          <li class="card">
+            <a href={localizePath(lang, `/countries/${c.code.toLowerCase()}/`)}>{countryName(c, lang)}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="about-h" class="info">
+    <h2 id="about-h">{d.home.aboutTitle}</h2>
+    <p>{d.home.aboutBody}</p>
+    <p><a href={localizePath(lang, '/disclaimer/')}>{d.nav.disclaimer}</a> · <a href={localizePath(lang, '/about/')}>{d.nav.about}</a></p>
+  </section>
+</BaseLayout>

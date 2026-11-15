@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import { methodologyFile } from '../../lib/data';
+import { renderMarkdown } from '../../lib/markdown';
+import { langStaticPaths, t, type Lang } from '../../lib/i18n';
+import { LAST_MODIFIED, SCORE_VERSION, SITE_URL } from '../../config';
+import { fmtDate } from '../../lib/format';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.methodology;
+const specHtml = renderMarkdown(methodologyFile.score_method_markdown, { headingShift: 1, dropFirstH1: true, idPrefix: 'spec-' });
+const enAttr = lang === 'en' ? undefined : 'en';
+
+const gradeBands = [
+  { g: 'A', cond: 'S ≥ 32' },
+  { g: 'B', cond: '20 ≤ S < 32' },
+  { g: 'C', cond: '12 ≤ S < 20' },
+  { g: 'D', cond: '4 ≤ S < 12' },
+  { g: 'E', cond: 'S < 4' },
+] as const;
+const tiers = [
+  { t: 'Hg0', cond: '≤ 0.15 mg/kg', eff: '—' },
+  { t: 'Hg1', cond: '0.15 < Hg ≤ 0.46 mg/kg', eff: '≤ B' },
+  { t: 'Hg2', cond: '> 0.46 mg/kg / FDA/EPA “Choices to Avoid”', eff: '≤ C' },
+  { t: 'Hg3', cond: '> 1.0 mg/kg', eff: '≤ D' },
+  { t: 'UNKNOWN', cond: 'null', eff: '—' },
+] as const;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: m.metaTitle,
+    inLanguage: lang,
+    dateModified: LAST_MODIFIED,
+    version: SCORE_VERSION,
+    url: `${SITE_URL}/${lang}/methodology/`,
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  path="/methodology/"
+  title={m.metaTitle}
+  description={m.description}
+  breadcrumbs={[{ name: d.nav.methodology, path: '/methodology/' }]}
+  jsonLd={jsonLd}
+  ogType="article"
+  current="methodology"
+>
+  <h1>{m.title}</h1>
+  <p class="lede">{m.lede}</p>
+  <p class="meta-line">
+    FoodScope Score v{SCORE_VERSION} · <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time>
+  </p>
+  <p class="notice">{d.disclaimerShort}</p>
+
+  <section aria-labelledby="brief-h" class="prose">
+    <h2 id="brief-h">{m.summaryTitle}</h2>
+    <ul>{m.summary.map((s) => <li>{s}</li>)}</ul>
+  </section>
+
+  <div class="two-col">
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="bands-cap">
+      <table>
+        <caption id="bands-cap">{m.gradeTableCaption}</caption>
+        <thead><tr><th scope="col">{m.band}</th><th scope="col">{m.condition}</th></tr></thead>
+        <tbody>
+          {gradeBands.map((b) => <tr><th scope="row">{b.g}: {d.grade.text[b.g]}</th><td>{b.cond}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="tiers-cap">
+      <table>
+        <caption id="tiers-cap">{m.tierTableCaption}</caption>
+        <thead><tr><th scope="col">{m.band}</th><th scope="col">{m.condition}</th><th scope="col">{m.effect}</th></tr></thead>
+        <tbody>
+          {tiers.map((x) => <tr><th scope="row">{x.t}<span class="sci">{d.hgTier[x.t]}</span></th><td>{x.cond}</td><td>{x.eff}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section aria-labelledby="spec-h" class="prose">
+    <h2 id="spec-h">{m.fullSpec}</h2>
+    {lang !== 'en' && <p class="meta-line">{m.fullSpecNote}</p>}
+    <div lang={enAttr} set:html={specHtml} />
+  </section>
+
+  <section aria-labelledby="code-h">
+    <h2 id="code-h">{m.pseudocode}</h2>
+    <pre tabindex="0" aria-labelledby="code-h" lang="en"><code>{methodologyFile.score_pseudocode}</code></pre>
+  </section>
+
+  <section aria-labelledby="ref-h">
+    <h2 id="ref-h">{m.references}</h2>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="ref-cap">
+      <table>
+        <caption id="ref-cap">{m.refCaption}</caption>
+        <thead><tr><th scope="col">{m.refName}</th><th scope="col">{m.refValue}</th><th scope="col">{m.refSource}</th></tr></thead>
+        <tbody lang={enAttr}>
+          {
+            methodologyFile.reference_values.map((r) => (
+              <tr>
+                <th scope="row">{r.name}</th>
+                <td>{r.value}</td>
+                <td><a href={r.url} rel="external">{r.source}</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="std-h" class="prose">
+    <h2 id="std-h">{m.standards}</h2>
+    <p class="meta-line">{m.standardsNote}</p>
+    <details>
+      <summary>{m.standards} ({methodologyFile.web_standards_checklist.length})</summary>
+      <ol lang={enAttr}>{methodologyFile.web_standards_checklist.map((s) => <li>{s}</li>)}</ol>
+    </details>
+  </section>
+</BaseLayout>

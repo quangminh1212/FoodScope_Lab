@@ -1,0 +1,93 @@
+---
+import Num from './num.astro';
+import type { FishRecord } from '../lib/data';
+import { fill, t, type Lang } from '../lib/i18n';
+import { fmtPercent } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  fish: FishRecord;
+}
+const { lang, fish } = Astro.props;
+const d = t(lang);
+const p = fish.per_100g;
+
+// EU Regulation 1169/2011 Annex XIII reference intakes / NRVs.
+const RI = { energy_kj: 8400, fat_g: 70, sat_g: 20, protein_g: 50, salt_g: 6, vit_d: 5, b12: 2.5, se: 55, epa_dha_week: 1750 };
+const salt = p.sodium_mg == null ? null : (p.sodium_mg * 2.5) / 1000;
+const pct = (v: number | null, ri: number) => (v == null ? null : fmtPercent(v / ri, lang));
+
+interface Row {
+  label: string;
+  abbr?: string;
+  value: number | null;
+  unit: string;
+  pct: string | null;
+  pctNote?: string;
+  indent?: boolean;
+  max?: number;
+}
+const rows: Row[] = [
+  { label: d.nutrients.protein, value: p.protein_g, unit: 'g', pct: pct(p.protein_g, RI.protein_g) },
+  { label: d.nutrients.fat, value: p.fat_g, unit: 'g', pct: pct(p.fat_g, RI.fat_g) },
+  { label: d.nutrients.satFat, value: p.saturated_fat_g, unit: 'g', pct: pct(p.saturated_fat_g, RI.sat_g), indent: true },
+  { label: d.nutrients.cholesterol, value: p.cholesterol_mg, unit: 'mg', pct: null },
+  { label: d.nutrients.sodium, value: p.sodium_mg, unit: 'mg', pct: null },
+  { label: d.nutrients.salt, value: salt, unit: 'g', pct: pct(salt, RI.salt_g), indent: true, max: 2 },
+  {
+    label: d.nutrients.epaDha,
+    value: p.epa_dha_mg,
+    unit: 'mg',
+    pct: pct(p.epa_dha_mg, RI.epa_dha_week),
+    pctNote: d.fishDetail.weekly,
+  },
+  { label: d.nutrients.vitD, value: p.vitamin_d_ug, unit: 'µg', pct: pct(p.vitamin_d_ug, RI.vit_d) },
+  { label: d.nutrients.b12, value: p.vitamin_b12_ug, unit: 'µg', pct: pct(p.vitamin_b12_ug, RI.b12) },
+  { label: d.nutrients.selenium, value: p.selenium_ug, unit: 'µg', pct: pct(p.selenium_ug, RI.se) },
+];
+const energyPct = pct(p.energy_kj, RI.energy_kj);
+---
+
+<div class="table-scroll" role="region" tabindex="0" aria-labelledby={`label-cap-${fish.id}`}>
+  <table class="label-table">
+    <caption id={`label-cap-${fish.id}`}>{fill(d.fishDetail.labelCaption, { form: fish.form })}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{d.fishDetail.labelTitle}</th>
+        <th scope="col" class="num">{d.per100.split(',')[0]}</th>
+        <th scope="col" class="num">{d.fishDetail.riColumn}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{d.nutrients.energy}</th>
+        <td class="num">
+          {
+            p.energy_kj == null && p.energy_kcal == null ? (
+              <Num lang={lang} value={null} />
+            ) : (
+              <Fragment>
+                <Num lang={lang} value={p.energy_kj} unit="kJ" compact /> / <Num lang={lang} value={p.energy_kcal} unit="kcal" compact />
+              </Fragment>
+            )
+          }
+        </td>
+        <td class="num">{energyPct ?? ''}</td>
+      </tr>
+      {
+        rows.map((r) => (
+          <tr>
+            <th scope="row" class:list={[r.indent && 'indent']}>
+              {r.label}
+            </th>
+            <td class="num">
+              <Num lang={lang} value={r.value} unit={r.unit} max={r.max ?? 3} />
+            </td>
+            <td class="num">{r.pct ? (r.pctNote ? `${r.pct} ${r.pctNote}` : r.pct) : ''}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p class="meta-line">{d.fishDetail.riNote}</p>

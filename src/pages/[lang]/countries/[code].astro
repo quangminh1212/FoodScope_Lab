@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../../layouts/base-layout.astro';
+import GradeBadge from '../../../components/grade-badge.astro';
+import { countries, getFish } from '../../../lib/data';
+import { speciesIdsForRetailString } from '../../../lib/retail';
+import { countryName, fill, fishName, LANGS, localizePath, t, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => countries.map((c) => ({ params: { lang, code: c.code.toLowerCase() } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const c = countries.find((x) => x.code.toLowerCase() === Astro.params.code)!;
+const name = countryName(c, lang);
+const path = `/countries/${c.code.toLowerCase()}/`;
+const items = c.commonly_retailed_species.map((s) => ({ s, records: speciesIdsForRetailString(s).map(getFish) }));
+const enAttr = lang === 'en' ? undefined : 'en';
+---
+
+<BaseLayout
+  lang={lang}
+  path={path}
+  title={fill(d.countryDetail.metaTitle, { country: name })}
+  description={fill(d.countryDetail.description, { country: name })}
+  breadcrumbs={[
+    { name: d.nav.countries, path: '/countries/' },
+    { name, path },
+  ]}
+  current="countries"
+>
+  <h1>{name}</h1>
+  {lang !== 'en' && <p class="meta-line">{d.countryDetail.englishNote}</p>}
+
+  <section aria-labelledby="species-h">
+    <h2 id="species-h">{d.countryDetail.species}</h2>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="species-caption">
+      <table>
+        <caption id="species-caption">{fill(d.countryDetail.speciesCaption, { country: name })}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{d.countryDetail.retailItem}</th>
+            <th scope="col">{d.countryDetail.scored}</th>
+            <th scope="col">{d.grade.final}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            items.map(({ s, records }) => (
+              <tr>
+                <th scope="row" lang={enAttr}>
+                  {s}
+                </th>
+                <td>
+                  {records.length === 0 ? (
+                    <span class="na">{d.countryDetail.notScored}</span>
+                  ) : (
+                    records.map((f, i) => (
+                      <Fragment>
+                        {i > 0 && <br />}
+                        <a href={localizePath(lang, `/fish/${f.id}/`)}>{fishName(f, lang)}</a>
+                      </Fragment>
+                    ))
+                  )}
+                </td>
+                <td>
+                  {records.map((f, i) => (
+                    <Fragment>
+                      {i > 0 && <br />}
+                      <GradeBadge lang={lang} grade={f.score.grade} />
+                    </Fragment>
+                  ))}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="retail-h">
+    <h2 id="retail-h">{d.countryDetail.retailers}</h2>
+    <ul>
+      {c.major_retailers.map((r) => <li>{r}</li>)}
+    </ul>
+    <p class="meta-line">{d.countryDetail.retailersNote}</p>
+  </section>
+
+  <section aria-labelledby="advice-h" class="prose">
+    <h2 id="advice-h">{d.countryDetail.advice}</h2>
+    <p lang={enAttr}><strong>{c.national_fish_advice.authority}</strong></p>
+    <p lang={enAttr}>{c.national_fish_advice.summary}</p>
+    <p><a href={c.national_fish_advice.url} rel="external">{d.sourceLabel}</a></p>
+  </section>
+
+  <section aria-labelledby="label-h" class="prose">
+    <h2 id="label-h">{d.countryDetail.labelling}</h2>
+    <p lang={enAttr}>{c.labeling_rules}</p>
+  </section>
+
+  <section aria-labelledby="fct-h" class="prose">
+    <h2 id="fct-h">{d.countryDetail.fct}</h2>
+    <p lang={enAttr}>{c.national_composition_table.name}</p>
+    <p><a href={c.national_composition_table.url} rel="external">{d.sourceLabel}</a></p>
+  </section>
+
+  <section aria-labelledby="src-h" class="prose sources-list">
+    <h2 id="src-h">{d.countryDetail.sources}</h2>
+    <ol>
+      {
+        c.sources.map((u) => (
+          <li>
+            <a href={u} rel="external">
+              {u.replace(/^https?:\/\//, '')}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</BaseLayout>

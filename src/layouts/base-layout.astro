@@ -1,0 +1,210 @@
+---
+import '../styles/global.css';
+import { CONTACT_EMAIL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, SITE_URL } from '../config';
+import { LANGS, localizePath, t, type Lang } from '../lib/i18n';
+import { fmtDate, htmlLang, ogLocale } from '../lib/format';
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  lang: Lang;
+  /** Language-neutral path, e.g. "/fish/". */
+  path: string;
+  title: string;
+  description: string;
+  breadcrumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  /** Nav key to mark as current. */
+  current?: string;
+}
+
+const { lang, path, title, description, breadcrumbs = [], jsonLd = [], ogType = 'website', noindex = false, current } =
+  Astro.props;
+const d = t(lang);
+const other: Lang = lang === 'en' ? 'vi' : 'en';
+const brandSuffix = ` | ${SITE_NAME}`;
+const fullTitle = title.length + brandSuffix.length <= 60 ? `${title}${brandSuffix}` : title;
+const canonical = new URL(localizePath(lang, path), SITE_URL).href;
+const alternates = LANGS.map((l) => ({ lang: l, href: new URL(localizePath(l, path), SITE_URL).href }));
+const xDefault = new URL(localizePath('en', path), SITE_URL).href;
+const ogImage = new URL('/og-image.png', SITE_URL).href;
+
+const navItems: { key: keyof typeof d.nav; path: string }[] = [
+  { key: 'home', path: '/' },
+  { key: 'fish', path: '/fish/' },
+  { key: 'compare', path: '/compare/' },
+  { key: 'countries', path: '/countries/' },
+  { key: 'methodology', path: '/methodology/' },
+  { key: 'sources', path: '/sources/' },
+];
+const footerItems: { key: keyof typeof d.nav; path: string }[] = [
+  { key: 'methodology', path: '/methodology/' },
+  { key: 'sources', path: '/sources/' },
+  { key: 'data', path: '/data/' },
+  { key: 'about', path: '/about/' },
+  { key: 'privacy', path: '/privacy/' },
+  { key: 'disclaimer', path: '/disclaimer/' },
+];
+
+const crumbs: Crumb[] = path === '/' ? [] : [{ name: d.nav.home, path: '/' }, ...breadcrumbs];
+const ld: Record<string, unknown>[] = [...jsonLd];
+if (crumbs.length > 0) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: new URL(localizePath(lang, c.path), SITE_URL).href,
+    })),
+  });
+}
+// Escape "<" so JSON-LD can never close the script element early.
+const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b5c6b" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="text/csv" href="/data/foodscope-fish-2026.csv" title="FoodScope dataset (CSV)" />
+    <link rel="alternate" type="application/json" href="/data/foodscope-fish-2026.json" title="FoodScope dataset (JSON)" />
+
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="FoodScope Lab logo: a magnifying glass over a fish on a teal background" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[other]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="FoodScope Lab logo: a magnifying glass over a fish on a teal background" />
+
+    <script is:inline src="/theme-init.js"></script>
+    {ldJson.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{d.skip}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={localizePath(lang, '/')} aria-label={`${SITE_NAME}, ${d.nav.home}`}>
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>{SITE_NAME}</span>
+        </a>
+        <nav class="main-nav" aria-label={d.navLabel}>
+          <ul>
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={localizePath(lang, item.path)} aria-current={current === item.key ? 'page' : undefined}>
+                    {d.nav[item.key]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="header-tools">
+          <a
+            class="lang-switch"
+            href={localizePath(other, path)}
+            hreflang={other}
+            lang={other}
+            aria-label={d.switchLang}
+          >
+            <span aria-hidden="true">{other.toUpperCase()}</span>
+            <span>{d.otherLangLabel}</span>
+          </a>
+          <button class="btn theme-toggle" type="button" aria-pressed="false" hidden data-theme-toggle>
+            <span aria-hidden="true">◐</span>
+            <span>{d.theme.toggle}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    {
+      crumbs.length > 0 && (
+        <nav class="container breadcrumb" aria-label={d.breadcrumbLabel}>
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>
+                {i === crumbs.length - 1 ? (
+                  <a href={localizePath(lang, c.path)} aria-current="page">
+                    {c.name}
+                  </a>
+                ) : (
+                  <a href={localizePath(lang, c.path)}>{c.name}</a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <main id="main" class="container" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <nav aria-label={d.footerNavLabel}>
+          <ul>
+            {footerItems.map((item) => (
+              <li>
+                <a href={localizePath(lang, item.path)}>{d.nav[item.key]}</a>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{d.footer.corrections}</a>
+            </li>
+          </ul>
+        </nav>
+        <p>
+          <strong>{d.footer.notAdvice}</strong>
+          {' '}
+          <a href={localizePath(lang, '/methodology/')}>{d.methodLink}</a>
+        </p>
+        <p>{d.footer.independence}</p>
+        <p>
+          {d.footer.updated}: <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time>. {d.footer.version}
+          v{SCORE_VERSION}. {d.footer.license}
+        </p>
+        <p class="print-only">{canonical}</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

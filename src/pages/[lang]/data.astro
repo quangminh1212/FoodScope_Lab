@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import { datasetJsonLd } from '../../lib/jsonld';
+import { langStaticPaths, t, type Lang } from '../../lib/i18n';
+import { DATA_LICENSE_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, SITE_URL } from '../../config';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const x = d.data;
+const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish nutrition and mercury dataset, FoodScope Score v${SCORE_VERSION} [Data set]. ${SITE_URL}/${lang}/data/ (CC BY 4.0).`;
+---
+
+<BaseLayout
+  lang={lang}
+  path="/data/"
+  title={x.metaTitle}
+  description={x.description}
+  breadcrumbs={[{ name: d.nav.data, path: '/data/' }]}
+  jsonLd={[datasetJsonLd(lang)]}
+>
+  <h1>{x.title}</h1>
+  <p class="lede">{x.lede}</p>
+
+  <h2>{x.files}</h2>
+  <ul class="card-grid">
+    <li class="card">
+      <h3>CSV</h3>
+      <p>{x.csv}</p>
+      <a class="btn btn-primary" href="/data/foodscope-fish-2026.csv" download type="text/csv">foodscope-fish-2026.csv</a>
+    </li>
+    <li class="card">
+      <h3>JSON</h3>
+      <p>{x.json}</p>
+      <a class="btn btn-primary" href="/data/foodscope-fish-2026.json" download type="application/json">foodscope-fish-2026.json</a>
+    </li>
+  </ul>
+
+  <section class="prose" aria-labelledby="lic-h">
+    <h2 id="lic-h">{x.license}</h2>
+    <p>{x.licenseBody}</p>
+    <p><a href={DATA_LICENSE_URL} rel="license external">Creative Commons Attribution 4.0 International</a></p>
+  </section>
+
+  <section class="prose" aria-labelledby="cite-h">
+    <h2 id="cite-h">{x.citation}</h2>
+    <p><code>{citation}</code></p>
+  </section>
+
+  <section class="prose" aria-labelledby="fields-h">
+    <h2 id="fields-h">{x.fields}</h2>
+    <ul>{x.fieldsBody.map((f) => <li>{f}</li>)}</ul>
+  </section>
+</BaseLayout>

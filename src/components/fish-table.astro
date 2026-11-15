@@ -1,0 +1,115 @@
+---
+import GradeBadge from './grade-badge.astro';
+import Num from './num.astro';
+import type { FishRecord } from '../lib/data';
+import { fishName, localizePath, t, type Lang } from '../lib/i18n';
+import { fmtNumber } from '../lib/format';
+
+interface Props {
+  lang: Lang;
+  records: FishRecord[];
+  caption: string;
+  id: string;
+  sortable?: boolean;
+}
+const { lang, records, caption, id, sortable = false } = Astro.props;
+const d = t(lang);
+
+const cols = [
+  { key: 'name', label: d.table.name, num: false },
+  { key: 'grade', label: d.table.grade, num: false },
+  { key: 'score', label: d.table.score, num: true },
+  { key: 'kcal', label: d.table.kcal, num: true },
+  { key: 'protein', label: d.table.protein, num: true },
+  { key: 'epa-dha', label: d.table.epaDha, num: true },
+  { key: 'sodium', label: d.table.sodium, num: true },
+  { key: 'mercury', label: d.table.mercury, num: true },
+] as const;
+const sv = (v: number | null) => (v == null ? '' : String(v));
+---
+
+<div class="table-scroll" role="region" tabindex="0" aria-labelledby={`${id}-caption`}>
+  <table
+    id={id}
+    data-sortable={sortable ? 'true' : undefined}
+    data-sorted-asc={sortable ? d.table.sortedAsc : undefined}
+    data-sorted-desc={sortable ? d.table.sortedDesc : undefined}
+  >
+    <caption id={`${id}-caption`}>{caption}</caption>
+    <thead>
+      <tr>
+        {
+          cols.map((c) => (
+            <th
+              scope="col"
+              class:list={[c.num && 'num']}
+              data-key={c.key}
+              aria-sort={sortable && c.key === 'score' ? 'descending' : undefined}
+            >
+              {c.label}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        records.map((f) => {
+          const s = f.score;
+          const rated = s.status === 'RATED';
+          return (
+            <tr
+              data-id={f.id}
+              data-country={f.countries.join(' ')}
+              data-water={f.water_type}
+              data-production={f.production}
+              data-form={f.formCategory}
+              data-grade={s.grade ?? 'none'}
+            >
+              <th scope="row" data-sort={fishName(f, lang)}>
+                <a href={localizePath(lang, `/fish/${f.id}/`)}>{fishName(f, lang)}</a>
+                <span class="sci" lang="la">
+                  {f.scientific_name}
+                </span>
+              </th>
+              <td data-sort={s.grade ?? 'Z'}>
+                <GradeBadge lang={lang} grade={s.grade} showText={false} />
+                {rated && s.grade !== s.nutrition_grade && (
+                  <span class="visually-hidden">
+                    {' '}
+                    ({d.grade.capNote})
+                  </span>
+                )}
+                {rated && s.grade !== s.nutrition_grade && (
+                  <span aria-hidden="true" title={d.grade.capNote}>
+                    {' '}
+                    ⚠
+                  </span>
+                )}
+              </td>
+              <td class="num" data-sort={rated ? String(s.S_raw) : ''}>
+                {rated ? <data value={String(s.S)}>{fmtNumber(s.S, lang, 1, 1)}</data> : <span class="na">{d.grade.notRated}</span>}
+              </td>
+              <td class="num" data-sort={sv(f.per_100g.energy_kcal)}>
+                <Num lang={lang} value={f.per_100g.energy_kcal} compact />
+              </td>
+              <td class="num" data-sort={sv(f.per_100g.protein_g)}>
+                <Num lang={lang} value={f.per_100g.protein_g} compact />
+              </td>
+              <td class="num" data-sort={sv(f.per_100g.epa_dha_mg)}>
+                <Num lang={lang} value={f.per_100g.epa_dha_mg} compact />
+              </td>
+              <td class="num" data-sort={sv(f.per_100g.sodium_mg)}>
+                <Num lang={lang} value={f.per_100g.sodium_mg} compact />
+              </td>
+              <td class="num" data-sort={sv(f.mercury.mean_ppm)}>
+                <Num lang={lang} value={f.mercury.mean_ppm} compact />
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+<p class="meta-line">— = {d.notReported}. {d.per100}.</p>

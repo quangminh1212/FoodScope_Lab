@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/base-layout.astro';
+import { countries } from '../../../lib/data';
+import { speciesIdsForRetailString } from '../../../lib/retail';
+import { countryName, langStaticPaths, localizePath, t, type Lang } from '../../../lib/i18n';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const stats = countries.map((c) => ({
+  c,
+  listed: c.commonly_retailed_species.length,
+  linked: new Set(c.commonly_retailed_species.flatMap(speciesIdsForRetailString)).size,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  path="/countries/"
+  title={d.countriesIndex.metaTitle}
+  description={d.countriesIndex.description}
+  breadcrumbs={[{ name: d.nav.countries, path: '/countries/' }]}
+  current="countries"
+>
+  <h1>{d.countriesIndex.title}</h1>
+  <p class="lede">{d.countriesIndex.lede}</p>
+  <div class="table-scroll" role="region" tabindex="0" aria-labelledby="countries-caption">
+    <table>
+      <caption id="countries-caption">{d.countriesIndex.title}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{d.nav.countries}</th>
+          <th scope="col" class="num">{d.countriesIndex.retailers}</th>
+          <th scope="col" class="num">{d.countriesIndex.species}</th>
+          <th scope="col" class="num">{d.countriesIndex.linked}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          stats.map(({ c, listed, linked }) => (
+            <tr>
+              <th scope="row">
+                <a href={localizePath(lang, `/countries/${c.code.toLowerCase()}/`)}>{countryName(c, lang)}</a>
+              </th>
+              <td class="num"><data value={String(c.major_retailers.length)}>{c.major_retailers.length}</data></td>
+              <td class="num"><data value={String(listed)}>{listed}</data></td>
+              <td class="num"><data value={String(linked)}>{linked}</data></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="meta-line">{d.countryDetail.retailersNote}</p>
+</BaseLayout>

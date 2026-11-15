@@ -1,0 +1,20 @@
+---
+import type { Grade } from '../lib/score';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  grade: Grade | null;
+  size?: 'sm' | 'lg';
+  /** Show the text label next to the letter (always present for screen readers). */
+  showText?: boolean;
+}
+const { lang, grade, size = 'sm', showText = true } = Astro.props;
+const d = t(lang);
+const label = grade ? `${d.grade.label} ${grade}: ${d.grade.text[grade]}` : d.grade.notRated;
+---
+
+<span class:list={['grade', size === 'lg' && 'grade-lg']} data-grade={grade ?? 'none'}>
+  <span class="grade-letter" aria-hidden="true">{grade ?? '–'}</span>
+  {showText ? <span class="grade-text">{label}</span> : <span class="visually-hidden">{label}</span>}
+</span>
