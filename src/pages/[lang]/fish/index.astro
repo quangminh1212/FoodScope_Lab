@@ -64,6 +64,7 @@ const d = t(lang);
         <option value="none">{d.grade.notRated}</option>
       </select>
     </label>
+    <button class="btn" type="submit">{d.filters.apply}</button>
     <button class="btn" type="reset">{d.filters.reset}</button>
   </form>
   <p id="fish-status" class="status" role="status" aria-live="polite" data-template={d.filters.showing}></p>

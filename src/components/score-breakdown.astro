@@ -25,7 +25,7 @@ const neg = [
 const f2 = (v: number) => fmtNumber(v, lang, 2, 2);
 ---
 
-<div class="table-scroll" role="region" tabindex="0" aria-labelledby={`score-cap-${id}`}>
+<section class="table-scroll" tabindex="0" aria-labelledby={`score-cap-${id}`}>
   <table>
     <caption id={`score-cap-${id}`}>{fill(d.fishDetail.scoreCaption, { v: score.score_version })}</caption>
     <thead>
@@ -47,7 +47,7 @@ const f2 = (v: number) => fmtNumber(v, lang, 2, 2);
       }
       <tr>
         <th scope="row">{d.fishDetail.positive} (P)</th>
-        <td class="num"><strong><data value={score.P.toFixed(4)}>{f2(score.P)}</data></strong></td>
+        <td class="num total"><data value={score.P.toFixed(4)}>{f2(score.P)}</data></td>
         <td class="num">50</td>
       </tr>
       {
@@ -61,17 +61,17 @@ const f2 = (v: number) => fmtNumber(v, lang, 2, 2);
       }
       <tr>
         <th scope="row">{d.fishDetail.negative} (N)</th>
-        <td class="num"><strong><data value={score.N.toFixed(4)}>{f2(score.N)}</data></strong></td>
+        <td class="num total"><data value={score.N.toFixed(4)}>{f2(score.N)}</data></td>
         <td class="num">20</td>
       </tr>
       <tr>
         <th scope="row">{d.fishDetail.total}</th>
-        <td class="num"><strong><data value={String(score.S)}>{fmtNumber(score.S, lang, 1, 1)}</data></strong></td>
+        <td class="num total"><data value={String(score.S)}>{fmtNumber(score.S, lang, 1, 1)}</data></td>
         <td class="num">50</td>
       </tr>
     </tbody>
   </table>
-</div>
+</section>
 <p>
   {fill(d.fishDetail.nutritionVsFinal, { n: score.nutrition_grade, c: score.hg_cap, f: score.grade })}
 </p>

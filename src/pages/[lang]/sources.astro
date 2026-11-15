@@ -28,7 +28,7 @@ const usedBy = (row: string) =>
 
   <section aria-labelledby="comp-h">
     <h2 id="comp-h">{s.composition}</h2>
-    <div class="table-scroll sources-list" role="region" tabindex="0" aria-labelledby="comp-cap">
+    <section class="table-scroll sources-list" tabindex="0" aria-labelledby="comp-cap">
       <table>
         <caption id="comp-cap">{s.compositionCaption}</caption>
         <thead><tr><th scope="col">{s.fish}</th><th scope="col">{s.record}</th></tr></thead>
@@ -46,12 +46,12 @@ const usedBy = (row: string) =>
           }
         </tbody>
       </table>
-    </div>
+    </section>
   </section>
 
   <section aria-labelledby="hg-h">
     <h2 id="hg-h">{s.mercury}</h2>
-    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="hg-cap">
+    <section class="table-scroll" tabindex="0" aria-labelledby="hg-cap">
       <table>
         <caption id="hg-cap">{s.mercuryCaption}</caption>
         <thead><tr><th scope="col">{s.row}</th><th scope="col" class="num">{s.mean}</th><th scope="col">{s.category}</th><th scope="col">{s.usedBy}</th></tr></thead>
@@ -68,7 +68,7 @@ const usedBy = (row: string) =>
           }
         </tbody>
       </table>
-    </div>
+    </section>
   </section>
 
   <section aria-labelledby="gu-h" class="prose sources-list">

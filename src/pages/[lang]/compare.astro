@@ -61,7 +61,7 @@ const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
   </form>
   <p id="compare-status" class="status" role="status" aria-live="polite"></p>
 
-  <div class="table-scroll" role="region" tabindex="0" aria-labelledby="compare-caption">
+  <section class="table-scroll" tabindex="0" aria-labelledby="compare-caption">
     <table id="compare-table">
       <caption id="compare-caption">{d.compare.caption}</caption>
       <thead>
@@ -102,7 +102,7 @@ const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
         }
       </tbody>
     </table>
-  </div>
+  </section>
   <p class="meta-line">— = {d.notReported}. {d.per100}.</p>
 </BaseLayout>
 

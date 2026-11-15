@@ -157,7 +157,7 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
             hreflang={other}
             lang={other}
             data-keep-en={other === 'en' ? 'lang-switch' : undefined}
-            aria-label={d.switchLang}
+            title={d.switchLang}
           >
             <span aria-hidden="true">{other.toUpperCase()}</span>
             <span>{d.otherLangLabel}</span>

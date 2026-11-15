@@ -51,7 +51,7 @@ const jsonLd = [
 
   <section aria-labelledby="species-h">
     <h2 id="species-h">{d.countryDetail.species}</h2>
-    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="species-caption">
+    <section class="table-scroll" tabindex="0" aria-labelledby="species-caption">
       <table>
         <caption id="species-caption">{fill(d.countryDetail.speciesCaption, { country: name })}</caption>
         <thead>
@@ -91,7 +91,7 @@ const jsonLd = [
           }
         </tbody>
       </table>
-    </div>
+    </section>
   </section>
 
   <section aria-labelledby="retail-h">
