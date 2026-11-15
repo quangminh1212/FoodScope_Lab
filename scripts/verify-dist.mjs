@@ -65,6 +65,7 @@ for (const f of [
   if (!existsSync(join(dist, f))) errors.push(`missing file: ${f}`);
 }
 
+const hreflangPages = new Map();
 const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 for (const file of html) {
   const rel = relative(dist, file).replace(/\\/g, '/');
@@ -90,8 +91,19 @@ for (const file of html) {
   if (!/<html lang="(en|vi)"/.test(src)) errors.push(`${rel}: missing html lang`);
   if (!/<title>[^<]+<\/title>/.test(src)) errors.push(`${rel}: missing title`);
   if (!/<meta name="viewport"/.test(src)) errors.push(`${rel}: missing viewport`);
-  if (rel !== '404.html' && !/<link rel="canonical"/.test(src)) errors.push(`${rel}: missing canonical`);
-  if (rel.startsWith('en/') || rel.startsWith('vi/')) {
+  if (rel === '404.html') {
+    if (/<link rel="canonical"/.test(src)) errors.push(`${rel}: error page must not declare a canonical`);
+    if (/<link rel="alternate" hreflang=/.test(src)) errors.push(`${rel}: error page must not declare hreflang`);
+    if (!/<meta name="robots" content="noindex/.test(src)) errors.push(`${rel}: missing robots noindex`);
+  } else if (!/<link rel="canonical"/.test(src)) errors.push(`${rel}: missing canonical`);
+  // hreflang reciprocity: record each page's canonical and alternates.
+  const canonical = src.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const alternates = [...src.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => ({
+    lang: m[1],
+    href: m[2],
+  }));
+  if (canonical && alternates.length) hreflangPages.set(canonical, { rel, alternates });
+  if (rel.startsWith('en/') || rel.startsWith('vi/') || rel === '404.html') {
     const h1 = src.match(/<h1\b/g)?.length ?? 0;
     if (h1 !== 1) errors.push(`${rel}: expected one <h1>, found ${h1}`);
     if (!/<main\b[^>]*id="main"/.test(src)) errors.push(`${rel}: missing <main id="main">`);
@@ -101,6 +113,16 @@ for (const file of html) {
   const ids = [...src.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dup.length) errors.push(`${rel}: duplicate id(s) ${[...new Set(dup)].join(', ')}`);
+}
+
+for (const [url, { rel, alternates }] of hreflangPages) {
+  if (!alternates.some((a) => a.href === url)) errors.push(`${rel}: hreflang set does not include the page itself`);
+  for (const a of alternates) {
+    if (a.href === url || a.lang === 'x-default') continue;
+    const target = hreflangPages.get(a.href);
+    if (!target) errors.push(`${rel}: hreflang ${a.lang} -> ${a.href} is not a built page with hreflang`);
+    else if (!target.alternates.some((b) => b.href === url)) errors.push(`${rel}: hreflang ${a.lang} -> ${a.href} is not reciprocal`);
+  }
 }
 
 const big = all.filter((f) => statSync(f).size > 10 * 1024 * 1024);
