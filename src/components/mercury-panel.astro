@@ -1,7 +1,9 @@
 ---
 import Num from './num.astro';
 import type { FishRecord } from '../lib/data';
-import { t, type Lang } from '../lib/i18n';
+import { fill, t, type Lang } from '../lib/i18n';
+import { DATA_RETRIEVED } from '../config';
+import { fmtDate } from '../lib/format';
 
 interface Props {
   lang: Lang;
@@ -12,8 +14,38 @@ const d = t(lang);
 const m = fish.mercury;
 const tier = fish.score.status === 'RATED' ? fish.score.hg_tier : null;
 const warn = tier === 'Hg2' || tier === 'Hg3';
+const ADVICE_URL = 'https://www.fda.gov/food/consumers/advice-about-eating-fish';
+
+// A null category means either "not in the FDA table/advice" (NOT LISTED rows)
+// or "pooled table row whose advice is split by species".
+const notListed = m.species_match.startsWith('NOT LISTED');
+const categoryText = m.fda_epa_category
+  ? d.hgCategory[m.fda_epa_category]
+  : notListed
+    ? d.hgCategory.none
+    : d.hgCategory.split;
+const adviceText = m.fda_epa_category ? d.fishDetail.hgAdvice[m.fda_epa_category] : null;
+
+// Row caveats carried in the species_match annotation.
+const oldSource = /NMFS/i.test(m.species_match);
+const nMatch = /\bn\s*=\s*(\d+)/i.exec(m.species_match);
+const n = nMatch ? Number(nMatch[1]) : null;
+const smallSample = n != null && n < 10;
+const isTableRow = m.source_url !== ADVICE_URL;
 ---
 
+{
+  warn && (
+    <div class="notice" role="note">
+      {m.fda_epa_category === 'choices-to-avoid' && <p>{d.fishDetail.avoidNotice}</p>}
+      {tier === 'Hg3' && <p>{d.fishDetail.hg3Notice}</p>}
+      <p>
+        <a href={ADVICE_URL} rel="external">{d.fishDetail.adviceLink}</a> ({d.retrieved}{' '}
+        <time datetime={DATA_RETRIEVED}>{fmtDate(DATA_RETRIEVED, lang)}</time>)
+      </p>
+    </div>
+  )
+}
 <dl class="facts">
   <dt>{d.fishDetail.mercuryMean}</dt>
   <dd>
@@ -26,9 +58,25 @@ const warn = tier === 'Hg2' || tier === 'Hg3';
         </Fragment>
       )
     }
+    {oldSource && <br />}
+    {oldSource && <span>{d.fishDetail.hgOldSource}</span>}
+    {smallSample && <br />}
+    {smallSample && <span>{fill(d.fishDetail.hgSmallSample, { n: n ?? '' })}</span>}
   </dd>
   <dt>{d.fishDetail.mercuryCategory}</dt>
-  <dd>{m.fda_epa_category ? d.hgCategory[m.fda_epa_category] : d.hgCategory.none}</dd>
+  <dd>
+    {categoryText}
+    {adviceText && <br />}
+    {adviceText && <span>{adviceText}</span>}
+    {
+      !warn && m.fda_epa_category && (
+        <Fragment>
+          <br />
+          <a href={ADVICE_URL} rel="external">{d.fishDetail.adviceLink}</a>
+        </Fragment>
+      )
+    }
+  </dd>
   {
     tier && (
       <Fragment>
@@ -45,6 +93,6 @@ const warn = tier === 'Hg2' || tier === 'Hg3';
   <dd>
     <span lang="en">{m.species_match}</span>
     <br />
-    <a href={m.source_url} rel="external">FDA, Mercury Levels in Commercial Fish and Shellfish (1990–2012)</a>
+    <a href={m.source_url} rel="external">{isTableRow ? d.fishDetail.hgTableLink : d.fishDetail.adviceLink}</a>
   </dd>
 </dl>

@@ -56,7 +56,7 @@ const en = {
   form: 'Form',
   production: 'Production',
   waterType: 'Water',
-  productionValues: { farmed: 'Farmed', wild: 'Wild', mixed: 'Farmed and wild' },
+  productionValues: { farmed: 'Farmed', wild: 'Wild', mixed: 'Not stated / mixed' },
   waterValues: { marine: 'Marine', freshwater: 'Freshwater', diadromous: 'Migratory (sea and river)' },
   formValues: { raw: 'Raw', canned: 'Canned' },
   grade: {
@@ -74,9 +74,9 @@ const en = {
     capNote: 'Capped by mercury tier',
   },
   hgTier: {
-    Hg0: 'Low mercury (FDA/EPA Best Choices range)',
-    Hg1: 'Moderate mercury (FDA/EPA Good Choices range)',
-    Hg2: 'High mercury (FDA/EPA Choices to Avoid)',
+    Hg0: 'Low mercury (mean ≤ 0.15 mg/kg)',
+    Hg1: 'Moderate mercury (mean 0.15–0.46 mg/kg)',
+    Hg2: 'High mercury (mean above 0.46 mg/kg or FDA/EPA Choices to Avoid)',
     Hg3: 'Very high mercury (above EU limit for predatory fish)',
     UNKNOWN: 'Mercury not assessed',
   },
@@ -84,11 +84,13 @@ const en = {
     'best-choice': 'Best Choice',
     'good-choice': 'Good Choice',
     'choices-to-avoid': 'Choice to Avoid',
+    split: 'No single category: the FDA/EPA advice splits this pooled table row by species',
     none: 'Not listed by FDA/EPA',
   },
   flags: {
     PROVISIONAL_HG_NOT_ASSESSED: 'Provisional: mercury not assessed',
-    LIMIT_1_SERVING_WEEK: 'Limit to 1 serving a week for pregnancy and children (FDA/EPA)',
+    LIMIT_1_SERVING_WEEK:
+      'FoodScope mercury tier Hg1 (mean above 0.15 mg/kg): FoodScope suggests at most 1 serving a week during pregnancy and for children. See the FDA/EPA advice category under Mercury.',
     PROVISIONAL_INCOMPLETE_MICRONUTRIENTS: 'Provisional: incomplete micronutrient data',
   },
   missingFields: {
@@ -115,7 +117,7 @@ const en = {
     name: 'Fish',
     grade: 'Grade',
     score: 'Score S',
-    kcal: 'Energy (kcal)',
+    energy: 'Energy (kJ / kcal)',
     protein: 'Protein (g)',
     epaDha: 'EPA+DHA (mg)',
     sodium: 'Sodium (mg)',
@@ -143,7 +145,7 @@ const en = {
     description:
       'Compare 27 fish sold in supermarkets in 8 countries by protein, omega-3, sodium and mercury, with a transparent A–E score and cited sources.',
     lede:
-      'How do the fish on supermarket shelves compare on omega-3, protein, salt and mercury? We scored {n} common species and products with one transparent method, using official food composition tables and FDA mercury monitoring data.',
+      'How do the fish on supermarket shelves compare on omega-3, protein, salt and mercury? We scored {n} common species and products with one transparent method, using official food composition tables and the FDA mercury table (mainly FDA monitoring, 1990–2012).',
     ctaTable: 'See all fish',
     ctaMethod: 'How the score works',
     findingsTitle: 'Key findings',
@@ -160,7 +162,7 @@ const en = {
     gradeA: '{n} fish reach grade A. Oily fish lead because one 100 g portion can cover a week’s EPA+DHA reference intake.',
     capped: 'Mercury lowers the final grade of {n} fish: {names}.',
     hgUnknown: '{n} fish have no sourced mercury value and are graded provisionally.',
-    omega: '{n} fish supply at least 1,750 mg EPA+DHA per 100 g, a full week of the EFSA adequate intake.',
+    omega: '{n} fish supply at least 1,750\u00a0mg EPA+DHA per 100\u00a0g, a full week of the EFSA adequate intake.',
   },
   fishIndex: {
     title: 'All fish',
@@ -177,8 +179,22 @@ const en = {
     labelCaption: 'Nutrition per 100 g edible portion ({form})',
     riColumn: '% reference',
     riNote:
-      'Reference intakes: EU Regulation 1169/2011 Annex XIII (energy 8,400 kJ, fat 70 g, saturates 20 g, protein 50 g, salt 6 g; NRVs vitamin D 5 µg, B12 2.5 µg, selenium 55 µg). EPA+DHA is shown against 1,750 mg a week (EFSA adequate intake 250 mg/day × 7).',
+      'Reference intakes: EU Regulation 1169/2011 Annex XIII (energy 8,400\u00a0kJ, fat 70\u00a0g, saturates 20\u00a0g, protein 50\u00a0g, salt 6\u00a0g; NRVs vitamin D 5\u00a0µg, B12 2.5\u00a0µg, selenium 55\u00a0µg). EPA+DHA is shown against 1,750\u00a0mg a week (EFSA adequate intake 250\u00a0mg/day × 7). Energy in kJ is the figure published by the source, not kcal × 4.184.',
     weekly: 'of weekly',
+    noRi: 'no reference intake (EU 1169/2011 sets none)',
+    unverified: 'Flagged in the source notes as needing a check; shown as published.',
+    avoidNotice:
+      'FDA/EPA list this fish under “Choices to Avoid” (highest mercury levels) in their advice for people who are or might become pregnant, people who are breastfeeding, and children.',
+    hg3Notice: 'Mean mercury is above 1.0 mg/kg, the EU maximum level for predatory fish (Regulation (EU) 2023/915).',
+    adviceLink: 'FDA/EPA, Advice about Eating Fish',
+    hgTableLink: 'FDA, Mercury Levels in Commercial Fish and Shellfish (1990–2012)',
+    hgOldSource: 'This row comes from an older NMFS report quoted in the FDA table, not from FDA 1990–2012 monitoring.',
+    hgSmallSample: 'Based on only {n} samples; use with caution.',
+    hgAdvice: {
+      'best-choice': 'FDA/EPA advice: 2 to 3 servings a week.',
+      'good-choice': 'FDA/EPA advice: 1 serving a week.',
+      'choices-to-avoid': 'FDA/EPA advice: avoid during pregnancy and breastfeeding, and for children.',
+    },
     scoreTitle: 'How this grade was calculated',
     scoreCaption: 'FoodScope Score v{v} components',
     component: 'Component',
@@ -222,7 +238,7 @@ const en = {
     limit: 'You can compare up to 4 fish. Clear one to add another.',
     caption: 'Side-by-side comparison per 100 g edible portion',
     attribute: 'Attribute',
-    noJs: 'Without JavaScript the default comparison is shown.',
+    noJs: 'Choosing fish needs JavaScript. Without it, the default comparison of three fish is shown; every fish is in the full table.',
     selected: 'Comparing {list}.',
   },
   countriesIndex: {
@@ -261,7 +277,8 @@ const en = {
       'Negative points (max 20): sodium 15, saturated fat 5. Energy is shown but not scored.',
       'Grade from S = P − N: A ≥ 32, B 20 to < 32, C 12 to < 20, D 4 to < 12, E < 4.',
       'Mercury caps the grade: moderate mercury at B, FDA/EPA “Choices to Avoid” or > 0.46 mg/kg at C, > 1.0 mg/kg at D.',
-      'Missing protein, EPA+DHA, sodium or saturated fat means “Not rated”. Nothing is imputed.',
+      'Missing protein, EPA+DHA, sodium or saturated fat means “Not rated”.',
+      'FoodScope imputes nothing itself. Some source values are imputed by the publisher (USDA derivation codes CAZN, BFZN and BFSN, such as selenium for seven species); they are used as published and flagged in each fish’s notes. Florida pompano is a labelled proxy for golden pompano.',
     ],
     gradeTableCaption: 'Grade bands for the nutrition score S',
     tierTableCaption: 'Mercury tiers and their effect',
@@ -276,8 +293,11 @@ const en = {
     refName: 'Reference',
     refValue: 'Value',
     refSource: 'Source',
-    standards: 'Web standards this site follows',
-    standardsNote: 'Checklist used to build and review this site (English).',
+    standards: 'Accessibility and web standards',
+    standardsBody: [
+      'This site aims to conform to WCAG 2.2 Level AA. All content can be read without JavaScript; only filtering, sorting and choosing fish to compare need it. The site loads no third-party resources, sets no cookies, and supports light, dark and print styles.',
+      'If you have trouble using any part of the site, tell us at {email}.',
+    ],
   },
   sources: {
     title: 'Sources',
@@ -315,7 +335,7 @@ const en = {
       'All nutrient values are per 100 g edible portion in the form stated in "form".',
       'Empty CSV cells and JSON null mean “not reported in source”; they are never zero.',
       'salt_g_derived = sodium_mg × 2.5 / 1000.',
-      'hg_mean_mg_per_kg is the FDA 1990–2012 species mean (mg/kg = ppm); hg_source_row names the exact table row.',
+      'hg_mean_mg_per_kg is the species mean from the FDA table “Mercury Levels in Commercial Fish and Shellfish (1990–2012)” (mg/kg = ppm). A few rows of that table come from older NMFS reports; hg_source_row names the exact row, its source and sample size.',
       'score_S is rounded to one decimal; grades were assigned from the unrounded value.',
     ],
   },
@@ -370,6 +390,15 @@ const en = {
   sourceLabel: 'Source',
   retrieved: 'retrieved',
   englishSource: 'Source text in English',
+  layout: {
+    ogImageAlt: 'FoodScope Lab logo: a magnifying glass over a fish on a teal background',
+    datasetCsv: 'FoodScope dataset (CSV)',
+    datasetJson: 'FoodScope dataset (JSON)',
+  },
+  abbr: {
+    epa: 'eicosapentaenoic acid',
+    dha: 'docosahexaenoic acid',
+  },
 };
 
 export type Dict = typeof en;
@@ -410,7 +439,7 @@ const vi: Dict = {
   form: 'Dạng',
   production: 'Nguồn gốc',
   waterType: 'Môi trường',
-  productionValues: { farmed: 'Nuôi', wild: 'Tự nhiên', mixed: 'Nuôi và tự nhiên' },
+  productionValues: { farmed: 'Nuôi', wild: 'Tự nhiên', mixed: 'Không ghi rõ / hỗn hợp' },
   waterValues: { marine: 'Nước mặn', freshwater: 'Nước ngọt', diadromous: 'Di cư (biển và sông)' },
   formValues: { raw: 'Tươi sống', canned: 'Đóng hộp' },
   grade: {
@@ -428,9 +457,9 @@ const vi: Dict = {
     capNote: 'Bị giới hạn bởi mức thủy ngân',
   },
   hgTier: {
-    Hg0: 'Thủy ngân thấp (nhóm Best Choices của FDA/EPA)',
-    Hg1: 'Thủy ngân vừa (nhóm Good Choices của FDA/EPA)',
-    Hg2: 'Thủy ngân cao (FDA/EPA khuyên tránh)',
+    Hg0: 'Thủy ngân thấp (trung bình ≤ 0,15 mg/kg)',
+    Hg1: 'Thủy ngân vừa (trung bình 0,15–0,46 mg/kg)',
+    Hg2: 'Thủy ngân cao (trung bình trên 0,46 mg/kg hoặc FDA/EPA khuyên tránh)',
     Hg3: 'Thủy ngân rất cao (vượt giới hạn EU cho cá săn mồi)',
     UNKNOWN: 'Chưa đánh giá thủy ngân',
   },
@@ -438,11 +467,13 @@ const vi: Dict = {
     'best-choice': 'Best Choice (lựa chọn tốt nhất)',
     'good-choice': 'Good Choice (lựa chọn tốt)',
     'choices-to-avoid': 'Choice to Avoid (nên tránh)',
+    split: 'Không có nhóm chung: khuyến nghị FDA/EPA tách dòng gộp này theo từng loài',
     none: 'FDA/EPA không liệt kê',
   },
   flags: {
     PROVISIONAL_HG_NOT_ASSESSED: 'Tạm thời: chưa đánh giá thủy ngân',
-    LIMIT_1_SERVING_WEEK: 'Phụ nữ mang thai và trẻ em: tối đa 1 khẩu phần mỗi tuần (FDA/EPA)',
+    LIMIT_1_SERVING_WEEK:
+      'Mức thủy ngân Hg1 của FoodScope (trung bình trên 0,15 mg/kg): FoodScope khuyên phụ nữ mang thai và trẻ em ăn tối đa 1 khẩu phần mỗi tuần. Xem nhóm khuyến nghị FDA/EPA trong mục Thủy ngân.',
     PROVISIONAL_INCOMPLETE_MICRONUTRIENTS: 'Tạm thời: thiếu dữ liệu vi chất',
   },
   missingFields: {
@@ -469,7 +500,7 @@ const vi: Dict = {
     name: 'Loại cá',
     grade: 'Hạng',
     score: 'Điểm S',
-    kcal: 'Năng lượng (kcal)',
+    energy: 'Năng lượng (kJ / kcal)',
     protein: 'Protein (g)',
     epaDha: 'EPA+DHA (mg)',
     sodium: 'Natri (mg)',
@@ -497,7 +528,7 @@ const vi: Dict = {
     description:
       'So sánh 27 loại cá bán tại siêu thị ở 8 quốc gia theo protein, omega-3, natri và thủy ngân, với thang điểm A–E minh bạch và nguồn trích dẫn.',
     lede:
-      'Cá trên kệ siêu thị khác nhau thế nào về omega-3, protein, muối và thủy ngân? Chúng tôi chấm điểm {n} loài và sản phẩm phổ biến bằng một phương pháp minh bạch, dựa trên bảng thành phần thực phẩm chính thức và dữ liệu giám sát thủy ngân của FDA.',
+      'Cá trên kệ siêu thị khác nhau thế nào về omega-3, protein, muối và thủy ngân? Chúng tôi chấm điểm {n} loài và sản phẩm phổ biến bằng một phương pháp minh bạch, dựa trên bảng thành phần thực phẩm chính thức và bảng thủy ngân của FDA (chủ yếu từ giám sát của FDA, 1990–2012).',
     ctaTable: 'Xem tất cả các loại cá',
     ctaMethod: 'Cách tính điểm',
     findingsTitle: 'Kết quả chính',
@@ -514,7 +545,7 @@ const vi: Dict = {
     gradeA: '{n} loại cá đạt hạng A. Cá béo dẫn đầu vì một khẩu phần 100 g có thể đáp ứng lượng EPA+DHA tham chiếu của cả tuần.',
     capped: 'Thủy ngân làm giảm hạng cuối của {n} loại cá: {names}.',
     hgUnknown: '{n} loại cá không có giá trị thủy ngân có nguồn và được xếp hạng tạm thời.',
-    omega: '{n} loại cá cung cấp ít nhất 1.750 mg EPA+DHA trên 100 g, bằng lượng khuyến nghị đủ (AI) của EFSA cho cả tuần.',
+    omega: '{n} loại cá cung cấp ít nhất 1.750\u00a0mg EPA+DHA trên 100\u00a0g, bằng lượng khuyến nghị đủ (AI) của EFSA cho cả tuần.',
   },
   fishIndex: {
     title: 'Tất cả các loại cá',
@@ -531,8 +562,22 @@ const vi: Dict = {
     labelCaption: 'Dinh dưỡng trên 100 g phần ăn được ({form})',
     riColumn: '% tham chiếu',
     riNote:
-      'Lượng tham chiếu: Quy định EU 1169/2011 Phụ lục XIII (năng lượng 8.400 kJ, chất béo 70 g, bão hòa 20 g, protein 50 g, muối 6 g; NRV vitamin D 5 µg, B12 2,5 µg, selen 55 µg). EPA+DHA so với 1.750 mg mỗi tuần (lượng đủ của EFSA 250 mg/ngày × 7).',
+      'Lượng tham chiếu: Quy định EU 1169/2011 Phụ lục XIII (năng lượng 8.400\u00a0kJ, chất béo 70\u00a0g, bão hòa 20\u00a0g, protein 50\u00a0g, muối 6\u00a0g; NRV vitamin D 5\u00a0µg, B12 2,5\u00a0µg, selen 55\u00a0µg). EPA+DHA so với 1.750\u00a0mg mỗi tuần (lượng đủ của EFSA 250\u00a0mg/ngày × 7). Năng lượng kJ là giá trị do nguồn công bố, không quy đổi từ kcal × 4,184.',
     weekly: 'của tuần',
+    noRi: 'không có lượng tham chiếu (EU 1169/2011 không quy định)',
+    unverified: 'Ghi chú của nguồn cho biết giá trị này cần kiểm tra lại; hiển thị đúng như công bố.',
+    avoidNotice:
+      'FDA/EPA xếp loài cá này vào nhóm “Choices to Avoid” (mức thủy ngân cao nhất) trong khuyến nghị dành cho người đang hoặc có thể mang thai, người cho con bú và trẻ em.',
+    hg3Notice: 'Thủy ngân trung bình trên 1,0 mg/kg, mức tối đa của EU cho cá săn mồi (Quy định (EU) 2023/915).',
+    adviceLink: 'FDA/EPA, Advice about Eating Fish (tiếng Anh)',
+    hgTableLink: 'FDA, Mercury Levels in Commercial Fish and Shellfish (1990–2012) (tiếng Anh)',
+    hgOldSource: 'Dòng này lấy từ một báo cáo NMFS cũ được trích trong bảng FDA, không phải từ đợt giám sát 1990–2012 của FDA.',
+    hgSmallSample: 'Chỉ dựa trên {n} mẫu; cần thận trọng.',
+    hgAdvice: {
+      'best-choice': 'Khuyến nghị FDA/EPA: 2–3 khẩu phần mỗi tuần.',
+      'good-choice': 'Khuyến nghị FDA/EPA: 1 khẩu phần mỗi tuần.',
+      'choices-to-avoid': 'Khuyến nghị FDA/EPA: tránh ăn khi mang thai, cho con bú và với trẻ em.',
+    },
     scoreTitle: 'Cách tính hạng này',
     scoreCaption: 'Các thành phần của FoodScope Score v{v}',
     component: 'Thành phần',
@@ -576,7 +621,7 @@ const vi: Dict = {
     limit: 'Bạn chỉ có thể so sánh tối đa 4 loại cá. Bỏ chọn một loại để thêm loại khác.',
     caption: 'So sánh song song trên 100 g phần ăn được',
     attribute: 'Thuộc tính',
-    noJs: 'Khi không có JavaScript, trang hiển thị phần so sánh mặc định.',
+    noJs: 'Chọn cá để so sánh cần JavaScript. Khi không có JavaScript, trang hiển thị phần so sánh mặc định gồm ba loại cá; mọi loại cá đều có trong bảng đầy đủ.',
     selected: 'Đang so sánh {list}.',
   },
   countriesIndex: {
@@ -615,7 +660,8 @@ const vi: Dict = {
       'Điểm trừ (tối đa 20): natri 15, chất béo bão hòa 5. Năng lượng được hiển thị nhưng không tính điểm.',
       'Hạng theo S = P − N: A ≥ 32, B từ 20 đến < 32, C từ 12 đến < 20, D từ 4 đến < 12, E < 4.',
       'Thủy ngân giới hạn hạng: mức vừa tối đa B; nhóm FDA/EPA “nên tránh” hoặc > 0,46 mg/kg tối đa C; > 1,0 mg/kg tối đa D.',
-      'Thiếu protein, EPA+DHA, natri hoặc chất béo bão hòa thì “Chưa xếp hạng”. Không suy đoán số liệu.',
+      'Thiếu protein, EPA+DHA, natri hoặc chất béo bão hòa thì “Chưa xếp hạng”.',
+      'FoodScope không tự suy đoán số liệu. Một số giá trị do chính đơn vị công bố ước tính (mã USDA CAZN, BFZN và BFSN, ví dụ selen của bảy loài); chúng được dùng đúng như công bố và được ghi chú cho từng loài. Cá chim Florida được dùng thay (có ghi rõ) cho cá chim vây vàng.',
     ],
     gradeTableCaption: 'Các mức hạng theo điểm dinh dưỡng S',
     tierTableCaption: 'Các mức thủy ngân và tác động',
@@ -630,8 +676,11 @@ const vi: Dict = {
     refName: 'Tham chiếu',
     refValue: 'Giá trị',
     refSource: 'Nguồn',
-    standards: 'Các tiêu chuẩn web trang này tuân thủ',
-    standardsNote: 'Danh sách kiểm tra dùng khi xây dựng và rà soát trang (tiếng Anh).',
+    standards: 'Khả năng tiếp cận và tiêu chuẩn web',
+    standardsBody: [
+      'Trang này hướng tới mức tuân thủ WCAG 2.2 AA. Mọi nội dung đều đọc được khi không có JavaScript; chỉ phần lọc, sắp xếp và chọn cá để so sánh cần JavaScript. Trang không tải tài nguyên bên thứ ba, không đặt cookie và hỗ trợ giao diện sáng, tối và bản in.',
+      'Nếu bạn gặp khó khăn khi sử dụng bất kỳ phần nào của trang, hãy báo cho chúng tôi qua {email}.',
+    ],
   },
   sources: {
     title: 'Nguồn',
@@ -669,7 +718,7 @@ const vi: Dict = {
       'Mọi giá trị dinh dưỡng tính trên 100 g phần ăn được ở dạng ghi trong "form".',
       'Ô CSV trống và null trong JSON nghĩa là “nguồn không công bố”; không bao giờ là số 0.',
       'salt_g_derived = sodium_mg × 2,5 / 1000.',
-      'hg_mean_mg_per_kg là trung bình theo loài của FDA 1990–2012 (mg/kg = ppm); hg_source_row ghi rõ dòng trong bảng.',
+      'hg_mean_mg_per_kg là trung bình theo loài trong bảng FDA “Mercury Levels in Commercial Fish and Shellfish (1990–2012)” (mg/kg = ppm). Một vài dòng của bảng lấy từ các báo cáo NMFS cũ hơn; hg_source_row ghi rõ dòng, nguồn và số mẫu.',
       'score_S được làm tròn một chữ số thập phân; hạng được xác định từ giá trị chưa làm tròn.',
     ],
   },
@@ -724,6 +773,15 @@ const vi: Dict = {
   sourceLabel: 'Nguồn',
   retrieved: 'truy cập',
   englishSource: 'Văn bản nguồn bằng tiếng Anh',
+  layout: {
+    ogImageAlt: 'Logo FoodScope Lab: kính lúp đặt trên hình con cá, nền xanh mòng két',
+    datasetCsv: 'Bộ dữ liệu FoodScope (CSV)',
+    datasetJson: 'Bộ dữ liệu FoodScope (JSON)',
+  },
+  abbr: {
+    epa: 'axit eicosapentaenoic',
+    dha: 'axit docosahexaenoic',
+  },
 };
 
 export const ui: Record<Lang, Dict> = { en, vi };

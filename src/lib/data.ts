@@ -65,6 +65,15 @@ export function findMercuryRow(speciesId: string, rows: MercuryRow[] = safetyFil
   return hits[0] as MercuryRow;
 }
 
+/**
+ * Values that the verified source notes flag as needing a check before they
+ * are relied on. They are shown as published, with a visible caveat.
+ */
+export const UNVERIFIED_VALUES: Record<string, readonly string[]> = {
+  // Notes: "Vitamin D of 24.7 ug is unusually high for a lean freshwater fish ... should be checked".
+  'common-carp': ['vitamin_d_ug'],
+};
+
 export type FormCategory = 'raw' | 'canned';
 
 export interface FishRecord extends Species {

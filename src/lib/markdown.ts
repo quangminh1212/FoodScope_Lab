@@ -50,6 +50,8 @@ export function renderMarkdown(md: string, opts: RenderOptions = {}): string {
   const out: string[] = [];
   let i = 0;
   let droppedH1 = false;
+  let lastHeading = '';
+  let tableCount = 0;
 
   const isTableRow = (l: string) => /^\s*\|.*\|\s*$/.test(l);
   const cells = (l: string) =>
@@ -75,6 +77,7 @@ export function renderMarkdown(md: string, opts: RenderOptions = {}): string {
         i++;
         continue;
       }
+      lastHeading = text;
       const lv = Math.min(6, level + headingShift);
       out.push(`<h${lv} id="${idPrefix}${slug(text)}">${inline(text)}</h${lv}>`);
       i++;
@@ -88,9 +91,12 @@ export function renderMarkdown(md: string, opts: RenderOptions = {}): string {
         rows.push(cells(lines[i] as string));
         i++;
       }
+      tableCount++;
+      const capId = `${idPrefix}table-${tableCount}`;
+      const capText = lastHeading.replace(/^\d+\.\s*/, '') || `Table ${tableCount}`;
       out.push(
-        '<div class="table-scroll" role="region" tabindex="0" aria-label="Table">' +
-          '<table><thead><tr>' +
+        `<div class="table-scroll" role="region" tabindex="0" aria-labelledby="${capId}">` +
+          `<table><caption id="${capId}">${inline(capText)}</caption><thead><tr>` +
           head.map((c) => `<th scope="col">${inline(c)}</th>`).join('') +
           '</tr></thead><tbody>' +
           rows

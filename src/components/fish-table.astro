@@ -19,7 +19,7 @@ const cols = [
   { key: 'name', label: d.table.name, num: false },
   { key: 'grade', label: d.table.grade, num: false },
   { key: 'score', label: d.table.score, num: true },
-  { key: 'kcal', label: d.table.kcal, num: true },
+  { key: 'energy', label: d.table.energy, num: true },
   { key: 'protein', label: d.table.protein, num: true },
   { key: 'epa-dha', label: d.table.epaDha, num: true },
   { key: 'sodium', label: d.table.sodium, num: true },
@@ -46,7 +46,13 @@ const sv = (v: number | null) => (v == null ? '' : String(v));
               data-key={c.key}
               aria-sort={sortable && c.key === 'score' ? 'descending' : undefined}
             >
-              {c.label}
+              {c.key === 'epa-dha' ? (
+                <Fragment>
+                  <abbr title={d.abbr.epa}>EPA</abbr>+<abbr title={d.abbr.dha}>DHA</abbr> (mg)
+                </Fragment>
+              ) : (
+                c.label
+              )}
             </th>
           ))
         }
@@ -88,10 +94,16 @@ const sv = (v: number | null) => (v == null ? '' : String(v));
                 )}
               </td>
               <td class="num" data-sort={rated ? String(s.S_raw) : ''}>
-                {rated ? <data value={String(s.S)}>{fmtNumber(s.S, lang, 1, 1)}</data> : <span class="na">{d.grade.notRated}</span>}
+                {rated ? <data value={String(s.S_raw)}>{fmtNumber(s.S, lang, 1, 1)}</data> : <span class="na">{d.grade.notRated}</span>}
               </td>
-              <td class="num" data-sort={sv(f.per_100g.energy_kcal)}>
-                <Num lang={lang} value={f.per_100g.energy_kcal} compact />
+              <td class="num" data-sort={sv(f.per_100g.energy_kj ?? (f.per_100g.energy_kcal == null ? null : f.per_100g.energy_kcal * 4.184))}>
+                {f.per_100g.energy_kj == null && f.per_100g.energy_kcal == null ? (
+                  <Num lang={lang} value={null} compact />
+                ) : (
+                  <Fragment>
+                    <Num lang={lang} value={f.per_100g.energy_kj} compact /> / <Num lang={lang} value={f.per_100g.energy_kcal} compact />
+                  </Fragment>
+                )}
               </td>
               <td class="num" data-sort={sv(f.per_100g.protein_g)}>
                 <Num lang={lang} value={f.per_100g.protein_g} compact />

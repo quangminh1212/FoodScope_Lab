@@ -50,8 +50,8 @@ if (table) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sort-btn';
-    btn.textContent = label;
-    th.textContent = '';
+    // Move the header's nodes (including any <abbr>) into the button.
+    btn.append(...Array.from(th.childNodes));
     th.append(btn);
     btn.addEventListener('click', () => {
       const current = th.getAttribute('aria-sort');
