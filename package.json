@@ -17,7 +17,8 @@
     "validate-data": "vitest run tests/data.test.ts",
     "generate-icons": "node scripts/generate-icons.mjs",
     "verify-dist": "node scripts/verify-dist.mjs",
-    "ci": "npm run check && npm test && npm run build && npm run verify-dist"
+    "ci": "npm run check && npm test && npm run build && npm run verify-dist",
+    "verify-production": "node scripts/verify-production.mjs"
   },
   "dependencies": {
     "astro": "^5.18.2",

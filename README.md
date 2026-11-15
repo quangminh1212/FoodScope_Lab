@@ -49,8 +49,9 @@ npm run dev            # local dev server
 npm run check          # astro check (types + templates)
 npm test               # unit tests (score, data integrity)
 npm run build          # static build into dist/
-npm run verify-dist    # post-build checks
-npm run ci             # all of the above in order
+npm run verify-dist    # post-build checks (incl. hreflang reciprocity)
+npm run ci             # all of the above in order (also run by .github/workflows/ci.yml)
+npm run verify-production # release gate: fails on placeholder hosts or [..] legal placeholders
 npm run generate-icons # after changing the logo geometry
 ```
 
@@ -97,9 +98,13 @@ The full checklist is published on the methodology page.
 `public/_headers` and `public/_redirects` use the Netlify / Cloudflare Pages
 format; translate them for other hosts. Before launch:
 
-- set `SITE_URL` in `src/config.ts` to the real origin;
-- fill in the hosting provider and postal address on the privacy page;
-- set a real corrections mailbox in `CONTACT_EMAIL`.
+- set `FOODSCOPE_SITE_URL` to the real origin and `FOODSCOPE_CONTACT_EMAIL`
+  to a monitored corrections mailbox (defaults in `src/config.ts` are reserved
+  `.example` placeholders);
+- fill in the hosting provider, retention period and postal address on the
+  privacy page (`src/lib/i18n.ts`, both languages);
+- build with `FOODSCOPE_PRODUCTION=1 npm run build` (fails while the URL or
+  mailbox is a placeholder), then run `npm run verify-production`.
 
 ## Licences
 
