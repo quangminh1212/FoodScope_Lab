@@ -8,6 +8,7 @@ import { countries, fish, getFish } from '../../../lib/data';
 import { countryName, fill, fishName, LANGS, localizePath, t, type Lang } from '../../../lib/i18n';
 import { DATA_RETRIEVED, SITE_URL } from '../../../config';
 import { fmtDate } from '../../../lib/format';
+import { datasetRef } from '../../../lib/jsonld';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => fish.map((f) => ({ params: { lang, id: f.id } })));
@@ -38,6 +39,7 @@ const jsonLd = [
     inLanguage: lang,
     about: { '@type': 'Thing', name: f.name_en, alternateName: [f.name_vi, f.scientific_name] },
     citation: [f.source.url, f.mercury.source_url],
+    isPartOf: datasetRef(lang),
   },
 ];
 ---

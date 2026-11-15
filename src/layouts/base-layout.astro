@@ -21,10 +21,22 @@ interface Props {
   noindex?: boolean;
   /** Nav key to mark as current. */
   current?: string;
+  /** Emit canonical, hreflang alternates and og:url. False for pages with no stable URL (404). */
+  indexable?: boolean;
 }
 
-const { lang, path, title, description, breadcrumbs = [], jsonLd = [], ogType = 'website', noindex = false, current } =
-  Astro.props;
+const {
+  lang,
+  path,
+  title,
+  description,
+  breadcrumbs = [],
+  jsonLd = [],
+  ogType = 'website',
+  noindex = false,
+  current,
+  indexable = true,
+} = Astro.props;
 const d = t(lang);
 const other: Lang = lang === 'en' ? 'vi' : 'en';
 const brandSuffix = ` | ${SITE_NAME}`;
@@ -76,9 +88,9 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {indexable && <link rel="canonical" href={canonical} />}
+    {indexable && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {indexable && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#0b5c6b" />
@@ -88,26 +100,26 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="alternate" type="text/csv" href="/data/foodscope-fish-2026.csv" title="FoodScope dataset (CSV)" />
-    <link rel="alternate" type="application/json" href="/data/foodscope-fish-2026.json" title="FoodScope dataset (JSON)" />
+    <link rel="alternate" type="text/csv" href="/data/foodscope-fish-2026.csv" title={d.layout.datasetCsv} />
+    <link rel="alternate" type="application/json" href="/data/foodscope-fish-2026.json" title={d.layout.datasetJson} />
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonical} />
+    {indexable && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="FoodScope Lab logo: a magnifying glass over a fish on a teal background" />
+    <meta property="og:image:alt" content={d.layout.ogImageAlt} />
     <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:locale:alternate" content={ogLocale[other]} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="FoodScope Lab logo: a magnifying glass over a fish on a teal background" />
+    <meta name="twitter:image:alt" content={d.layout.ogImageAlt} />
 
     <script is:inline src="/theme-init.js"></script>
     {ldJson.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
@@ -200,7 +212,7 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
           {d.footer.updated}: <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time>. {d.footer.version}
           v{SCORE_VERSION}. {d.footer.license}
         </p>
-        <p class="print-only">{canonical}</p>
+        {indexable && <p class="print-only">{canonical}</p>}
       </div>
     </footer>
     <script>
