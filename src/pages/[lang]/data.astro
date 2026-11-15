@@ -39,12 +39,13 @@ const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish 
   <section class="prose" aria-labelledby="lic-h">
     <h2 id="lic-h">{x.license}</h2>
     <p>{x.licenseBody}</p>
-    <p><a href={DATA_LICENSE_URL} rel="license external">Creative Commons Attribution 4.0 International</a></p>
+    <p><a href={DATA_LICENSE_URL} rel="license external">{x.licenseLink}</a></p>
   </section>
 
   <section class="prose" aria-labelledby="cite-h">
     <h2 id="cite-h">{x.citation}</h2>
-    <p><code>{citation}</code></p>
+    <p><code lang={lang === 'en' ? undefined : 'en'} data-keep-en={lang === 'en' ? undefined : 'citation'}>{citation}</code></p>
+    {x.citationNote && <p class="meta-line">{x.citationNote}</p>}
   </section>
 
   <section class="prose" aria-labelledby="fields-h">

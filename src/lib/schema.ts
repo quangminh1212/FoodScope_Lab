@@ -23,7 +23,10 @@ export const speciesSchema = z
     id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     name_en: z.string().min(1),
     name_vi: z.string().min(1),
-    scientific_name: z.string().min(1),
+    /** Latin name(s) only; any explanatory note goes in scientific_name_note(_vi). */
+    scientific_name: z.string().regex(/^[^()]+$/, 'scientific_name holds Latin names only'),
+    scientific_name_note: z.string().min(1).optional(),
+    scientific_name_note_vi: z.string().min(1).optional(),
     form: z.string().min(1),
     form_vi: z.string().min(1),
     production: z.enum(['farmed', 'wild', 'mixed']),
@@ -50,7 +53,11 @@ export const speciesFileSchema = z
   })
   .strict()
   .refine((f) => f.caveats_vi.length === f.caveats.length, 'caveats_vi must match caveats')
-  .refine((f) => f.species.every((s) => (s.notes === '') === (s.notes_vi === '')), 'notes_vi must be present when notes is');
+  .refine((f) => f.species.every((s) => (s.notes === '') === (s.notes_vi === '')), 'notes_vi must be present when notes is')
+  .refine(
+    (f) => f.species.every((s) => (s.scientific_name_note === undefined) === (s.scientific_name_note_vi === undefined)),
+    'scientific_name_note and scientific_name_note_vi must be set together',
+  );
 
 export const mercurySchema = z
   .object({
@@ -127,6 +134,8 @@ export const methodologyFileSchema = z
           value: z.string(),
           value_vi: z.string().min(1),
           source: z.string(),
+          /** Localized source line, for entries that describe rather than title a source. */
+          source_vi: z.string().min(1).optional(),
           url: z.string().url(),
         })
         .strict(),

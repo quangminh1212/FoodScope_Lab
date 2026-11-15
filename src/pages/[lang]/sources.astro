@@ -96,9 +96,13 @@ const usedBy = (row: string) =>
         methodologyFile.reference_values.map((r) => (
           <li>
             <strong>{pick(lang, r.name, r.name_vi)}:</strong> {pick(lang, r.value, r.value_vi)}.{' '}
-            <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
-              {r.source}
-            </a>
+            {lang === 'vi' && r.source_vi ? (
+              <a href={r.url} rel="external">{r.source_vi}</a>
+            ) : (
+              <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
+                {r.source}
+              </a>
+            )}
           </li>
         ))
       }

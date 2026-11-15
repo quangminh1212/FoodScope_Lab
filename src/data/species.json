@@ -190,7 +190,9 @@
       "id": "alaska-pollock",
       "name_en": "Alaska pollock",
       "name_vi": "Cá minh thái Alaska",
-      "scientific_name": "Gadus chalcogrammus (FDC: Theragra chalcogramma)",
+      "scientific_name": "Gadus chalcogrammus",
+      "scientific_name_note": "FDC: Theragra chalcogramma",
+      "scientific_name_note_vi": "FDC ghi Theragra chalcogramma",
       "form": "raw",
       "form_vi": "sống",
       "production": "wild",
@@ -251,7 +253,7 @@
     {
       "id": "pangasius",
       "name_en": "Pangasius / basa / swai (striped catfish)",
-      "name_vi": "Cá tra (cá basa / swai)",
+      "name_vi": "Cá tra (pangasius, swai)",
       "scientific_name": "Pangasianodon hypophthalmus",
       "form": "raw (flesh only, frozen and chilled retail fillets)",
       "form_vi": "sống (chỉ phần thịt, phi lê bán lẻ đông lạnh và ướp lạnh)",
@@ -277,7 +279,7 @@
         "description": "Pangasius, flesh only, raw (6 samples, 6 products, frozen and chilled. Also known as Vietnamese river cobbler and basa)"
       },
       "notes": "USDA has no generic SR Legacy or Foundation entry, only Branded ones. CoFID lists EPA as 'Tr' (trace) and DHA as 0.01 g/100 g, so the 10 mg per-100 g-food figure is DHA only and is rounded to 0.01 g. The CoFID per-100 g-fatty-acid sheet gives EPA 0.14 g and DHA 1.05 g per 100 g FA. Total fatty acids are about 1.13 g/100 g food (0.49 g SFA is 43.46% of FA), so the derived total is about 1.6 mg EPA + 11.9 mg DHA = 13 mg. The published 10 mg is kept. CoFID cites 'DH, Nutrient analysis of fish and fish products, 2013'. The Vietnam FCT 2007 has no cá tra/basa entry.",
-      "notes_vi": "USDA không có bản ghi chung trong SR Legacy hoặc Foundation, chỉ có các bản ghi sản phẩm thương hiệu (Branded). CoFID ghi EPA là “Tr” (vết) và DHA là 0,01 g/100 g, nên con số 10 mg trên 100 g thực phẩm chỉ là DHA và đã được làm tròn thành 0,01 g. Bảng tính theo 100 g axit béo của CoFID cho EPA 0,14 g và DHA 1,05 g trên 100 g axit béo. Tổng axit béo khoảng 1,13 g/100 g thực phẩm (0,49 g SFA chiếm 43,46% tổng axit béo), nên tổng suy ra vào khoảng 1,6 mg EPA + 11,9 mg DHA = 13 mg. Giá trị công bố 10 mg được giữ nguyên. CoFID trích dẫn “DH, Nutrient analysis of fish and fish products, 2013”. Bảng thành phần thực phẩm Việt Nam 2007 không có mục cá tra/basa."
+      "notes_vi": "USDA không có bản ghi chung trong SR Legacy hoặc Foundation, chỉ có các bản ghi sản phẩm thương hiệu (Branded). CoFID ghi EPA là “Tr” (vết) và DHA là 0,01 g/100 g, nên con số 10 mg trên 100 g thực phẩm chỉ là DHA và đã được làm tròn thành 0,01 g. Bảng tính theo 100 g axit béo của CoFID cho EPA 0,14 g và DHA 1,05 g trên 100 g axit béo. Tổng axit béo khoảng 1,13 g/100 g thực phẩm (0,49 g SFA chiếm 43,46% tổng axit béo), nên tổng suy ra vào khoảng 1,6 mg EPA + 11,9 mg DHA = 13 mg. Giá trị công bố 10 mg được giữ nguyên. CoFID trích dẫn “DH, Nutrient analysis of fish and fish products, 2013”. Bảng thành phần thực phẩm Việt Nam 2007 không có mục cá tra. “Basa” đôi khi được dùng làm tên thương mại cho cá tra, nhưng cá basa (Pangasius bocourti) là một loài khác và không được chấm trong báo cáo này."
     },
     {
       "id": "channel-catfish-farmed",
@@ -500,7 +502,9 @@
       "id": "sardine-canned-in-oil",
       "name_en": "Atlantic sardine, canned in oil",
       "name_vi": "Cá mòi đóng hộp ngâm dầu",
-      "scientific_name": "Sardina pilchardus / Clupea harengus (FDC lists Clupea harengus harengus)",
+      "scientific_name": "Sardina pilchardus / Clupea harengus",
+      "scientific_name_note": "FDC lists Clupea harengus harengus",
+      "scientific_name_note_vi": "FDC ghi Clupea harengus harengus",
       "form": "canned-in-oil (drained solids with bone)",
       "form_vi": "đóng hộp ngâm dầu (phần cái đã chắt, còn xương)",
       "production": "wild",
@@ -530,8 +534,10 @@
     {
       "id": "canned-light-tuna-in-water",
       "name_en": "Canned light tuna (mainly skipjack), in water",
-      "name_vi": "Cá ngừ đóng hộp loại light (chủ yếu cá ngừ vằn), ngâm nước",
-      "scientific_name": "Katsuwonus pelamis (predominantly; not specified in FDC entry)",
+      "name_vi": "Cá ngừ hộp thịt sáng (“light”, chủ yếu cá ngừ vằn), ngâm nước",
+      "scientific_name": "Katsuwonus pelamis",
+      "scientific_name_note": "predominantly; not specified in FDC entry",
+      "scientific_name_note_vi": "chủ yếu; bản ghi FDC không nêu loài",
       "form": "canned-in-water (drained solids)",
       "form_vi": "đóng hộp ngâm nước (phần cái đã chắt)",
       "production": "wild",
@@ -556,7 +562,7 @@
         "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
       },
       "notes": "EPA 0.028 g + DHA 0.196 g. The FDC entry names no species; 'light' tuna is mostly skipjack.",
-      "notes_vi": "EPA 0,028 g + DHA 0,196 g. Bản ghi FDC không nêu loài; cá ngừ loại “light” chủ yếu là cá ngừ vằn."
+      "notes_vi": "EPA 0,028 g + DHA 0,196 g. Bản ghi FDC không nêu loài. “Light” là cá ngừ thịt sáng, chủ yếu là cá ngừ vằn, khác với cá ngừ vây dài thịt trắng (“white”)."
     },
     {
       "id": "canned-albacore-in-water",
@@ -717,7 +723,7 @@
       "id": "halibut",
       "name_en": "Halibut (Atlantic and Pacific)",
       "name_vi": "Cá bơn lưỡi ngựa (halibut)",
-      "scientific_name": "Hippoglossus hippoglossus and H. stenolepis",
+      "scientific_name": "Hippoglossus hippoglossus, H. stenolepis",
       "form": "raw",
       "form_vi": "sống",
       "production": "wild",
@@ -748,7 +754,7 @@
       "id": "sea-bass-mixed",
       "name_en": "Sea bass (mixed species)",
       "name_vi": "Cá vược biển (hỗn hợp loài)",
-      "scientific_name": "Centropristis striata and Lateolabrax japonicus",
+      "scientific_name": "Centropristis striata, Lateolabrax japonicus",
       "form": "raw",
       "form_vi": "sống",
       "production": "mixed",
@@ -829,7 +835,7 @@
         "epa_dha_mg": null
       },
       "source": {
-        "name": "Bảng thành phần thực phẩm Việt Nam 2007 (Vietnamese Food Composition Table), Viện Dinh dưỡng – Bộ Y tế, NXB Y học (PDF hosted by FAO/INFOODS)",
+        "name": "Bảng thành phần thực phẩm Việt Nam 2007 (Vietnamese Food Composition Table), Viện Dinh dưỡng (NIN), Bộ Y tế, NXB Y học (bản PDF lưu trữ trên FAO/INFOODS)",
         "id": "STT 382 / Mã số 8022",
         "url": "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/VTN_FCT_2007.pdf",
         "description": "Cá quả – Fish, snake head (100 g edible portion; refuse 40%)"

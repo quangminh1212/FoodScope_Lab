@@ -27,6 +27,7 @@ let description = fill(d.fishDetail.description, { name, sci: f.scientific_name,
 if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, '') + '…';
 const soldIn = countries.filter((c) => f.countries.includes(c.code));
 const otherName = lang === 'vi' ? f.name_en : f.name_vi;
+const sciNote = pick(lang, f.scientific_name_note, f.scientific_name_note_vi);
 const compareIds = [f.id, ...['atlantic-salmon-farmed', 'pangasius', 'canned-light-tuna-in-water'].filter((x) => x !== f.id)].slice(0, 3);
 const compareHref = localizePath(lang, '/compare/') + '?' + compareIds.map((id) => `fish=${id}`).join('&');
 
@@ -61,7 +62,7 @@ const jsonLd = [
     <div>
       <h1>{name}</h1>
       <p class="meta-line">
-        <i lang="la">{f.scientific_name}</i> · <span lang={lang === 'vi' ? 'en' : 'vi'} data-keep-en={lang === 'vi' ? 'name' : undefined}>{otherName}</span>
+        <i lang="la">{f.scientific_name}</i>{sciNote && ` (${sciNote})`} · <span lang={lang === 'vi' ? 'en' : 'vi'} data-keep-en={lang === 'vi' ? 'name' : undefined}>{otherName}</span>
       </p>
     </div>
     <GradeBadge lang={lang} grade={s.grade} size="lg" />

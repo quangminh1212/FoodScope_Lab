@@ -2,91 +2,91 @@
   "mercury": [
     {
       "species_match": "SALMON (FRESH/FROZEN) [target: Atlantic salmon, farmed; FDA does not separate farmed vs wild] | Advice: Salmon",
-      "species_match_vi": "CÁ HỒI (TƯƠI/ĐÔNG LẠNH) [áp dụng cho: cá hồi Đại Tây Dương nuôi; FDA không tách cá nuôi và cá tự nhiên] | Khuyến nghị: cá hồi",
+      "species_match_vi": "CÁ HỒI (TƯƠI/ĐÔNG LẠNH) [áp dụng cho: cá hồi Đại Tây Dương nuôi; FDA không tách cá nuôi và cá tự nhiên] | Tên trong biểu khuyến nghị: cá hồi",
       "mean_ppm": 0.022,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "SALMON (FRESH/FROZEN) [target: sockeye/pink salmon, wild; n=94, FDA 1991-2009; species not separated] | Advice: Salmon",
-      "species_match_vi": "CÁ HỒI (TƯƠI/ĐÔNG LẠNH) [áp dụng cho: cá hồi đỏ/cá hồi hồng tự nhiên; n=94, FDA 1991-2009; không tách theo loài] | Khuyến nghị: cá hồi",
+      "species_match_vi": "CÁ HỒI (TƯƠI/ĐÔNG LẠNH) [áp dụng cho: cá hồi đỏ/cá hồi hồng tự nhiên; n=94, FDA 1991-2009; không tách theo loài] | Tên trong biểu khuyến nghị: cá hồi",
       "mean_ppm": 0.022,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "SALMON (CANNED) [n=19, FDA 1993-2009] | Advice: Salmon",
-      "species_match_vi": "CÁ HỒI (ĐÓNG HỘP) [n=19, FDA 1993-2009] | Khuyến nghị: cá hồi",
+      "species_match_vi": "CÁ HỒI (ĐÓNG HỘP) [n=19, FDA 1993-2009] | Tên trong biểu khuyến nghị: cá hồi",
       "mean_ppm": 0.014,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TROUT (FRESHWATER) [target: rainbow trout, farmed; n=35] | Advice: Trout, freshwater",
-      "species_match_vi": "CÁ HỒI NƯỚC NGỌT (TROUT) [áp dụng cho: cá hồi vân nuôi; n=35] | Khuyến nghị: cá hồi nước ngọt",
+      "species_match_vi": "CÁ HỒI NƯỚC NGỌT [áp dụng cho: cá hồi vân nuôi; n=35] | Tên trong biểu khuyến nghị: cá hồi nước ngọt",
       "mean_ppm": 0.071,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "COD [target: Atlantic cod; n=115, FDA 1991-2010; Atlantic/Pacific not separated] | Advice: Cod",
-      "species_match_vi": "CÁ TUYẾT [áp dụng cho: cá tuyết Đại Tây Dương; n=115, FDA 1991-2010; không tách Đại Tây Dương/Thái Bình Dương] | Khuyến nghị: cá tuyết",
+      "species_match_vi": "CÁ TUYẾT [áp dụng cho: cá tuyết Đại Tây Dương; n=115, FDA 1991-2010; không tách Đại Tây Dương/Thái Bình Dương] | Tên trong biểu khuyến nghị: cá tuyết",
       "mean_ppm": 0.111,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "HADDOCK (Atlantic) [n=50] | Advice: Haddock",
-      "species_match_vi": "CÁ TUYẾT CHẤM ĐEN (HADDOCK, Đại Tây Dương) [n=50] | Khuyến nghị: cá tuyết chấm đen",
+      "species_match_vi": "CÁ TUYẾT CHẤM ĐEN (HADDOCK, Đại Tây Dương) [n=50] | Tên trong biểu khuyến nghị: cá tuyết chấm đen",
       "mean_ppm": 0.055,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "POLLOCK [target: Alaska pollock; n=95] | Advice: Pollock",
-      "species_match_vi": "CÁ MINH THÁI [áp dụng cho: cá minh thái Alaska; n=95] | Khuyến nghị: cá minh thái",
+      "species_match_vi": "CÁ MINH THÁI [áp dụng cho: cá minh thái Alaska; n=95] | Tên trong biểu khuyến nghị: cá minh thái",
       "mean_ppm": 0.031,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TILAPIA [n=32] | Advice: Tilapia",
-      "species_match_vi": "CÁ RÔ PHI [n=32] | Khuyến nghị: cá rô phi",
+      "species_match_vi": "CÁ RÔ PHI [n=32] | Tên trong biểu khuyến nghị: cá rô phi",
       "mean_ppm": 0.013,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "NOT LISTED: pangasius/basa (swai) has no row in the FDA 1990-2012 table and is not named in the FDA/EPA advice chart (the chart lists 'Catfish' only). Value null; do not substitute the CATFISH row.",
-      "species_match_vi": "KHÔNG ĐƯỢC LIỆT KÊ: cá tra/basa (swai) không có dòng nào trong bảng FDA 1990-2012 và không có tên trong biểu khuyến nghị FDA/EPA (biểu chỉ ghi “Catfish” – cá da trơn). Giá trị để null; không dùng dòng CÁ DA TRƠN để thay thế.",
+      "species_match_vi": "KHÔNG ĐƯỢC LIỆT KÊ: cá tra (pangasius, swai) không có dòng nào trong bảng FDA 1990-2012 và không có tên trong biểu khuyến nghị FDA/EPA (biểu chỉ ghi “Catfish” – cá da trơn). Giá trị để null; không dùng dòng CÁ DA TRƠN để thay thế.",
       "mean_ppm": null,
       "fda_epa_category": null,
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "CATFISH [target: channel catfish; n=59; species not specified] | Advice: Catfish",
-      "species_match_vi": "CÁ DA TRƠN [áp dụng cho: cá nheo Mỹ; n=59; không nêu loài] | Khuyến nghị: cá da trơn",
+      "species_match_vi": "CÁ DA TRƠN [áp dụng cho: cá nheo Mỹ; n=59; không nêu loài] | Tên trong biểu khuyến nghị: cá da trơn",
       "mean_ppm": 0.024,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "CARP [target: common carp; n=14] | Advice: Carp",
-      "species_match_vi": "CÁ CHÉP [áp dụng cho: cá chép thường; n=14] | Khuyến nghị: cá chép",
+      "species_match_vi": "CÁ CHÉP [áp dụng cho: cá chép thường; n=14] | Tên trong biểu khuyến nghị: cá chép",
       "mean_ppm": 0.11,
       "fda_epa_category": "good-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "MACKEREL ATLANTIC (N.Atlantic) [n=80; source NMFS REPORT 1978, not FDA monitoring; median/SD N/A] | Advice: Atlantic mackerel",
-      "species_match_vi": "CÁ THU ĐẠI TÂY DƯƠNG (Bắc Đại Tây Dương) [n=80; nguồn: BÁO CÁO NMFS 1978, không phải giám sát của FDA; không có trung vị/độ lệch chuẩn] | Khuyến nghị: cá thu Đại Tây Dương",
+      "species_match_vi": "CÁ THU ĐẠI TÂY DƯƠNG (Bắc Đại Tây Dương) [n=80; nguồn: BÁO CÁO NMFS 1978, không phải giám sát của FDA; không có trung vị/độ lệch chuẩn] | Tên trong biểu khuyến nghị: cá thu Đại Tây Dương",
       "mean_ppm": 0.05,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "MACKEREL CHUB (Pacific) [extra: relevant to saba in Japan/Asia; n=30; NMFS REPORT 1978] | Advice: Pacific chub mackerel",
-      "species_match_vi": "CÁ THU NHẬT (Thái Bình Dương) [bổ sung: liên quan đến cá saba tại Nhật Bản/châu Á; n=30; BÁO CÁO NMFS 1978] | Khuyến nghị: cá thu Nhật Thái Bình Dương",
+      "species_match_vi": "CÁ THU NHẬT (Thái Bình Dương) [bổ sung: liên quan đến cá saba tại Nhật Bản/châu Á; n=30; BÁO CÁO NMFS 1978] | Tên trong biểu khuyến nghị: cá thu Nhật Thái Bình Dương",
       "mean_ppm": 0.088,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
@@ -100,84 +100,84 @@
     },
     {
       "species_match": "HERRING [Pacific/Atlantic not separated; n=27, FDA 2005-2012] | Advice: Herring",
-      "species_match_vi": "CÁ TRÍCH [không tách Thái Bình Dương/Đại Tây Dương; n=27, FDA 2005-2012] | Khuyến nghị: cá trích",
+      "species_match_vi": "CÁ TRÍCH [không tách Thái Bình Dương/Đại Tây Dương; n=27, FDA 2005-2012] | Tên trong biểu khuyến nghị: cá trích",
       "mean_ppm": 0.078,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "ANCHOVIES [target: European anchovy; species not specified; n=15] | Advice: Anchovy",
-      "species_match_vi": "CÁ CƠM [áp dụng cho: cá cơm châu Âu; không nêu loài; n=15] | Khuyến nghị: cá cơm",
+      "species_match_vi": "CÁ CƠM [áp dụng cho: cá cơm châu Âu; không nêu loài; n=15] | Tên trong biểu khuyến nghị: cá cơm",
       "mean_ppm": 0.016,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "SARDINE [target: sardine canned in oil; FDA row does not say whether canned or fresh; n=90, FDA 2002-2010] | Advice: Sardine",
-      "species_match_vi": "CÁ MÒI [áp dụng cho: cá mòi đóng hộp ngâm dầu; dòng FDA không nêu là đóng hộp hay tươi; n=90, FDA 2002-2010] | Khuyến nghị: cá mòi",
+      "species_match_vi": "CÁ MÒI [áp dụng cho: cá mòi đóng hộp ngâm dầu; dòng FDA không nêu là đóng hộp hay tươi; n=90, FDA 2002-2010] | Tên trong biểu khuyến nghị: cá mòi",
       "mean_ppm": 0.013,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TUNA (CANNED, LIGHT) [target: canned light/skipjack in water; n=545] | Advice: Tuna, canned light (includes skipjack)",
-      "species_match_vi": "CÁ NGỪ (ĐÓNG HỘP, LOẠI LIGHT) [áp dụng cho: cá ngừ light/cá ngừ vằn đóng hộp ngâm nước; n=545] | Khuyến nghị: cá ngừ đóng hộp loại light (gồm cá ngừ vằn)",
+      "species_match_vi": "CÁ NGỪ (ĐÓNG HỘP, LOẠI THỊT SÁNG “LIGHT”) [áp dụng cho: cá ngừ thịt sáng/cá ngừ vằn đóng hộp ngâm nước; n=545] | Tên trong biểu khuyến nghị: cá ngừ đóng hộp loại thịt sáng (gồm cá ngừ vằn)",
       "mean_ppm": 0.126,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TUNA (FRESH/FROZEN, SKIPJACK) [extra; only n=3, use with caution] | Advice: skipjack is named under canned light tuna",
-      "species_match_vi": "CÁ NGỪ (TƯƠI/ĐÔNG LẠNH, CÁ NGỪ VẰN) [bổ sung; chỉ có n=3, cần thận trọng khi sử dụng] | Khuyến nghị: cá ngừ vằn được xếp chung với cá ngừ đóng hộp loại light",
+      "species_match_vi": "CÁ NGỪ (TƯƠI/ĐÔNG LẠNH, CÁ NGỪ VẰN) [bổ sung; chỉ có n=3, cần thận trọng khi sử dụng] | Tên trong biểu khuyến nghị: cá ngừ vằn được xếp chung với cá ngừ đóng hộp loại thịt sáng",
       "mean_ppm": 0.144,
       "fda_epa_category": "best-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TUNA (CANNED, ALBACORE) [n=451] | Advice: Tuna, albacore/white tuna, canned and fresh/frozen",
-      "species_match_vi": "CÁ NGỪ (ĐÓNG HỘP, CÁ NGỪ VÂY DÀI) [n=451] | Khuyến nghị: cá ngừ vây dài/cá ngừ trắng, đóng hộp và tươi/đông lạnh",
+      "species_match_vi": "CÁ NGỪ (ĐÓNG HỘP, CÁ NGỪ VÂY DÀI) [n=451] | Tên trong biểu khuyến nghị: cá ngừ vây dài/cá ngừ trắng, đóng hộp và tươi/đông lạnh",
       "mean_ppm": 0.35,
       "fda_epa_category": "good-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TUNA (FRESH/FROZEN, YELLOWFIN) [n=231] | Advice: Tuna, yellowfin",
-      "species_match_vi": "CÁ NGỪ (TƯƠI/ĐÔNG LẠNH, CÁ NGỪ VÂY VÀNG) [n=231] | Khuyến nghị: cá ngừ vây vàng",
+      "species_match_vi": "CÁ NGỪ (TƯƠI/ĐÔNG LẠNH, CÁ NGỪ VÂY VÀNG) [n=231] | Tên trong biểu khuyến nghị: cá ngừ vây vàng",
       "mean_ppm": 0.354,
       "fda_epa_category": "good-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "TUNA (FRESH/FROZEN, BIGEYE) [extra, for contrast; n=21] | Advice: Tuna, bigeye",
-      "species_match_vi": "CÁ NGỪ (TƯƠI/ĐÔNG LẠNH, CÁ NGỪ MẮT TO) [bổ sung, để đối chiếu; n=21] | Khuyến nghị: cá ngừ mắt to",
+      "species_match_vi": "CÁ NGỪ (TƯƠI/ĐÔNG LẠNH, CÁ NGỪ MẮT TO) [bổ sung, để đối chiếu; n=21] | Tên trong biểu khuyến nghị: cá ngừ mắt to",
       "mean_ppm": 0.689,
       "fda_epa_category": "choices-to-avoid",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "SWORDFISH [n=636, FDA 1990-2010] | Advice: Swordfish",
-      "species_match_vi": "CÁ KIẾM [n=636, FDA 1990-2010] | Khuyến nghị: cá kiếm",
+      "species_match_vi": "CÁ KIẾM [n=636, FDA 1990-2010] | Tên trong biểu khuyến nghị: cá kiếm",
       "mean_ppm": 0.995,
       "fda_epa_category": "choices-to-avoid",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "MAHI MAHI [n=29] | Advice: Mahi mahi/dolphinfish",
-      "species_match_vi": "CÁ DŨA (MAHI MAHI) [n=29] | Khuyến nghị: cá dũa (mahi mahi/dolphinfish)",
+      "species_match_vi": "CÁ DŨA (MAHI MAHI) [n=29] | Tên trong biểu khuyến nghị: cá dũa (mahi mahi/dolphinfish)",
       "mean_ppm": 0.178,
       "fda_epa_category": "good-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "HALIBUT [target: Pacific halibut; species not specified; n=101] | Advice: Halibut",
-      "species_match_vi": "CÁ BƠN LƯỠI NGỰA [áp dụng cho: cá bơn lưỡi ngựa Thái Bình Dương; không nêu loài; n=101] | Khuyến nghị: cá bơn lưỡi ngựa",
+      "species_match_vi": "CÁ BƠN LƯỠI NGỰA [áp dụng cho: cá bơn lưỡi ngựa Thái Bình Dương; không nêu loài; n=101] | Tên trong biểu khuyến nghị: cá bơn lưỡi ngựa",
       "mean_ppm": 0.241,
       "fda_epa_category": "good-choice",
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
     },
     {
       "species_match": "BASS (SALTWATER, BLACK, STRIPED, ROCKFISH) [target: sea bass; this is a pooled row, n=101. The advice splits it: Black sea bass = Best, Striped bass (ocean) and Rockfish = Good, so category is left null. Barramundi (Lates calcarifer) is not covered: null]",
-      "species_match_vi": "CÁ VƯỢC (NƯỚC MẶN, VƯỢC ĐEN, VƯỢC SỌC, CÁ MÚ ĐÁ) [áp dụng cho: cá vược biển; đây là dòng gộp, n=101. Khuyến nghị tách dòng này: vược biển đen = Lựa chọn tốt nhất, vược sọc (biển) và cá mú đá = Lựa chọn tốt, nên nhóm khuyến nghị để null. Cá chẽm (Lates calcarifer) không thuộc dòng này: null]",
+      "species_match_vi": "CÁ VƯỢC (NƯỚC MẶN, VƯỢC ĐEN, VƯỢC SỌC, CÁ ROCKFISH) [áp dụng cho: cá vược biển; đây là dòng gộp, n=101. Khuyến nghị tách dòng này: vược biển đen = Lựa chọn tốt nhất, vược sọc (biển) và cá rockfish = Lựa chọn tốt, nên nhóm khuyến nghị để null. Cá chẽm (Lates calcarifer) không thuộc dòng này: null]",
       "mean_ppm": 0.167,
       "fda_epa_category": null,
       "source_url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
@@ -209,7 +209,7 @@
       "authority": "US FDA/EPA - Advice about Eating Fish (revised Oct 2021; page current as of 2024-03-05)",
       "authority_vi": "Cục Quản lý Thực phẩm và Dược phẩm (FDA) và Cơ quan Bảo vệ Môi trường (EPA) Hoa Kỳ – Khuyến nghị về việc ăn cá",
       "summary": "Three categories: Best Choices (36 items), Good Choices (19), Choices to Avoid (7: king mackerel, marlin, orange roughy, shark, swordfish, Gulf of Mexico tilefish, bigeye tuna). Pregnant or breastfeeding: 2-3 servings a week from Best Choices or 1 from Good Choices, with 1 serving = 4 oz (about 113 g). Children: 2 servings a week from Best Choices, with serving size by age of 1 oz (1-3 y), 2 oz (4-7), 3 oz (8-10), 4 oz (11). The Dietary Guidelines advise adults to eat at least 8 oz of seafood a week (2,000 kcal diet), and 8-12 oz a week of lower-mercury choices in pregnancy.",
-      "summary_vi": "Ba nhóm: Lựa chọn tốt nhất (36 loại), Lựa chọn tốt (19 loại), Nên tránh (7 loại: cá thu vua, cá cờ marlin, cá orange roughy, cá mập, cá kiếm, cá đầu vuông Vịnh Mexico, cá ngừ mắt to). Phụ nữ mang thai hoặc cho con bú: 2-3 khẩu phần mỗi tuần từ nhóm Lựa chọn tốt nhất hoặc 1 khẩu phần từ nhóm Lựa chọn tốt, với 1 khẩu phần = 4 oz (khoảng 113 g). Trẻ em: 2 khẩu phần mỗi tuần từ nhóm Lựa chọn tốt nhất, với cỡ khẩu phần theo độ tuổi là 1 oz (1-3 tuổi), 2 oz (4-7 tuổi), 3 oz (8-10 tuổi), 4 oz (11 tuổi). Hướng dẫn Chế độ ăn khuyến nghị người lớn ăn ít nhất 8 oz thủy sản mỗi tuần (khẩu phần 2.000 kcal), và 8-12 oz mỗi tuần các loại ít thủy ngân trong thai kỳ.",
+      "summary_vi": "Ba nhóm: Lựa chọn tốt nhất (36 loại), Lựa chọn tốt (19 loại), Nên tránh (7 loại: cá thu vua, cá cờ marlin, cá orange roughy, cá mập, cá kiếm, cá đầu vuông Vịnh Mexico, cá ngừ mắt to). Phụ nữ mang thai hoặc cho con bú: 2-3 khẩu phần mỗi tuần từ nhóm Lựa chọn tốt nhất hoặc 1 khẩu phần từ nhóm Lựa chọn tốt, với 1 khẩu phần = 4 oz (khoảng 113 g). Trẻ em: 2 khẩu phần mỗi tuần từ nhóm Lựa chọn tốt nhất, với cỡ khẩu phần theo độ tuổi là 1 oz (1-3 tuổi), 2 oz (4-7 tuổi), 3 oz (8-10 tuổi), 4 oz (11 tuổi). Hướng dẫn Chế độ ăn khuyến nghị người lớn ăn ít nhất 8 oz thủy sản mỗi tuần (với chế độ ăn 2.000 kcal/ngày), và 8-12 oz mỗi tuần các loại ít thủy ngân trong thai kỳ.",
       "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
     },
     {
@@ -221,16 +221,16 @@
     },
     {
       "authority": "EFSA Scientific Committee (2015) - Statement on the benefits of fish/seafood consumption compared to the risks of methylmercury in fish/seafood, EFSA Journal 13(1):3982, doi:10.2903/j.efsa.2015.3982",
-      "authority_vi": "Ủy ban Khoa học thuộc Cơ quan An toàn Thực phẩm Châu Âu (EFSA) (2015) – Tuyên bố về lợi ích của việc ăn cá/thủy sản so với rủi ro của methyl thủy ngân",
+      "authority_vi": "Ủy ban Khoa học thuộc Cơ quan An toàn Thực phẩm Châu Âu (EFSA) (2015) – Tuyên bố về lợi ích của việc ăn cá/thủy sản so với rủi ro của metyl thủy ngân",
       "summary": "Builds on the CONTAM 2012 opinion (methylmercury TWI 1.3 µg/kg bw/week, based on prenatal neurodevelopmental toxicity) and the NDA 2014 opinion on seafood health benefits. The 2014 opinion found 1-2 servings a week linked to better child neurodevelopment and 3-4 servings to lower adult CHD risk. In most national scenarios the TWI was reached at 2-4 servings a week. Toddlers and children can exceed it with high-MeHg species before the benefit level. Toddlers, children and women of childbearing age should meet the benefit by eating species low in methylmercury, and women of childbearing age should not exceed the TWI. EFSA gives no EU-wide serving rule; each country should consider its own consumption pattern. The press release names swordfish, pike, tuna and hake as examples. The full text could not be fetched (Wiley returned 403), so these figures come from the EFSA press release (efsa.europa.eu/en/press/news/150122) and the abstract.",
-      "summary_vi": "Kế thừa ý kiến khoa học CONTAM năm 2012 (lượng ăn vào hằng tuần chấp nhận được – TWI – của methyl thủy ngân là 1,3 µg/kg thể trọng/tuần, dựa trên độc tính đối với sự phát triển thần kinh trước sinh) và ý kiến khoa học NDA năm 2014 về lợi ích sức khỏe của thủy sản. Ý kiến năm 2014 cho thấy 1-2 khẩu phần mỗi tuần gắn với sự phát triển thần kinh tốt hơn ở trẻ và 3-4 khẩu phần gắn với nguy cơ bệnh mạch vành (CHD) thấp hơn ở người lớn. Trong phần lớn các kịch bản quốc gia, mức TWI bị chạm tới ở 2-4 khẩu phần mỗi tuần. Trẻ nhỏ và trẻ em có thể vượt TWI khi ăn các loài giàu methyl thủy ngân trước khi đạt mức có lợi. Trẻ nhỏ, trẻ em và phụ nữ trong độ tuổi sinh đẻ nên đạt mức có lợi bằng cách ăn các loài ít methyl thủy ngân, và phụ nữ trong độ tuổi sinh đẻ không nên vượt TWI. EFSA không đưa ra quy tắc khẩu phần chung cho toàn EU; mỗi quốc gia cần xem xét mô hình tiêu thụ của mình. Thông cáo báo chí nêu cá kiếm, cá chó, cá ngừ và cá tuyết meluc làm ví dụ. Không truy cập được toàn văn (Wiley trả về lỗi 403), vì vậy các số liệu này lấy từ thông cáo báo chí của EFSA (efsa.europa.eu/en/press/news/150122) và phần tóm tắt.",
+      "summary_vi": "Kế thừa ý kiến khoa học CONTAM năm 2012 (lượng ăn vào hằng tuần có thể dung nạp (TWI) của metyl thủy ngân là 1,3 µg/kg thể trọng/tuần, dựa trên độc tính đối với sự phát triển thần kinh trước sinh) và ý kiến khoa học NDA năm 2014 về lợi ích sức khỏe của thủy sản. Ý kiến năm 2014 cho thấy 1-2 khẩu phần mỗi tuần gắn với sự phát triển thần kinh tốt hơn ở trẻ và 3-4 khẩu phần gắn với nguy cơ bệnh mạch vành (CHD) thấp hơn ở người lớn. Trong phần lớn các kịch bản quốc gia, lượng ăn vào đạt mức TWI ở 2–4 khẩu phần mỗi tuần. Trẻ nhỏ và trẻ em có thể vượt TWI khi ăn các loài giàu metyl thủy ngân trước khi đạt mức có lợi. Trẻ nhỏ, trẻ em và phụ nữ trong độ tuổi sinh đẻ nên đạt mức có lợi bằng cách ăn các loài ít metyl thủy ngân, và phụ nữ trong độ tuổi sinh đẻ không nên vượt TWI. EFSA không đưa ra quy tắc khẩu phần chung cho toàn EU; mỗi quốc gia cần xem xét mô hình tiêu thụ của mình. Thông cáo báo chí nêu cá kiếm, cá chó, cá ngừ và cá tuyết meluc làm ví dụ. Không truy cập được toàn văn (Wiley trả về lỗi 403), vì vậy các số liệu này lấy từ thông cáo báo chí của EFSA (efsa.europa.eu/en/press/news/150122) và phần tóm tắt.",
       "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2015.3982"
     },
     {
       "authority": "FAO/WHO (2011) - Report of the Joint FAO/WHO Expert Consultation on the Risks and Benefits of Fish Consumption, Rome, 25-29 January 2010 (FAO Fisheries and Aquaculture Report No. 978)",
       "authority_vi": "Tổ chức Lương thực và Nông nghiệp Liên Hợp Quốc (FAO) và Tổ chức Y tế Thế giới (WHO) (2011) – Báo cáo Tham vấn chuyên gia chung FAO/WHO về rủi ro và lợi ích của việc ăn cá, Rome, 25-29/01/2010",
       "summary": "Eating fish, particularly fatty fish, lowers coronary heart disease mortality in adults. There is no probable or convincing evidence that methylmercury raises CHD risk. Maternal fish consumption lowers the risk of suboptimal neurodevelopment in offspring compared with not eating fish, in most scenarios evaluated. Dioxin cancer risks are well below the CHD benefits; fetal neurodevelopmental risk from dioxins is negligible within the JECFA PTMI of 70 pg/kg bw/month. Data on infants, young children and adolescents were insufficient for a quantitative framework. Member states are advised to communicate both the benefits of eating fish and the risks of not eating it. A second FAO/WHO consultation was held in October 2023; its report should be checked as a possible update.",
-      "summary_vi": "Ăn cá, đặc biệt là cá béo, làm giảm tử vong do bệnh mạch vành ở người lớn. Không có bằng chứng ở mức có khả năng hoặc thuyết phục cho thấy methyl thủy ngân làm tăng nguy cơ bệnh mạch vành. Trong phần lớn các kịch bản được đánh giá, việc người mẹ ăn cá làm giảm nguy cơ phát triển thần kinh dưới mức tối ưu ở con so với không ăn cá. Nguy cơ ung thư do dioxin thấp hơn nhiều so với lợi ích về bệnh mạch vành; nguy cơ đối với sự phát triển thần kinh của thai nhi do dioxin là không đáng kể khi trong phạm vi PTMI 70 pg/kg thể trọng/tháng của JECFA. Dữ liệu về trẻ sơ sinh, trẻ nhỏ và vị thành niên chưa đủ để xây dựng khung định lượng. Các quốc gia thành viên được khuyến nghị truyền thông cả lợi ích của việc ăn cá lẫn rủi ro của việc không ăn cá. Một cuộc tham vấn FAO/WHO thứ hai đã diễn ra vào tháng 10/2023; cần xem xét báo cáo của cuộc tham vấn này như một bản cập nhật tiềm năng.",
+      "summary_vi": "Ăn cá, đặc biệt là cá béo, làm giảm tử vong do bệnh mạch vành ở người lớn. Không có bằng chứng ở mức có khả năng hoặc thuyết phục cho thấy metyl thủy ngân làm tăng nguy cơ bệnh mạch vành. Trong phần lớn các kịch bản được đánh giá, việc người mẹ ăn cá làm giảm nguy cơ phát triển thần kinh dưới mức tối ưu ở con so với không ăn cá. Nguy cơ ung thư do dioxin thấp hơn nhiều so với lợi ích về bệnh mạch vành; nguy cơ đối với sự phát triển thần kinh của thai nhi do dioxin là không đáng kể khi trong phạm vi PTMI 70 pg/kg thể trọng/tháng của JECFA. Dữ liệu về trẻ sơ sinh, trẻ nhỏ và vị thành niên chưa đủ để xây dựng khung định lượng. Các quốc gia thành viên được khuyến nghị truyền thông cả lợi ích của việc ăn cá lẫn rủi ro của việc không ăn cá. Một cuộc tham vấn FAO/WHO thứ hai đã diễn ra vào tháng 10/2023; cần xem xét báo cáo của cuộc tham vấn này như một bản cập nhật tiềm năng.",
       "url": "https://www.fao.org/4/ba0136e/ba0136e00.htm"
     },
     {
@@ -244,7 +244,7 @@
       "authority": "Food Standards Australia New Zealand - Mercury in Fish brochure (Dec 2020)",
       "authority_vi": "Cơ quan Tiêu chuẩn Thực phẩm Úc – New Zealand (FSANZ) – Tờ thông tin về thủy ngân trong cá (12/2020)",
       "summary": "Portion sizes: 150 g for women who are pregnant, breastfeeding or planning pregnancy, and for the rest of the population; 75 g for children up to 6. Pregnant, breastfeeding or planning women and children up to 6: either 1 portion a week of orange roughy (deep sea perch) or catfish with no other fish that week, or 1 portion a fortnight of shark (flake) or billfish (swordfish/broadbill, marlin) with no other fish that fortnight. Rest of the population: 1 portion a week of shark (flake) or billfish with no other fish that week. Other fish (Better Health Vic summary): 2-3 serves a week in pregnancy. Canned tuna is safe for everyone, including pregnant women. Canning, freezing and cooking do not reduce mercury. New Zealand consumers are referred to NZ MPI.",
-      "summary_vi": "Cỡ khẩu phần: 150 g cho phụ nữ đang mang thai, cho con bú hoặc dự định mang thai và cho những người còn lại; 75 g cho trẻ em đến 6 tuổi. Phụ nữ đang mang thai, cho con bú hoặc dự định mang thai và trẻ em đến 6 tuổi: hoặc 1 khẩu phần mỗi tuần cá orange roughy (cá rô biển sâu) hoặc cá da trơn và không ăn loại cá nào khác trong tuần đó, hoặc 1 khẩu phần mỗi hai tuần cá mập (flake) hoặc cá mỏ dài (cá kiếm/broadbill, cá cờ marlin) và không ăn loại cá nào khác trong hai tuần đó. Những người còn lại: 1 khẩu phần mỗi tuần cá mập (flake) hoặc cá mỏ dài và không ăn loại cá nào khác trong tuần đó. Các loại cá khác (theo tóm tắt của Better Health Vic): 2-3 suất mỗi tuần trong thai kỳ. Cá ngừ đóng hộp an toàn cho mọi người, kể cả phụ nữ mang thai. Đóng hộp, đông lạnh và nấu chín không làm giảm thủy ngân. Người tiêu dùng New Zealand được hướng dẫn tham khảo Bộ Công nghiệp Cơ bản New Zealand (NZ MPI).",
+      "summary_vi": "Cỡ khẩu phần: 150 g cho phụ nữ đang mang thai, cho con bú hoặc dự định mang thai và cho những người còn lại; 75 g cho trẻ em đến 6 tuổi. Phụ nữ đang mang thai, cho con bú hoặc dự định mang thai và trẻ em đến 6 tuổi: hoặc 1 khẩu phần mỗi tuần cá orange roughy hoặc cá da trơn và không ăn loại cá nào khác trong tuần đó, hoặc 1 khẩu phần mỗi hai tuần cá mập (bán dưới tên flake) hoặc cá mỏ dài (cá kiếm, cá cờ marlin) và không ăn loại cá nào khác trong hai tuần đó. Những người còn lại: 1 khẩu phần mỗi tuần cá mập hoặc cá mỏ dài và không ăn loại cá nào khác trong tuần đó. Các loại cá khác (theo tóm tắt của Better Health Vic): 2-3 suất mỗi tuần trong thai kỳ. Cá ngừ đóng hộp an toàn cho mọi người, kể cả phụ nữ mang thai. Đóng hộp, đông lạnh và nấu chín không làm giảm thủy ngân. Người tiêu dùng New Zealand được hướng dẫn tham khảo Bộ Công nghiệp Cơ bản New Zealand (NZ MPI).",
       "url": "https://www.foodstandards.gov.au/sites/default/files/consumer/chemicals/mercury/Documents/Mercury%20in%20Fish%20brochure%20Dec%202020%20Final.pdf"
     },
     {
