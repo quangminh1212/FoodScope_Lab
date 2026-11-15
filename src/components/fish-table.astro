@@ -26,6 +26,8 @@ const cols = [
   { key: 'mercury', label: d.table.mercury, num: true },
 ] as const;
 const sv = (v: number | null) => (v == null ? '' : String(v));
+const sciNote = (f: FishRecord) => (lang === 'vi' ? f.scientific_name_note_vi : f.scientific_name_note) ?? '';
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 
 <section class="table-scroll" tabindex="0" aria-labelledby={`${id}-caption`}>
@@ -74,8 +76,9 @@ const sv = (v: number | null) => (v == null ? '' : String(v));
             >
               <th scope="row" data-sort={fishName(f, lang)}>
                 <a href={localizePath(lang, `/fish/${f.id}/`)}>{fishName(f, lang)}</a>
-                <span class="sci" lang="la">
-                  {f.scientific_name}
+                <span class="sci">
+                  <i lang="la">{f.scientific_name}</i>
+                  {sciNote(f) && ` (${sciNote(f)})`}
                 </span>
               </th>
               <td data-sort={s.grade ?? 'Z'}>
@@ -124,4 +127,4 @@ const sv = (v: number | null) => (v == null ? '' : String(v));
     </tbody>
   </table>
 </section>
-<p class="meta-line">— = {d.notReported}. {d.per100}.</p>
+<p class="meta-line">— = {d.notReported}. {capitalize(d.per100)}.</p>

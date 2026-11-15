@@ -5,7 +5,7 @@ import { renderMarkdown } from '../../lib/markdown';
 import { langStaticPaths, localizePath, pick, t, type Lang } from '../../lib/i18n';
 import { LAST_MODIFIED, SCORE_VERSION, absUrl } from '../../config';
 import ContactText from '../../components/contact-text.astro';
-import { fmtDate } from '../../lib/format';
+import { fmtDate, fmtNumber } from '../../lib/format';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
@@ -26,12 +26,13 @@ const gradeBands = [
   { g: 'D', cond: '4 ≤ S < 12' },
   { g: 'E', cond: 'S < 4' },
 ] as const;
+const mgkg = (v: number, digits: number) => `${fmtNumber(v, lang, digits, digits)} mg/kg`;
 const tiers = [
-  { t: 'Hg0', cond: '≤ 0.15 mg/kg', eff: '—' },
-  { t: 'Hg1', cond: '0.15 < Hg ≤ 0.46 mg/kg', eff: '≤ B' },
-  { t: 'Hg2', cond: '> 0.46 mg/kg / FDA/EPA “Choices to Avoid”', eff: '≤ C' },
-  { t: 'Hg3', cond: '> 1.0 mg/kg', eff: '≤ D' },
-  { t: 'UNKNOWN', cond: 'null', eff: '—' },
+  { t: 'Hg0', cond: `≤ ${mgkg(0.15, 2)}`, eff: '—' },
+  { t: 'Hg1', cond: `${fmtNumber(0.15, lang, 2, 2)} < Hg ≤ ${mgkg(0.46, 2)}`, eff: '≤ B' },
+  { t: 'Hg2', cond: `> ${mgkg(0.46, 2)} / ${m.tierAvoid}`, eff: '≤ C' },
+  { t: 'Hg3', cond: `> ${mgkg(1, 1)}`, eff: '≤ D' },
+  { t: 'UNKNOWN', cond: m.tierUnknown, eff: '—' },
 ] as const;
 
 const jsonLd = [
@@ -114,9 +115,13 @@ const jsonLd = [
                 <th scope="row">{pick(lang, r.name, r.name_vi)}</th>
                 <td>{pick(lang, r.value, r.value_vi)}</td>
                 <td>
-                  <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
-                    {r.source}
-                  </a>
+                  {lang === 'vi' && r.source_vi ? (
+                    <a href={r.url} rel="external">{r.source_vi}</a>
+                  ) : (
+                    <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
+                      {r.source}
+                    </a>
+                  )}
                 </td>
               </tr>
             ))

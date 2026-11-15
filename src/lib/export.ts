@@ -8,7 +8,7 @@ export function toRow(f: FishRecord) {
     id: f.id,
     name_en: f.name_en,
     name_vi: f.name_vi,
-    scientific_name: f.scientific_name,
+    scientific_name: f.scientific_name_note ? `${f.scientific_name} (${f.scientific_name_note})` : f.scientific_name,
     form: f.form,
     production: f.production,
     water_type: f.water_type,

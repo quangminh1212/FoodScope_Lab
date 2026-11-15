@@ -103,7 +103,7 @@ const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
       </tbody>
     </table>
   </section>
-  <p class="meta-line">— = {d.notReported}. {d.per100}.</p>
+  <p class="meta-line">— = {d.notReported}. {d.per100.charAt(0).toUpperCase() + d.per100.slice(1)}.</p>
 </BaseLayout>
 
 <script>

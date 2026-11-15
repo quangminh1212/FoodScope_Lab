@@ -29,6 +29,11 @@ export function fmtPercent(fraction: number, lang: Lang): string {
 }
 
 export function fmtDate(iso: string, lang: Lang): string {
+  if (lang === 'vi') {
+    // Intl vi-VN gives "15 tháng 11, 2026"; Vietnamese prose writes "15 tháng 11 năm 2026".
+    const [y, m, d] = iso.split('-').map(Number);
+    return `${d} tháng ${m} năm ${y}`;
+  }
   return new Intl.DateTimeFormat(LOCALE[lang], { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(
     new Date(`${iso}T00:00:00Z`),
   );
