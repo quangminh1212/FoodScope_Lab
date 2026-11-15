@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
 import { langStaticPaths, t, type Lang } from '../../lib/i18n';
-import { CONTACT_EMAIL } from '../../config';
 import { fmtDate } from '../../lib/format';
+import ContactText from '../../components/contact-text.astro';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const a = d.about;
-const [before, after] = a.corrections.split('{email}');
 ---
 
 <BaseLayout
@@ -23,7 +22,7 @@ const [before, after] = a.corrections.split('{email}');
     <h2>{a.independenceTitle}</h2>
     <p>{a.independence}</p>
     <h2 id="corrections">{a.correctionsTitle}</h2>
-    <p>{before}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{after}</p>
+    <p><ContactText text={a.corrections} /></p>
     <h2 id="changelog">{a.changelogTitle}</h2>
     <ul>
       {

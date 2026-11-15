@@ -5,6 +5,7 @@ import { datasetJsonLd } from '../../../lib/jsonld';
 import { countries, fishSorted } from '../../../lib/data';
 import { countryName, langStaticPaths, localizePath, t, type Lang } from '../../../lib/i18n';
 import { GRADES } from '../../../lib/score';
+import { withBase } from '../../../config';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
@@ -71,8 +72,8 @@ const d = t(lang);
 
   <h2>{d.fishIndex.downloads}</h2>
   <ul>
-    <li><a href="/data/foodscope-fish-2026.csv" download type="text/csv">{d.data.csv}</a></li>
-    <li><a href="/data/foodscope-fish-2026.json" download type="application/json">{d.data.json}</a></li>
+    <li><a href={withBase('/data/foodscope-fish-2026.csv')} download type="text/csv">{d.data.csv}</a></li>
+    <li><a href={withBase('/data/foodscope-fish-2026.json')} download type="application/json">{d.data.json}</a></li>
     <li><a href={localizePath(lang, '/data/')}>{d.nav.data}</a></li>
   </ul>
 </BaseLayout>

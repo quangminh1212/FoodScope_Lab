@@ -1,34 +1,40 @@
 ---
-// Fallback for "/" only: the host redirects / to /en/ (public/_redirects).
+// Language chooser at the site root (base path). Hosts that read
+// public/_redirects send / to /en/; elsewhere (GitHub Pages) the meta refresh does.
 // Canonical points to /en/; no hreflang here, because /en/ and /vi/ do not
 // list this URL back (hreflang must be reciprocal).
 import '../styles/global.css';
-import { SITE_NAME, SITE_URL } from '../config';
-import { t } from '../lib/i18n';
+import { SITE_NAME, absUrl, withBase } from '../config';
+import { CSP_META, REFERRER_POLICY } from '../site-env.mjs';
+import { localizePath, t } from '../lib/i18n';
 
 const en = t('en');
 const vi = t('vi');
+const enHome = localizePath('en', '/');
+const cspMeta = import.meta.env.PROD ? CSP_META : undefined;
 ---
 
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
+    {cspMeta && <meta http-equiv="Content-Security-Policy" content={cspMeta} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{SITE_NAME}</title>
     <meta name="description" content={en.home.description} />
-    <link rel="canonical" href={`${SITE_URL}/en/`} />
-    <meta http-equiv="refresh" content="0; url=/en/" />
+    <link rel="canonical" href={absUrl(enHome)} />
+    <meta http-equiv="refresh" content={`0; url=${enHome}`} />
+    <meta name="referrer" content={REFERRER_POLICY} />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline src="/theme-init.js"></script>
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline src={withBase('/theme-init.js')}></script>
   </head>
   <body>
     <main id="main" class="container prose">
-      <h1><img src="/favicon.svg" alt="" width="32" height="32" /> {SITE_NAME}</h1>
+      <h1><img src={withBase('/favicon.svg')} alt="" width="32" height="32" /> {SITE_NAME}</h1>
       <ul>
-        <li><a href="/en/" hreflang="en" lang="en">English: {en.nav.home}</a></li>
-        <li><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt: {vi.nav.home}</a></li>
+        <li><a href={enHome} hreflang="en" lang="en">English: {en.nav.home}</a></li>
+        <li><a href={localizePath('vi', '/')} hreflang="vi" lang="vi">Tiếng Việt: {vi.nav.home}</a></li>
       </ul>
     </main>
   </body>

@@ -1,3 +1,5 @@
+import { BASE_PATH, withBase } from '../config';
+
 export const LANGS = ['en', 'vi'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';
@@ -6,16 +8,20 @@ export function isLang(x: unknown): x is Lang {
   return typeof x === 'string' && (LANGS as readonly string[]).includes(x);
 }
 
-/** Builds a localized path. `rest` is the language-neutral path, e.g. "/fish/". */
+/**
+ * Builds a localized, base-prefixed path. `rest` is the language-neutral path,
+ * e.g. "/fish/" -> "/FoodScope_Lab/en/fish/".
+ */
 export function localizePath(lang: Lang, rest = '/'): string {
   const clean = rest.startsWith('/') ? rest : `/${rest}`;
-  return `/${lang}${clean}`;
+  return withBase(`/${lang}${clean}`);
 }
 
-/** Strips the leading "/en" or "/vi" from a pathname. */
+/** Strips the base path and the leading "/en" or "/vi" from a pathname. */
 export function neutralPath(pathname: string): string {
-  const m = /^\/(en|vi)(\/.*)?$/.exec(pathname);
-  return m ? m[2] || '/' : pathname;
+  const unbased = BASE_PATH && pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : pathname;
+  const m = /^\/(en|vi)(\/.*)?$/.exec(unbased);
+  return m ? m[2] || '/' : unbased;
 }
 
 export const langStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -296,7 +302,7 @@ const en = {
     standards: 'Accessibility and web standards',
     standardsBody: [
       'This site aims to conform to WCAG 2.2 Level AA. All content can be read without JavaScript; only filtering, sorting and choosing fish to compare need it. The site loads no third-party resources, sets no cookies, and supports light, dark and print styles.',
-      'If you have trouble using any part of the site, tell us at {email}.',
+      'If you have trouble using any part of the site, tell us by opening an issue on {contact}.',
     ],
   },
   sources: {
@@ -348,7 +354,7 @@ const en = {
       'FoodScope Lab is an independent research project. It accepts no advertising, sponsorship or payment from retailers, producers or certification bodies, and has no conflicts of interest to declare. It is not affiliated with or endorsed by USDA, FDA, EPA, EFSA, the Nutri-Score scientific committee or any national authority.',
     correctionsTitle: 'Corrections',
     corrections:
-      'If you find an error, email {email} with the page address, the value and the source you believe is correct. We aim to reply within 10 working days and record every accepted correction below.',
+      'If you find an error, open an issue on {contact} with the page address, the value and the source you believe is correct. Issues are public, so do not include personal data you do not want published. We aim to reply within 10 working days and record every accepted correction below.',
     changelogTitle: 'Changelog',
     changelog: [
       { date: '2026-11-15', text: 'First publication. FoodScope Score v1.0. 27 fish, 8 countries. All USDA values checked against the SR Legacy bulk download.' },
@@ -359,13 +365,13 @@ const en = {
     metaTitle: 'Privacy notice',
     description: 'FoodScope Lab sets no cookies, uses no tracking or third-party requests, and stores only your theme choice in your own browser.',
     sections: [
-      { h: 'Controller and contact', p: 'FoodScope Lab, contact {email}. [Postal address to be added before production launch.]' },
-      { h: 'What we process', p: 'This site sets no cookies, loads no third-party resources, and uses no analytics or tracking. When you visit, the hosting provider’s web server processes technical data needed to deliver pages: IP address, date and time, requested URL, referrer and user agent (server logs).' },
+      { h: 'Controller and contact', p: 'FoodScope Lab, an independent research project. We have no postal address; contact us through {contact}.' },
+      { h: 'What we process', p: 'This site sets no cookies, loads no third-party resources, and uses no analytics or tracking. When you visit, the web servers of our hosting provider, GitHub Pages, process technical data needed to deliver pages: IP address, date and time, requested URL, referrer and user agent (server logs). GitHub may log visitors’ IP addresses for security purposes.' },
       { h: 'Purpose and legal basis', p: 'Server logs are processed to deliver the site and keep it secure, on the basis of legitimate interests (GDPR Art. 6(1)(f)).' },
-      { h: 'Retention', p: 'Server logs are kept for no longer than 14 days unless needed to investigate a security incident. [Confirm against the hosting provider’s configuration.]' },
-      { h: 'Processors', p: 'Hosting provider: [to be named before production launch], acting as processor under a data processing agreement.' },
+      { h: 'Retention', p: 'FoodScope Lab has no access to server logs and keeps no visitor data. Logs created by GitHub are retained according to GitHub’s own policies, described in the GitHub General Privacy Statement.' },
+      { h: 'Hosting provider', p: 'The site is hosted on GitHub Pages, operated by GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). GitHub processes server logs as described in its privacy statement: {github-privacy}. Corrections and contact requests sent through {contact} are also processed by GitHub and are publicly visible.' },
       { h: 'Stored in your browser', p: 'If you use the theme switch, your choice is saved in your browser’s localStorage under the key "foodscope-theme". It never leaves your device and you can clear it at any time.' },
-      { h: 'Your rights', p: 'You have the right of access, rectification, erasure, restriction, data portability and objection (GDPR Art. 15–21), and the right to complain to a data protection supervisory authority. Contact {email} to exercise them.' },
+      { h: 'Your rights', p: 'You have the right of access, rectification, erasure, restriction, data portability and objection (GDPR Art. 15–21), and the right to complain to a data protection supervisory authority. Contact us through {contact} to exercise them; for personal requests you do not want to make public, you can ask us there for a private channel.' },
     ],
   },
   disclaimer: {
@@ -679,7 +685,7 @@ const vi: Dict = {
     standards: 'Khả năng tiếp cận và tiêu chuẩn web',
     standardsBody: [
       'Trang này hướng tới mức tuân thủ WCAG 2.2 AA. Mọi nội dung đều đọc được khi không có JavaScript; chỉ phần lọc, sắp xếp và chọn cá để so sánh cần JavaScript. Trang không tải tài nguyên bên thứ ba, không đặt cookie và hỗ trợ giao diện sáng, tối và bản in.',
-      'Nếu bạn gặp khó khăn khi sử dụng bất kỳ phần nào của trang, hãy báo cho chúng tôi qua {email}.',
+      'Nếu bạn gặp khó khăn khi sử dụng bất kỳ phần nào của trang, hãy báo cho chúng tôi bằng cách mở một issue trên {contact}.',
     ],
   },
   sources: {
@@ -731,7 +737,7 @@ const vi: Dict = {
       'FoodScope Lab là dự án nghiên cứu độc lập. Dự án không nhận quảng cáo, tài trợ hay thanh toán từ nhà bán lẻ, nhà sản xuất hay tổ chức chứng nhận, và không có xung đột lợi ích. Dự án không liên kết hay được bảo trợ bởi USDA, FDA, EPA, EFSA, ủy ban khoa học Nutri-Score hay bất kỳ cơ quan quốc gia nào.',
     correctionsTitle: 'Đính chính',
     corrections:
-      'Nếu phát hiện lỗi, hãy gửi email tới {email} kèm địa chỉ trang, giá trị và nguồn bạn cho là đúng. Chúng tôi cố gắng phản hồi trong 10 ngày làm việc và ghi lại mọi đính chính được chấp nhận bên dưới.',
+      'Nếu phát hiện lỗi, hãy mở một issue trên {contact} kèm địa chỉ trang, giá trị và nguồn bạn cho là đúng. Issue là công khai, vì vậy đừng ghi dữ liệu cá nhân mà bạn không muốn công bố. Chúng tôi cố gắng phản hồi trong 10 ngày làm việc và ghi lại mọi đính chính được chấp nhận bên dưới.',
     changelogTitle: 'Nhật ký thay đổi',
     changelog: [
       { date: '2026-11-15', text: 'Phát hành lần đầu. FoodScope Score v1.0. 27 loại cá, 8 quốc gia. Mọi giá trị USDA được đối chiếu với bản tải xuống SR Legacy.' },
@@ -742,13 +748,13 @@ const vi: Dict = {
     metaTitle: 'Thông báo quyền riêng tư',
     description: 'FoodScope Lab không đặt cookie, không theo dõi, không gọi bên thứ ba và chỉ lưu lựa chọn giao diện trong trình duyệt của bạn.',
     sections: [
-      { h: 'Bên kiểm soát dữ liệu và liên hệ', p: 'FoodScope Lab, liên hệ {email}. [Địa chỉ bưu chính sẽ được bổ sung trước khi phát hành chính thức.]' },
-      { h: 'Dữ liệu được xử lý', p: 'Trang không đặt cookie, không tải tài nguyên bên thứ ba và không dùng công cụ phân tích hay theo dõi. Khi bạn truy cập, máy chủ của nhà cung cấp lưu trữ xử lý dữ liệu kỹ thuật cần thiết để phục vụ trang: địa chỉ IP, ngày giờ, URL được yêu cầu, trang giới thiệu và user agent (nhật ký máy chủ).' },
+      { h: 'Bên kiểm soát dữ liệu và liên hệ', p: 'FoodScope Lab, một dự án nghiên cứu độc lập. Chúng tôi không có địa chỉ bưu chính; hãy liên hệ qua {contact}.' },
+      { h: 'Dữ liệu được xử lý', p: 'Trang không đặt cookie, không tải tài nguyên bên thứ ba và không dùng công cụ phân tích hay theo dõi. Khi bạn truy cập, máy chủ của nhà cung cấp lưu trữ GitHub Pages xử lý dữ liệu kỹ thuật cần thiết để phục vụ trang: địa chỉ IP, ngày giờ, URL được yêu cầu, trang giới thiệu và user agent (nhật ký máy chủ). GitHub có thể ghi lại địa chỉ IP của khách truy cập vì mục đích bảo mật.' },
       { h: 'Mục đích và cơ sở pháp lý', p: 'Nhật ký máy chủ được xử lý để cung cấp và bảo mật trang, dựa trên lợi ích hợp pháp (GDPR Điều 6(1)(f)).' },
-      { h: 'Thời gian lưu trữ', p: 'Nhật ký máy chủ được lưu không quá 14 ngày, trừ khi cần điều tra sự cố bảo mật. [Cần xác nhận theo cấu hình của nhà cung cấp lưu trữ.]' },
-      { h: 'Bên xử lý', p: 'Nhà cung cấp lưu trữ: [sẽ nêu tên trước khi phát hành chính thức], là bên xử lý theo thỏa thuận xử lý dữ liệu.' },
+      { h: 'Thời gian lưu trữ', p: 'FoodScope Lab không truy cập được nhật ký máy chủ và không lưu dữ liệu khách truy cập. Nhật ký do GitHub tạo được lưu theo chính sách riêng của GitHub, mô tả trong Tuyên bố quyền riêng tư chung của GitHub.' },
+      { h: 'Nhà cung cấp lưu trữ', p: 'Trang được lưu trữ trên GitHub Pages do GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Hoa Kỳ) vận hành. GitHub xử lý nhật ký máy chủ như mô tả trong tuyên bố quyền riêng tư của họ: {github-privacy}. Yêu cầu đính chính và liên hệ gửi qua {contact} cũng do GitHub xử lý và hiển thị công khai.' },
       { h: 'Lưu trong trình duyệt của bạn', p: 'Nếu bạn dùng nút đổi giao diện, lựa chọn được lưu trong localStorage của trình duyệt với khóa "foodscope-theme". Dữ liệu không rời khỏi thiết bị và bạn có thể xóa bất cứ lúc nào.' },
-      { h: 'Quyền của bạn', p: 'Bạn có quyền truy cập, chỉnh sửa, xóa, hạn chế xử lý, chuyển dữ liệu và phản đối (GDPR Điều 15–21), và quyền khiếu nại tới cơ quan giám sát bảo vệ dữ liệu. Liên hệ {email} để thực hiện các quyền này.' },
+      { h: 'Quyền của bạn', p: 'Bạn có quyền truy cập, chỉnh sửa, xóa, hạn chế xử lý, chuyển dữ liệu và phản đối (GDPR Điều 15–21), và quyền khiếu nại tới cơ quan giám sát bảo vệ dữ liệu. Hãy liên hệ qua {contact} để thực hiện các quyền này; nếu không muốn nêu yêu cầu cá nhân công khai, bạn có thể đề nghị chúng tôi một kênh riêng tại đó.' },
     ],
   },
   disclaimer: {

@@ -6,7 +6,7 @@ import ScoreBreakdown from '../../../components/score-breakdown.astro';
 import MercuryPanel from '../../../components/mercury-panel.astro';
 import { countries, fish, getFish } from '../../../lib/data';
 import { countryName, fill, fishName, LANGS, localizePath, t, type Lang } from '../../../lib/i18n';
-import { DATA_RETRIEVED, SITE_URL } from '../../../config';
+import { DATA_RETRIEVED, absUrl } from '../../../config';
 import { fmtDate } from '../../../lib/format';
 import { datasetRef } from '../../../lib/jsonld';
 
@@ -35,7 +35,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: metaTitle,
-    url: new URL(localizePath(lang, `/fish/${f.id}/`), SITE_URL).href,
+    url: absUrl(localizePath(lang, `/fish/${f.id}/`)),
     inLanguage: lang,
     about: { '@type': 'Thing', name: f.name_en, alternateName: [f.name_vi, f.scientific_name] },
     citation: [f.source.url, f.mercury.source_url],

@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
 import { langStaticPaths, t, type Lang } from '../../lib/i18n';
-import { CONTACT_EMAIL, LAST_MODIFIED } from '../../config';
+import { LAST_MODIFIED } from '../../config';
+import ContactText from '../../components/contact-text.astro';
 import { fmtDate } from '../../lib/format';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const p = d.privacy;
-const parts = (text: string) => text.split('{email}');
 ---
 
 <BaseLayout
@@ -26,12 +26,7 @@ const parts = (text: string) => text.split('{email}');
         <section>
           <h2>{s.h}</h2>
           <p>
-            {parts(s.p).map((chunk, i) => (
-              <Fragment>
-                {i > 0 && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
-                {chunk}
-              </Fragment>
-            ))}
+            <ContactText text={s.p} />
           </p>
         </section>
       ))

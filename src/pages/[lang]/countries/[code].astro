@@ -4,7 +4,7 @@ import GradeBadge from '../../../components/grade-badge.astro';
 import { countries, getFish } from '../../../lib/data';
 import { speciesIdsForRetailString } from '../../../lib/retail';
 import { datasetRef } from '../../../lib/jsonld';
-import { SITE_URL } from '../../../config';
+import { absUrl } from '../../../config';
 import { countryName, fill, fishName, LANGS, localizePath, t, type Lang } from '../../../lib/i18n';
 
 export function getStaticPaths() {
@@ -23,7 +23,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: fill(d.countryDetail.metaTitle, { country: name }),
-    url: new URL(localizePath(lang, path), SITE_URL).href,
+    url: absUrl(localizePath(lang, path)),
     inLanguage: lang,
     about: { '@type': 'Country', name: c.name_en, identifier: c.code },
     isPartOf: datasetRef(lang),

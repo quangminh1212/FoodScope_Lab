@@ -2,7 +2,7 @@
 // Rendered with the shared layout so the header, navigation, footer and the
 // corrections contact link match every other page (WCAG 3.2.3 / 3.2.6).
 import BaseLayout from '../layouts/base-layout.astro';
-import { t } from '../lib/i18n';
+import { localizePath, t } from '../lib/i18n';
 
 const en = t('en').notFound;
 const vi = t('vi').notFound;
@@ -12,11 +12,11 @@ const vi = t('vi').notFound;
   <div class="prose">
     <h1>{en.title}</h1>
     <p>{en.body}</p>
-    <p><a class="btn btn-primary" href="/en/">{en.home}</a></p>
+    <p><a class="btn btn-primary" href={localizePath('en', '/')}>{en.home}</a></p>
     <div lang="vi">
       <h2>{vi.title}</h2>
       <p>{vi.body}</p>
-      <p><a class="btn" href="/vi/">{vi.home}</a></p>
+      <p><a class="btn" href={localizePath('vi', '/')}>{vi.home}</a></p>
     </div>
   </div>
 </BaseLayout>

@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
-import { LAST_MODIFIED, SITE_URL } from '../config';
+import { LAST_MODIFIED, absUrl } from '../config';
 import { LANGS, localizePath } from '../lib/i18n';
 import { neutralPagePaths } from '../lib/routes';
 
-const abs = (p: string) => new URL(p, SITE_URL).href;
+const abs = absUrl;
 
 export const GET: APIRoute = () => {
   const urls = neutralPagePaths().flatMap((p) =>

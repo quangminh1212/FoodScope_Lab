@@ -1,4 +1,7 @@
 # Security and caching headers (Netlify / Cloudflare Pages format).
+# GitHub Pages ignores this file: there the CSP and Referrer-Policy are sent as
+# <meta> tags instead (see src/site-env.mjs; keep both in sync, verify-dist checks).
+# Paths assume the site is served from the domain root (build with FOODSCOPE_BASE="").
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains

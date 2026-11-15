@@ -1,5 +1,5 @@
 import type { FishRecord } from './data';
-import { DATA_LICENSE_NAME, DATA_LICENSE_URL, DATA_RETRIEVED, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, SITE_URL } from '../config';
+import { DATA_LICENSE_NAME, DATA_LICENSE_URL, DATA_RETRIEVED, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, absUrl, withBase } from '../config';
 
 /** Flat, machine-readable row. Nulls stay null (JSON) or empty (CSV); they are never zero. */
 export function toRow(f: FishRecord) {
@@ -38,7 +38,7 @@ export function toJson(records: FishRecord[]): string {
     JSON.stringify(
       {
         name: `${SITE_NAME} fish nutrition and mercury dataset`,
-        url: `${SITE_URL}/en/data/`,
+        url: absUrl(withBase('/en/data/')),
         license: { name: DATA_LICENSE_NAME, url: DATA_LICENSE_URL },
         version: SCORE_VERSION,
         date_modified: LAST_MODIFIED,
