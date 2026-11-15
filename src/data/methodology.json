@@ -1,0 +1,185 @@
+{
+  "score_method_markdown": "# FoodScope Score v1.0 (A–E) for fish products: methodology\n\nStatus: draft for review. Last checked 2026-11-15. This is a nutrient-profile and safety indicator for comparing fish sold at retail. It is not medical or dietary advice.\n\n## 1. Scope and basis\n- **Unit of comparison:** 100 g of the edible portion, in the form it is sold. For fresh or frozen fish that means raw. Canned fish uses drained solids unless the source states otherwise. Smoked, dried or breaded products are scored as sold. Cooked values are never mixed with raw values; the form is shown next to every score.\n- **Units:** energy in kJ and kcal (1 kcal = 4.184 kJ, with kJ shown first as in EU 1169/2011), g, mg, µg (written \"µg\", not \"mcg\"), and mercury in mg/kg (= ppm = µg/g). Salt = sodium × 2.5 (EU 1169/2011 Annex I).\n- **Traceability rule:** each input carries `source_id` (for example `USDA-FDC:175167`, `FDA-Hg-1990-2012:Swordfish`, `VN-FCT-2007:<code>`, `JP-STFC-2020-8th:<code>`, `UK-CoFID-2021:<code>`, `DE-BLS-4.0:<code>`), the retrieval date and the form (raw, canned, ...). Values are never estimated or imputed across species. A value that cannot be sourced is stored as `null` and marked \"not available\".\n\n## 2. Inputs (per 100 g)\n| Input | Required? | Typical source |\n|---|---|---|\n| protein_g | required | FDC / national FCT |\n| epa_mg + dha_mg (20:5 n-3 + 22:6 n-3; DPA excluded) | required | FDC / FCT |\n| sodium_mg | required | FDC / FCT / label |\n| sat_fat_g | required | FDC / FCT |\n| vit_d_ug (D2+D3) | optional | FDC / FCT |\n| b12_ug | optional | FDC / FCT |\n| selenium_ug | optional | FDC / FCT |\n| hg_mean_mg_per_kg + n samples | optional (see §5) | FDA monitoring table, national monitoring, EFSA |\n| energy_kJ / energy_kcal | displayed only, not scored | FDC / FCT |\n\n## 3. Why these references\n- **Nutri-Score 2023 update** (Merz et al., *Nature Food* 2024, doi:10.1038/s43016-024-00920-3; Scientific Committee report 2022). Fish falls in the general-foods algorithm. That algorithm penalises energy, sugars, saturated fat and salt, and credits protein (up to 7 points in the update, with red meat limited to 2 protein points; the red-meat limit does not apply to fish), fibre and fruit/vegetables/legumes. It has **no omega-3 component**. The fats/oils/nuts sub-algorithm uses the saturated-to-total-fat ratio but does not cover fish. As a result, oily fish lose points for fat and energy and get nothing for EPA+DHA. FoodScope keeps the Nutri-Score idea of positive points minus negative points, adds an explicit EPA+DHA credit, does not score energy, and gives saturated fat a smaller weight. Original general-food cutoffs: A ≤0, B 1–2, C 3–10, D 11–18, E ≥19. The exact 2023 A/B boundary should be checked against the committee report before it is quoted on the site.\n- **EFSA DRV:** EPA+DHA adequate intake (AI) for adults is 250 mg/day (EFSA NDA Panel, EFSA Journal 2010;8(3):1461), which is 1,750 mg/week. Dietary guidelines usually recommend 1–2 fish meals a week, one of them oily, so FoodScope gives full omega-3 credit when one 100 g portion supplies a full week's AI (1,750 mg).\n- **Label NRVs** (EU Reg. 1169/2011 Annex XIII): protein RI 50 g, vitamin D 5 µg, B12 2.5 µg, selenium 55 µg, salt RI 6 g. The Codex NRV-R values (CXG 2-1985, rev. 2017: protein 50 g, vitamin D 5 µg, B12 2.4 µg, selenium 60 µg; sodium NRV-NCD 2,000 mg) are documented as an alternative set. The site uses NRVs rather than EFSA DRVs (Se AI 70 µg, vitamin D AI 15 µg, B12 AI 4 µg) because NRVs are designed for per-100 g labelling comparisons.\n- **Sodium:** the WHO guideline is <2,000 mg sodium/day (<5 g salt). The scale anchors are the EU \"low sodium\" claim (≤0.12 g sodium/100 g, Reg. 1924/2006 Annex) and the UK front-of-pack \"high\" salt threshold (>1.5 g salt/100 g = 600 mg sodium).\n- **Saturated fat:** anchors are the EU \"low saturated fat\" claim (≤1.5 g/100 g) and the UK front-of-pack \"high\" threshold (>5 g/100 g).\n- **Mercury:** FDA/EPA *Advice about Eating Fish* (revised October 2021) and its technical information. The cutoffs come from EPA's methylmercury RfD of 0.1 µg/kg bw/day with a 75 kg body weight. **Best Choices** have a mean ≤0.15 µg/g. **Good Choices** have a mean >0.15 to ≤0.46 µg/g; fish in the >0.15–0.23 sub-band were also placed here as a precaution. **Choices to Avoid** have a mean >0.46 µg/g: king mackerel, marlin, orange roughy, shark, swordfish, tilefish (Gulf of Mexico) and bigeye tuna. Further context: the EU maximum levels in Reg. (EU) 2023/915 (0.5 mg/kg in general, 1.0 mg/kg for listed predatory species) and the EFSA methylmercury TWI of 1.3 µg/kg bw/week (EFSA Journal 2012;10(12):2985).\n\n## 4. Nutrition sub-score S (range −20 to +50)\nEvery component is linear and clamped. `clamp01(x) = min(1, max(0, x))`.\n\n**Positive points P (max 50)**\n- Omega-3: `O = 20 × clamp01((epa_mg + dha_mg) / 1750)`\n- Protein: `Pr = 15 × clamp01(protein_g / 20)` (full credit at 20 g/100 g = 40% of the 50 g RI; 20 g is also roughly where the EU \"high protein\" claim of ≥20% of energy is met for lean fish)\n- Vitamin D: `D = 5 × clamp01(vit_d_ug / 5)`\n- Vitamin B12: `B = 5 × clamp01(b12_ug / 2.5)`\n- Selenium: `Se = 5 × clamp01(selenium_ug / 55)`\n\n**Negative points N (max 20)**\n- Sodium: `Na = 15 × clamp01((sodium_mg − 120) / (600 − 120))`\n- Saturated fat: `Sf = 5 × clamp01((sat_fat_g − 1.5) / (5 − 1.5))`\n\n**S = P − N**, computed at full precision. S is shown rounded to one decimal; grades use the unrounded value.\n\n**Nutrition grade from S:** A ≥ 32; B 20 to <32; C 12 to <20; D 4 to <12; E < 4.\n\n## 5. Mercury safety modifier (applied after the nutrition grade)\nEach species gets a tier from its mean Hg. The FDA species mean is used where the species is listed; a national monitoring mean is used if it covers more samples and is more recent, and the choice is documented. An explicit FDA/EPA \"Choices to Avoid\" listing overrides the mean.\n| Tier | Condition | Effect |\n|---|---|---|\n| Hg0 | mean ≤ 0.15 mg/kg (FDA \"Best Choices\") | no change |\n| Hg1 | 0.15 < mean ≤ 0.46 (FDA \"Good Choices\") | grade capped at **B**; show \"limit to 1 serving/week for pregnancy and children (FDA/EPA)\" |\n| Hg2 | mean > 0.46, or species on the FDA/EPA \"Choices to Avoid\" list | grade capped at **C**, plus a warning badge |\n| Hg3 | mean > 1.0 (above the EU ML for predatory species, Reg. 2023/915) | grade capped at **D**, plus a warning badge |\n| unknown | no sourced Hg data | no cap; grade flagged \"provisional – mercury not assessed\" |\n\n`final_grade = worse_of(nutrition_grade, hg_cap)`.\n\n## 6. Missing-data rules\n- If any required input (protein, EPA+DHA, sodium, saturated fat) is null, the product is **\"Not rated\"**. No grade is shown and the missing fields are listed.\n- A null optional micronutrient scores 0 points, which is conservative. If 2 or more of the 3 are null, the grade is labelled \"provisional – incomplete micronutrient data\".\n- No values are imputed from other species, countries or forms.\n\n## 7. Worked example (verified values)\n**USDA FoodData Central FDC ID 175167, \"Fish, salmon, Atlantic, farmed, raw\" (SR Legacy), per 100 g:** energy 871 kJ / 208 kcal; protein 20.4 g; total fat 13.4 g; SFA 3.05 g; EPA 0.862 g; DHA 1.10 g; sodium 59.0 mg; vitamin D 11.0 µg; B12 3.23 µg; Se 24.0 µg.\n- O = 20 × clamp01(1962/1750 = 1.121) = **20.00**\n- Pr = 15 × clamp01(20.4/20) = **15.00**\n- D = 5 × clamp01(11.0/5) = **5.00**\n- B = 5 × clamp01(3.23/2.5) = **5.00**\n- Se = 5 × (24.0/55) = **2.18**\n- P = 47.18\n- Na = 15 × clamp01((59 − 120)/480) = **0.00**\n- Sf = 5 × (3.05 − 1.5)/3.5 = **2.21**\n- N = 2.21\n- **S = 44.97, so the nutrition grade is A**\n- Mercury: FDA \"Mercury Levels in Commercial Fish and Shellfish (1990–2012)\", salmon (fresh/frozen) mean 0.022 ppm, n = 94, so tier Hg0 with no cap. **Final: A.**\n\n**Cap illustration:** swordfish has an FDA mean of 0.995 ppm (n = 636) and is on the FDA/EPA \"Choices to Avoid\" list, so it is tier Hg2 (0.995 ≤ 1.0, so not Hg3). Its final grade can be **no better than C**, whatever its nutrition grade. Its nutrient values stay `null` on the site until they are pulled from a cited FDC record.\n\n## 8. Limitations (shown on the Methodology page)\n1. **Raw vs cooked:** cooking changes nutrients per 100 g (water loss concentrates them; frying adds fat), so scores are only comparable within the same form.\n2. **Variability:** composition depends on species, wild vs farmed, feed, season, size and region. Database values are means of a few samples and may not match a given retail product. National tables use different analytical methods and dates.\n3. **Mercury means hide spread:** large individual fish can be far above the mean. Tiers follow US advice built for pregnancy and children, and other countries' advice differs (e.g. EFSA TWI). Other contaminants are not scored: dioxins/PCBs, microplastics, histamine, Anisakis, cadmium, lead.\n4. **Not scored:** the Hg:Se molar ratio or HBVSe, sustainability or stock status (MSC/ASC), price, additives and phosphates in processed products, iodine and calcium (bones in canned fish).\n5. The weights and cutoffs are expert-chosen and have not been validated against health outcomes. FoodScope is not an official label and is not affiliated with Nutri-Score, FDA, EFSA or USDA.\n6. **Not medical advice.** People who are pregnant or breastfeeding, children, and anyone with kidney disease or a sodium restriction should follow national advice and their clinician.\n7. **Versioning:** the score is versioned (v1.0). Any change to weights or cutoffs gets a new version, a changelog entry, and a re-run of all products.\n",
+  "score_pseudocode": "const NRV = { protein_ref_g: 20, epa_dha_week_mg: 1750, vit_d_ug: 5.0, b12_ug: 2.5, se_ug: 55 }  // EU 1169/2011 Annex XIII; EFSA 2010 AI 250 mg/d x 7\nconst GRADES = [\"A\",\"B\",\"C\",\"D\",\"E\"]\nclamp01(x) = min(1, max(0, x))\n\nfunction foodscope(p):  // p = per-100 g edible portion, as sold; every field has {value|null, source_id, form}\n  required = [p.protein_g, p.epa_mg, p.dha_mg, p.sodium_mg, p.sat_fat_g]\n  if any(v is null for v in required):\n      return { grade: null, status: \"NOT_RATED\", missing: names_of_null(required) }\n\n  // positive points (max 50)\n  O  = 20 * clamp01((p.epa_mg + p.dha_mg) / NRV.epa_dha_week_mg)\n  Pr = 15 * clamp01(p.protein_g / NRV.protein_ref_g)\n  D  = p.vit_d_ug    == null ? 0 : 5 * clamp01(p.vit_d_ug / NRV.vit_d_ug)\n  B  = p.b12_ug      == null ? 0 : 5 * clamp01(p.b12_ug / NRV.b12_ug)\n  Se = p.selenium_ug == null ? 0 : 5 * clamp01(p.selenium_ug / NRV.se_ug)\n  P  = O + Pr + D + B + Se\n\n  // negative points (max 20)\n  Na = 15 * clamp01((p.sodium_mg - 120) / (600 - 120))   // EU low-sodium claim -> UK FOP 'high' salt 1.5 g\n  Sf =  5 * clamp01((p.sat_fat_g - 1.5) / (5.0 - 1.5))   // EU low-SFA claim -> UK FOP 'high' SFA\n  N  = Na + Sf\n\n  S = P - N                                    // unrounded for banding\n  nut = S >= 32 ? \"A\" : S >= 20 ? \"B\" : S >= 12 ? \"C\" : S >= 4 ? \"D\" : \"E\"\n\n  // mercury modifier\n  flags = []\n  if p.hg_mean_mg_per_kg == null and not p.fda_avoid_listed:\n      cap = \"A\"; tier = \"UNKNOWN\"; flags.push(\"PROVISIONAL_HG_NOT_ASSESSED\")\n  else:\n      hg = p.hg_mean_mg_per_kg\n      if hg != null and hg > 1.0:                      { tier = \"Hg3\"; cap = \"D\" }   // > EU ML 2023/915 (predatory)\n      else if p.fda_avoid_listed or (hg != null and hg > 0.46): { tier = \"Hg2\"; cap = \"C\" }   // FDA/EPA Choices to Avoid\n      else if hg > 0.15:                               { tier = \"Hg1\"; cap = \"B\"; flags.push(\"LIMIT_1_SERVING_WEEK\") }\n      else:                                            { tier = \"Hg0\"; cap = \"A\" }\n\n  final = GRADES[max(index(nut), index(cap))]   // worse of the two\n\n  missing_micro = count_null([p.vit_d_ug, p.b12_ug, p.selenium_ug])\n  if missing_micro >= 2: flags.push(\"PROVISIONAL_INCOMPLETE_MICRONUTRIENTS\")\n\n  return { grade: final, nutrition_grade: nut, S: round(S, 1),\n           components: {O, Pr, D, B, Se, Na, Sf}, hg_tier: tier, flags,\n           salt_g: p.sodium_mg * 2.5 / 1000, score_version: \"1.0\" }\n\n// Test vector (must pass in CI): FDC 175167 salmon farmed raw\n// {protein 20.4, epa 862, dha 1100, sodium 59, sfa 3.05, vitD 11.0, b12 3.23, se 24.0, hg 0.022}\n// -> O=20, Pr=15, D=5, B=5, Se=2.18, Na=0, Sf=2.21, S=44.97, nutrition A, Hg0, final A\n// Cap test: any nutrient set with hg=0.995 or fda_avoid_listed=true -> final grade in {C,D,E}\n// Not-rated test: epa=null -> grade null, status NOT_RATED",
+  "reference_values": [
+    {
+      "name": "EPA+DHA adequate intake, adults",
+      "value": "250 mg/day (=1,750 mg/week)",
+      "source": "EFSA NDA Panel, Scientific Opinion on DRVs for fats, EFSA Journal 2010;8(3):1461",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1461"
+    },
+    {
+      "name": "EU reference intake protein / NRV vitamin D / B12 / selenium",
+      "value": "protein 50 g; vitamin D 5 µg; vitamin B12 2.5 µg; selenium 55 µg",
+      "source": "Regulation (EU) No 1169/2011, Annex XIII Parts A and B",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+    },
+    {
+      "name": "EU reference intake energy and salt; salt conversion",
+      "value": "energy 8,400 kJ / 2,000 kcal; salt 6 g; salt = sodium x 2.5",
+      "source": "Regulation (EU) No 1169/2011, Annex XIII Part B and Annex I",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+    },
+    {
+      "name": "Codex NRV-R (alternative set)",
+      "value": "protein 50 g; vitamin D 5 µg; vitamin B12 2.4 µg; selenium 60 µg; sodium NRV-NCD 2,000 mg",
+      "source": "Codex CXG 2-1985 Guidelines on Nutrition Labelling (rev. 2017)",
+      "url": "https://www.fao.org/fao-who-codexalimentarius/codex-texts/guidelines/en/"
+    },
+    {
+      "name": "WHO sodium intake guideline",
+      "value": "< 2,000 mg sodium/day (< 5 g salt/day) for adults",
+      "source": "WHO Guideline: Sodium intake for adults and children (2012)",
+      "url": "https://www.who.int/publications/i/item/9789241504836"
+    },
+    {
+      "name": "EU nutrition-claim thresholds used as scale anchors",
+      "value": "low sodium <=0.12 g Na/100 g; low saturated fat <=1.5 g/100 g; source of omega-3 >=40 mg EPA+DHA/100 g and /100 kcal; high omega-3 >=80 mg EPA+DHA/100 g and /100 kcal",
+      "source": "Regulation (EC) No 1924/2006, Annex (as amended by Reg. 116/2010)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2006/1924/oj"
+    },
+    {
+      "name": "UK front-of-pack 'high' thresholds",
+      "value": "salt > 1.5 g/100 g (=600 mg Na); saturates > 5 g/100 g",
+      "source": "UK DHSC/FSA Front-of-pack nutrition labelling guidance",
+      "url": "https://www.gov.uk/government/publications/front-of-pack-nutrition-labelling-guidance"
+    },
+    {
+      "name": "FDA/EPA mercury category cutoffs",
+      "value": "Best Choices mean <=0.15 µg/g; Good Choices >0.15 to <=0.46 µg/g (precautionary >0.15-0.23 placed in Good); Choices to Avoid >0.46 µg/g; based on EPA RfD 0.1 µg/kg bw/day, 75 kg bw",
+      "source": "FDA, Technical Information on Development of FDA/EPA Advice about Eating Fish",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/technical-information-development-fdaepa-advice-about-eating-fish-those-who-might-become-or-are"
+    },
+    {
+      "name": "FDA/EPA 'Choices to Avoid' list",
+      "value": "king mackerel, marlin, orange roughy, shark, swordfish, tilefish (Gulf of Mexico), bigeye tuna (advice revised Oct 2021)",
+      "source": "FDA, Advice about Eating Fish",
+      "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+    },
+    {
+      "name": "Mean mercury, salmon (fresh/frozen)",
+      "value": "0.022 ppm (n=94)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, salmon (canned)",
+      "value": "0.014 ppm (n=19)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, swordfish",
+      "value": "0.995 ppm (n=636)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, shark",
+      "value": "0.979 ppm (n=356)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, king mackerel",
+      "value": "0.730 ppm (n=213; source: Gulf of Mexico Report 2000, not FDA monitoring)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, tuna fresh/frozen bigeye",
+      "value": "0.689 ppm (n=21)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, tuna canned albacore",
+      "value": "0.350 ppm (n=451)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, tuna canned light",
+      "value": "0.126 ppm (n=545)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "Mean mercury, catfish / tilapia / sardine",
+      "value": "catfish 0.024 ppm (n=59); tilapia 0.013 ppm (n=32); sardine 0.013 ppm (n=90); pangasius/basa not listed separately (null)",
+      "source": "FDA, Mercury Levels in Commercial Fish and Shellfish (1990-2012)",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/mercury-levels-commercial-fish-and-shellfish-1990-2012"
+    },
+    {
+      "name": "EPA methylmercury oral reference dose",
+      "value": "0.1 µg/kg bw/day",
+      "source": "US EPA IRIS, Methylmercury (MeHg) assessment",
+      "url": "https://iris.epa.gov/ChemicalLanding/&substance_nmbr=73"
+    },
+    {
+      "name": "EFSA methylmercury tolerable weekly intake",
+      "value": "1.3 µg/kg bw/week (as Hg)",
+      "source": "EFSA CONTAM Panel, EFSA Journal 2012;10(12):2985",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2985"
+    },
+    {
+      "name": "EU maximum level mercury in fish",
+      "value": "0.50 mg/kg wet weight general; 1.0 mg/kg for listed predatory species (e.g. swordfish, shark, tuna, marlin)",
+      "source": "Commission Regulation (EU) 2023/915, Annex I section 3.3",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj"
+    },
+    {
+      "name": "Atlantic salmon, farmed, raw - nutrient profile per 100 g (worked example)",
+      "value": "FDC ID 175167 (SR Legacy): 871 kJ / 208 kcal; protein 20.4 g; fat 13.4 g; SFA 3.05 g; EPA 0.862 g; DHA 1.10 g; sodium 59.0 mg; vitamin D 11.0 µg; B12 3.23 µg; selenium 24.0 µg",
+      "source": "USDA FoodData Central API, retrieved 2026-11-15",
+      "url": "https://fdc.nal.usda.gov/food-details/175167/nutrients"
+    },
+    {
+      "name": "Nutri-Score 2023 update (algorithm context)",
+      "value": "General foods: negatives energy/sugars/SFA/salt (salt scale extended), positives protein (up to 7 pts; red meat capped at 2), fibre, FVL; no omega-3 component; original general-food cutoffs A<=0, B 1-2, C 3-10, D 11-18, E>=19 (2023 A/B boundary to be re-verified in committee report before publication)",
+      "source": "Merz B. et al., Nutri-Score 2023 update, Nature Food 2024;5(2):102-110, doi:10.1038/s43016-024-00920-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38356074/"
+    },
+    {
+      "name": "Energy unit conversion",
+      "value": "1 kcal = 4.184 kJ",
+      "source": "ISO 80000-5 / thermochemical calorie definition; EU 1169/2011 labelling order kJ then kcal",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+    }
+  ],
+  "web_standards_checklist": [
+    "WCAG 2.2 AA 1.4.3/1.4.11: text contrast >=4.5:1 (>=3:1 for large text), UI components and grade badges >=3:1, verified in both light and dark themes with axe-core or the WebAIM checker; 0 axe violations on every template",
+    "WCAG 1.4.1: the A-E grade is never shown by colour alone; the letter and a text label ('Grade A: highest') are always present",
+    "WCAG 2.4.7 + 2.4.11 (Focus Not Obscured, Minimum): visible focus ring >=2 px at >=3:1 contrast; a sticky header never fully covers the focused element (use scroll-padding-top)",
+    "WCAG 2.5.8 Target Size (Minimum): every interactive target >=24x24 CSS px or properly spaced",
+    "WCAG 2.1.1/2.1.2: all functions (language switch, theme toggle, table sort, filters) work with Tab/Shift+Tab/Enter/Space; no keyboard traps; logical tab order; a 'Skip to main content' link is the first focusable element",
+    "WCAG 1.4.10 Reflow: no horizontal page scroll at 320 CSS px width (data tables may scroll inside a labelled, focusable region with tabindex=0 and role=region + aria-label)",
+    "WCAG 1.4.4 / 1.4.12: content stays usable at 200% zoom and with text-spacing overrides (line-height 1.5, letter-spacing 0.12em)",
+    "WCAG 1.1.1: every chart has a text summary plus an equivalent HTML data table; decorative images use alt=\"\"",
+    "WCAG 3.2.6 Consistent Help and 3.3.7 Redundant Entry: contact/corrections link in the same place on every page; any form does not ask for the same info twice",
+    "Semantic HTML: passes the W3C Nu HTML Checker with 0 errors; exactly one <h1> per page with no skipped heading levels; landmarks <header>, <nav aria-label>, <main id=main>, <footer>; data tables use <caption>, <th scope=col|row>, units in header cells",
+    "Semantic HTML: numbers wrapped as <data value=\"20.4\">20.4 g</data>, dates as <time datetime=\"2026-11-15\">, abbreviations as <abbr title=\"eicosapentaenoic acid\">EPA</abbr>; sortable column headers are <button> with aria-sort on the <th>",
+    "i18n: URL structure /en/... (default) and /vi/...; <html lang=\"en\"> or <html lang=\"vi\"> set correctly; any inline other-language text has its own lang attribute (WCAG 3.1.2)",
+    "i18n: every page has reciprocal <link rel=\"alternate\" hreflang=\"en\">, hreflang=\"vi\" and hreflang=\"x-default\" (-> /en/) pointing to equivalent pages; the language switcher links to the same page in the other language, not the home page",
+    "i18n: numbers formatted via Intl.NumberFormat or build-time locale data: en '1,750.5' vs vi '1.750,5'; grades and units never translated (EPA, DHA, kJ, kcal, µg stay literal); UTF-8 declared (<meta charset=\"utf-8\"> in first 1024 bytes); no text baked into images",
+    "Units: every nutrient table header states the basis 'per 100 g edible portion, raw/as sold'; energy shown as both kJ and kcal (kJ first, 1 kcal = 4.184 kJ); SI symbols with a non-breaking space between value and unit (20.4&nbsp;g); 'µg' not 'mcg'; mercury in mg/kg with '(= ppm)' explained; salt derived as sodium x 2.5 and labelled as derived",
+    "Data provenance: every displayed number links to its source record (e.g. USDA FDC ID, FDA table row, national FCT code + edition + retrieval date); null values render as 'not available' with a reason, never as 0 or a dash without explanation",
+    "schema.org: each report page carries JSON-LD Dataset with name, description, url, license (e.g. CC BY 4.0), creator (Organization), datePublished, dateModified, version, inLanguage, spatialCoverage, temporalCoverage, variableMeasured (PropertyValue with unitText/unitCode: KJO, E14 kcal, GRM, MGM, MC), isBasedOn/citation (source URLs), distribution DataDownload (CSV and JSON with encodingFormat and contentUrl); validates with 0 errors at validator.schema.org and Google Rich Results Test",
+    "schema.org: home page has WebSite (name, url, inLanguage) and Organization (name, url, logo, sameAs); every non-home page has BreadcrumbList matching the visible breadcrumb",
+    "Open Graph / social: og:title, og:description, og:type, og:url (canonical), og:image (1200x630, <300 KB, with og:image:alt), og:locale=en_US and og:locale:alternate=vi_VN (swapped on /vi/), twitter:card=summary_large_image",
+    "SEO: unique <title> <=60 characters and meta description <=160 characters per page and language; self-referencing <link rel=canonical>; custom 404 page returning HTTP 404; no noindex on production",
+    "sitemap.xml lists every page in both languages with <lastmod> and xhtml:link hreflang alternates; robots.txt allows crawling and contains 'Sitemap: https://<domain>/sitemap.xml'; both return 200 with the correct content-type",
+    "Privacy/GDPR: first load sets 0 cookies and makes 0 third-party requests (check DevTools Network/Application); fonts, scripts and images are self-hosted (no Google Fonts CDN); no tracking pixels; if analytics are added they must be cookieless and documented; localStorage used only for the user-chosen theme/language and disclosed",
+    "Privacy page (/en/privacy, /vi/privacy) states the controller and contact, data processed (server logs: IP, user agent), purpose, legal basis, retention period, processors/hosting provider, and GDPR Art. 15-21 rights, per GDPR Art. 13",
+    "Required content pages exist in both languages and are linked from the footer: Methodology (FoodScope Score formula, version, limitations, 'not medical advice'), Sources (bibliography with URLs, editions, retrieval dates), Data download (CSV/JSON + licence + suggested citation), Corrections/changelog, About/independence and conflict-of-interest statement",
+    "Core Web Vitals at p75 (mobile, lab plus field where available): LCP <=2.5 s, INP <=200 ms, CLS <=0.1; Lighthouse mobile Performance >=95, Accessibility 100, Best Practices 100, SEO 100",
+    "Performance budgets per page (compressed): HTML <=50 KB, CSS <=50 KB, JS <=100 KB initial (site works without JS; tables are server-rendered), web fonts <=2 WOFF2 files subset to Latin + Vietnamese with font-display: swap, total transfer <=500 KB; images responsive (srcset, AVIF/WebP) with explicit width/height; long cache headers on hashed assets",
+    "Security headers (via host _headers/config; verify with securityheaders.com grade A+ and Mozilla Observatory >=A): Content-Security-Policy \"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests\" with no 'unsafe-inline' and JSON-LD allowed via hash or nonce",
+    "Security headers: Strict-Transport-Security max-age=31536000; includeSubDomains; X-Content-Type-Options: nosniff; Referrer-Policy: strict-origin-when-cross-origin; Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=(); Cross-Origin-Opener-Policy: same-origin; HTTPS only, with HTTP 301 redirect to HTTPS; Subresource Integrity on any external asset (ideally none)",
+    "Print styles (@media print): nav, theme toggle and footer chrome hidden; black text on white; link URLs printed after anchor text for sources; tables avoid page-break-inside on rows with header rows repeated (thead display: table-header-group); page shows title, date, score version and canonical URL",
+    "Dark mode: colours defined as CSS custom properties, following prefers-color-scheme by default with a manual toggle (aria-pressed) persisted in localStorage wrapped in try/catch; color-scheme meta set; all contrast requirements re-verified in dark theme including chart colours and grade badges",
+    "Reduced motion: under @media (prefers-reduced-motion: reduce) all transitions, animations and smooth scroll are disabled or reduced to <=0.01 ms; no auto-playing or looping animation anywhere (WCAG 2.2.2, 2.3.3)",
+    "Disclaimers and labelling: every score display links to the methodology and states 'Informational nutrient profile, not medical advice'; the mercury warning text quotes the FDA/EPA category with its source; no implied endorsement by USDA/FDA/EFSA/Nutri-Score; Nutri-Score is referenced but not imitated (no use of its logo or colour scale as a label)",
+    "Automated CI gate: build fails if the Nu HTML Checker, axe-core (pa11y-ci), Lighthouse CI budgets, the JSON-LD schema validator, the hreflang reciprocity check, broken-link check (including all source URLs) or the FoodScope Score unit tests (FDC 175167 -> A; hg>0.46 -> cap C; missing EPA -> Not rated) fail"
+  ]
+}
