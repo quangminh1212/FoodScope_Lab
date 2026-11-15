@@ -1,0 +1,58 @@
+name: deploy-pages
+
+# Builds the production site and publishes it to GitHub Pages:
+# https://quangminh1212.github.io/FoodScope_Lab/
+# Repository settings: Pages > Build and deployment > Source = GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; let an in-progress deployment finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  FOODSCOPE_SITE_URL: https://quangminh1212.github.io
+  FOODSCOPE_BASE: /FoodScope_Lab
+  FOODSCOPE_CONTACT_URL: https://github.com/quangminh1212/FoodScope_Lab/issues
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Production build
+        run: npm run build
+        env:
+          FOODSCOPE_PRODUCTION: '1'
+      - run: npm run verify-dist
+      - run: npm run verify-production
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

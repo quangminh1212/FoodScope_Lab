@@ -10,7 +10,12 @@ The site is a static, bilingual (English and Vietnamese) website built with
 requests and no inline scripts or styles, so it runs under a strict
 Content-Security-Policy.
 
+Live site (GitHub Pages project site): <https://quangminh1212.github.io/FoodScope_Lab/>.
+Corrections and contact: [GitHub Issues](https://github.com/quangminh1212/FoodScope_Lab/issues).
+
 ## Pages
+
+Paths below are relative to the base path (`/FoodScope_Lab` on GitHub Pages).
 
 | Path (`/en/…` and `/vi/…`) | Content |
 | --- | --- |
@@ -36,10 +41,17 @@ Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
 - `src/lib/score.ts`: the FoodScope Score. `src/lib/data.ts` joins datasets.
 - `src/lib/i18n.ts`: English and Vietnamese UI strings.
 - `src/pages/[lang]/…`: localized pages. `src/components/`: shared components.
-- `public/`: favicon, generated PNG icons, web manifest, `_headers`, `_redirects`.
+- `src/site-env.mjs`: deployment settings (origin, base path, contact URL, CSP)
+  shared by `astro.config.mjs`, `src/config.ts` and the post-build scripts.
+  `src/config.ts` exposes `withBase()`, `absUrl()` and `localizePath()` lives in
+  `src/lib/i18n.ts`; every internal link goes through them.
+- `public/`: favicon, generated PNG icons, web manifest (relative URLs),
+  `_headers`, `_redirects`, `.nojekyll`.
 - `scripts/generate-icons.mjs`: regenerates PNG icons and the OG image (pure Node).
 - `scripts/verify-dist.mjs`: post-build checks (pages present, no inline
-  script/style, one `h1`, canonical, valid JSON-LD, no duplicate ids).
+  script/style, one `h1`, canonical, valid JSON-LD, no duplicate ids, CSP
+  `<meta>` matching `_headers`, and every internal `href`/`src`/refresh/JSON-LD/
+  sitemap/robots/manifest URL resolving to a file in `dist/` under the base path).
 
 ## Scripts
 
@@ -51,7 +63,7 @@ npm test               # unit tests (score, data integrity)
 npm run build          # static build into dist/
 npm run verify-dist    # post-build checks (incl. hreflang reciprocity)
 npm run ci             # all of the above in order (also run by .github/workflows/ci.yml)
-npm run verify-production # release gate: fails on placeholder hosts or [..] legal placeholders
+npm run verify-production # release gate: placeholder hosts, [..] placeholders, mailto:, missing contact link
 npm run generate-icons # after changing the logo geometry
 ```
 
@@ -86,7 +98,8 @@ Requires Node 20 or newer (tested with Node 24).
 - SEO and metadata: canonical URLs, sitemap, robots.txt, Open Graph and Twitter
   cards, schema.org JSON-LD (WebSite, Organization, Dataset, TechArticle,
   BreadcrumbList).
-- Security and privacy: strict CSP and security headers in `public/_headers`,
+- Security and privacy: strict CSP and security headers in `public/_headers`
+  (repeated as `<meta>` tags where headers are unavailable, see Deployment),
   no cookies, no analytics, GDPR-style privacy notice.
 - Data: open formats (CSV with UTF-8 BOM, JSON), CC BY 4.0, explicit citation.
 
@@ -94,17 +107,57 @@ The full checklist is published on the methodology page.
 
 ## Deployment
 
-`npm run build` writes a static site to `dist/`. Any static host works.
-`public/_headers` and `public/_redirects` use the Netlify / Cloudflare Pages
-format; translate them for other hosts. Before launch:
+### GitHub Pages (default)
 
-- set `FOODSCOPE_SITE_URL` to the real origin and `FOODSCOPE_CONTACT_EMAIL`
-  to a monitored corrections mailbox (defaults in `src/config.ts` are reserved
-  `.example` placeholders);
-- fill in the hosting provider, retention period and postal address on the
-  privacy page (`src/lib/i18n.ts`, both languages);
-- build with `FOODSCOPE_PRODUCTION=1 npm run build` (fails while the URL or
-  mailbox is a placeholder), then run `npm run verify-production`.
+The defaults in `src/site-env.mjs` build for the project site
+<https://quangminh1212.github.io/FoodScope_Lab/>:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `FOODSCOPE_SITE_URL` | `https://quangminh1212.github.io` | Origin (Astro `site`) |
+| `FOODSCOPE_BASE` | `/FoodScope_Lab` | Base path (Astro `base`); `""` for a domain root |
+| `FOODSCOPE_CONTACT_URL` | `https://github.com/quangminh1212/FoodScope_Lab/issues` | Public corrections/contact page |
+| `FOODSCOPE_PRODUCTION` | unset | `1` turns on the release gate |
+
+`.github/workflows/deploy-pages.yml` runs on every push to `main` (and on
+demand): `npm ci`, `check`, `test`, `FOODSCOPE_PRODUCTION=1 npm run build`,
+`verify-dist`, `verify-production`, then uploads `dist/` with
+`actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`.
+Enable it once in the repository: Settings > Pages > Build and deployment >
+Source = **GitHub Actions**. `.github/workflows/ci.yml` keeps testing pushes
+and pull requests on Node 20 and 22.
+
+A production build (`FOODSCOPE_PRODUCTION=1`) fails while the site URL is a
+placeholder host (`.example`, `.invalid`, `.test`, `localhost`) or the contact
+URL is not a non-placeholder `https` URL. No e-mail address is published:
+corrections and privacy requests go through GitHub Issues.
+
+GitHub Pages limitations:
+
+- **No custom headers.** GitHub Pages ignores `public/_headers`. The
+  Content-Security-Policy (minus `frame-ancestors`, which browsers ignore in a
+  `<meta>`) and the referrer policy are therefore emitted as
+  `<meta http-equiv="Content-Security-Policy">` and `<meta name="referrer">` on
+  every page of the production build. HSTS (GitHub enforces HTTPS on
+  `github.io`), `X-Content-Type-Options`, `Permissions-Policy`, COOP,
+  `X-Frame-Options`/`frame-ancestors` (clickjacking protection) and the cache
+  rules cannot be set on GitHub Pages; use a host that reads `_headers` if you
+  need them.
+- **No redirects.** `public/_redirects` is ignored; the root page is a language
+  chooser that forwards to `/FoodScope_Lab/en/` with a `<meta>` refresh.
+- **robots.txt** is published at `/FoodScope_Lab/robots.txt`, but crawlers only
+  read `robots.txt` at the domain root, so submit `sitemap.xml` to search
+  consoles directly.
+- `404.html` is served by GitHub Pages for unknown paths under the project.
+
+### Other static hosts
+
+`npm run build` writes a static site to `dist/`. For a host at a domain root
+(Netlify, Cloudflare Pages, …), build with `FOODSCOPE_BASE=""` and
+`FOODSCOPE_SITE_URL=https://your.domain`; `public/_headers` and
+`public/_redirects` (Netlify / Cloudflare Pages format, root paths) then apply.
+Keep the CSP in `public/_headers` and `CSP_DIRECTIVES` in `src/site-env.mjs`
+identical: `verify-dist` fails when they differ.
 
 ## Licences
 
