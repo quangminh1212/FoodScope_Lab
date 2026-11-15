@@ -80,7 +80,7 @@ npm run verify-production # release gate: placeholder hosts, [..] placeholders, 
 npm run generate-icons # after changing the logo geometry
 ```
 
-Requires Node 20 or newer (tested with Node 24).
+Requires Node 22 or newer (tested with Node 24).
 
 ## Data provenance
 
@@ -158,7 +158,7 @@ demand): `npm ci`, `check`, `test`, `FOODSCOPE_PRODUCTION=1 npm run build`,
 `actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`.
 Enable it once in the repository: Settings > Pages > Build and deployment >
 Source = **GitHub Actions**. `.github/workflows/ci.yml` keeps testing pushes
-and pull requests on Node 20 and 22.
+and pull requests on Node 22 and 24.
 
 A production build (`FOODSCOPE_PRODUCTION=1`) fails while the site URL is a
 placeholder host (`.example`, `.invalid`, `.test`, `localhost`) or the contact
