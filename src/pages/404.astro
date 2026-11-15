@@ -1,35 +1,22 @@
 ---
-import '../styles/global.css';
-import { SITE_NAME } from '../config';
+// Rendered with the shared layout so the header, navigation, footer and the
+// corrections contact link match every other page (WCAG 3.2.3 / 3.2.6).
+import BaseLayout from '../layouts/base-layout.astro';
 import { t } from '../lib/i18n';
 
 const en = t('en').notFound;
 const vi = t('vi').notFound;
 ---
 
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{en.title} | {SITE_NAME}</title>
-    <meta name="description" content={en.body} />
-    <meta name="robots" content="noindex" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline src="/theme-init.js"></script>
-  </head>
-  <body>
-    <main id="main" class="container prose">
-      <p><a class="brand" href="/en/"><img src="/favicon.svg" alt="" width="28" height="28" /> <span>{SITE_NAME}</span></a></p>
-      <h1>{en.title}</h1>
-      <p>{en.body}</p>
-      <p><a class="btn btn-primary" href="/en/">{en.home}</a></p>
-      <div lang="vi">
-        <h2>{vi.title}</h2>
-        <p>{vi.body}</p>
-        <p><a class="btn" href="/vi/">{vi.home}</a></p>
-      </div>
-    </main>
-  </body>
-</html>
+<BaseLayout lang="en" path="/" title={en.title} description={en.body} noindex indexable={false}>
+  <div class="prose">
+    <h1>{en.title}</h1>
+    <p>{en.body}</p>
+    <p><a class="btn btn-primary" href="/en/">{en.home}</a></p>
+    <div lang="vi">
+      <h2>{vi.title}</h2>
+      <p>{vi.body}</p>
+      <p><a class="btn" href="/vi/">{vi.home}</a></p>
+    </div>
+  </div>
+</BaseLayout>

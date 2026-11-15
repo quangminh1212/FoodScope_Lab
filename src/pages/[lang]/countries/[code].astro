@@ -3,6 +3,8 @@ import BaseLayout from '../../../layouts/base-layout.astro';
 import GradeBadge from '../../../components/grade-badge.astro';
 import { countries, getFish } from '../../../lib/data';
 import { speciesIdsForRetailString } from '../../../lib/retail';
+import { datasetRef } from '../../../lib/jsonld';
+import { SITE_URL } from '../../../config';
 import { countryName, fill, fishName, LANGS, localizePath, t, type Lang } from '../../../lib/i18n';
 
 export function getStaticPaths() {
@@ -16,6 +18,17 @@ const name = countryName(c, lang);
 const path = `/countries/${c.code.toLowerCase()}/`;
 const items = c.commonly_retailed_species.map((s) => ({ s, records: speciesIdsForRetailString(s).map(getFish) }));
 const enAttr = lang === 'en' ? undefined : 'en';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: fill(d.countryDetail.metaTitle, { country: name }),
+    url: new URL(localizePath(lang, path), SITE_URL).href,
+    inLanguage: lang,
+    about: { '@type': 'Country', name: c.name_en, identifier: c.code },
+    isPartOf: datasetRef(lang),
+  },
+];
 ---
 
 <BaseLayout
@@ -27,6 +40,7 @@ const enAttr = lang === 'en' ? undefined : 'en';
     { name: d.nav.countries, path: '/countries/' },
     { name, path },
   ]}
+  jsonLd={jsonLd}
   current="countries"
 >
   <h1>{name}</h1>

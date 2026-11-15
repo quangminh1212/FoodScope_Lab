@@ -16,6 +16,22 @@ const pv = (name: string, unitText: string, unitCode?: string) => ({
   ...(unitCode ? { unitCode } : {}),
 });
 
+/** Compact reference to the main Dataset, for report pages that show its values. */
+export function datasetRef(lang: Lang): Record<string, unknown> {
+  const d = t(lang);
+  return {
+    '@type': 'Dataset',
+    name: `${SITE_NAME}: ${d.fishIndex.metaTitle}`,
+    url: new URL(localizePath(lang, '/fish/'), SITE_URL).href,
+    license: DATA_LICENSE_URL,
+    version: SCORE_VERSION,
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL('/data/foodscope-fish-2026.csv', SITE_URL).href },
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/data/foodscope-fish-2026.json', SITE_URL).href },
+    ],
+  };
+}
+
 export function datasetJsonLd(lang: Lang): Record<string, unknown> {
   const d = t(lang);
   const sourceUrls = [...new Set(fish.map((f) => f.source.url).concat(fish.map((f) => f.mercury.source_url)))];
