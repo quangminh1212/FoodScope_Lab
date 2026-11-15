@@ -44,7 +44,8 @@ const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
   <h1>{d.compare.title}</h1>
   <p class="lede">{d.compare.lede}</p>
 
-  <form id="compare-form" method="get" action={localizePath(lang, '/compare/')} data-limit={d.compare.limit} data-selected={d.compare.selected}>
+  <p id="compare-nojs" class="meta-line">{d.compare.noJs} <a href={localizePath(lang, '/fish/')}>{d.home.ctaTable}</a></p>
+  <form id="compare-form" hidden method="get" action={localizePath(lang, '/compare/')} data-limit={d.compare.limit} data-selected={d.compare.selected}>
     <fieldset class="check-grid">
       <legend>{d.compare.choose}</legend>
       {
@@ -58,7 +59,6 @@ const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
     </fieldset>
     <p class="no-print"><button class="btn btn-primary" type="submit" data-compare-submit>{d.compare.submit}</button></p>
   </form>
-  <noscript><p class="meta-line">{d.compare.noJs}</p></noscript>
   <p id="compare-status" class="status" role="status" aria-live="polite"></p>
 
   <div class="table-scroll" role="region" tabindex="0" aria-labelledby="compare-caption">
@@ -88,7 +88,7 @@ const rows: { label: string; cell: (f: FishRecord) => Cell }[] = [
                     {c.kind === 'grade' && <GradeBadge lang={lang} grade={f.score.grade} />}
                     {c.kind === 'score' &&
                       (f.score.status === 'RATED' ? (
-                        <data value={String(f.score.S)}>{fmtNumber(f.score.S, lang, 1, 1)}</data>
+                        <data value={String(f.score.S_raw)}>{fmtNumber(f.score.S, lang, 1, 1)}</data>
                       ) : (
                         <span class="na">{d.grade.notRated}</span>
                       ))}

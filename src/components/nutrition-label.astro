@@ -1,6 +1,6 @@
 ---
 import Num from './num.astro';
-import type { FishRecord } from '../lib/data';
+import { UNVERIFIED_VALUES, type FishRecord } from '../lib/data';
 import { fill, t, type Lang } from '../lib/i18n';
 import { fmtPercent } from '../lib/format';
 
@@ -12,39 +12,47 @@ const { lang, fish } = Astro.props;
 const d = t(lang);
 const p = fish.per_100g;
 
-// EU Regulation 1169/2011 Annex XIII reference intakes / NRVs.
-const RI = { energy_kj: 8400, fat_g: 70, sat_g: 20, protein_g: 50, salt_g: 6, vit_d: 5, b12: 2.5, se: 55, epa_dha_week: 1750 };
+// EU Regulation 1169/2011 Annex XIII reference intakes / NRVs. Cholesterol and
+// sodium have none (salt is the regulated item).
+const RI = { energy_kj: 8400, fat_g: 70, sat_g: 20, protein_g: 50, salt_g: 6, vit_d: 5, b12: 2.5, se: 55 };
+// Not an Annex XIII value: EFSA (2010) adequate intake for EPA+DHA, 250 mg/day x 7.
+const EPA_DHA_WEEK_MG = 1750;
+const unverified = new Set(UNVERIFIED_VALUES[fish.id] ?? []);
 const salt = p.sodium_mg == null ? null : (p.sodium_mg * 2.5) / 1000;
 const pct = (v: number | null, ri: number) => (v == null ? null : fmtPercent(v / ri, lang));
 
 interface Row {
+  key: string;
   label: string;
-  abbr?: string;
   value: number | null;
   unit: string;
   pct: string | null;
   pctNote?: string;
+  /** No reference intake exists for this nutrient. */
+  noRi?: boolean;
   indent?: boolean;
   max?: number;
 }
 const rows: Row[] = [
-  { label: d.nutrients.protein, value: p.protein_g, unit: 'g', pct: pct(p.protein_g, RI.protein_g) },
-  { label: d.nutrients.fat, value: p.fat_g, unit: 'g', pct: pct(p.fat_g, RI.fat_g) },
-  { label: d.nutrients.satFat, value: p.saturated_fat_g, unit: 'g', pct: pct(p.saturated_fat_g, RI.sat_g), indent: true },
-  { label: d.nutrients.cholesterol, value: p.cholesterol_mg, unit: 'mg', pct: null },
-  { label: d.nutrients.sodium, value: p.sodium_mg, unit: 'mg', pct: null },
-  { label: d.nutrients.salt, value: salt, unit: 'g', pct: pct(salt, RI.salt_g), indent: true, max: 2 },
+  { key: 'protein_g', label: d.nutrients.protein, value: p.protein_g, unit: 'g', pct: pct(p.protein_g, RI.protein_g) },
+  { key: 'fat_g', label: d.nutrients.fat, value: p.fat_g, unit: 'g', pct: pct(p.fat_g, RI.fat_g) },
+  { key: 'saturated_fat_g', label: d.nutrients.satFat, value: p.saturated_fat_g, unit: 'g', pct: pct(p.saturated_fat_g, RI.sat_g), indent: true },
+  { key: 'cholesterol_mg', label: d.nutrients.cholesterol, value: p.cholesterol_mg, unit: 'mg', pct: null, noRi: true },
+  { key: 'sodium_mg', label: d.nutrients.sodium, value: p.sodium_mg, unit: 'mg', pct: null, noRi: true },
+  { key: 'salt_g', label: d.nutrients.salt, value: salt, unit: 'g', pct: pct(salt, RI.salt_g), indent: true, max: 2 },
   {
+    key: 'epa_dha_mg',
     label: d.nutrients.epaDha,
     value: p.epa_dha_mg,
     unit: 'mg',
-    pct: pct(p.epa_dha_mg, RI.epa_dha_week),
+    pct: pct(p.epa_dha_mg, EPA_DHA_WEEK_MG),
     pctNote: d.fishDetail.weekly,
   },
-  { label: d.nutrients.vitD, value: p.vitamin_d_ug, unit: 'µg', pct: pct(p.vitamin_d_ug, RI.vit_d) },
-  { label: d.nutrients.b12, value: p.vitamin_b12_ug, unit: 'µg', pct: pct(p.vitamin_b12_ug, RI.b12) },
-  { label: d.nutrients.selenium, value: p.selenium_ug, unit: 'µg', pct: pct(p.selenium_ug, RI.se) },
+  { key: 'vitamin_d_ug', label: d.nutrients.vitD, value: p.vitamin_d_ug, unit: 'µg', pct: pct(p.vitamin_d_ug, RI.vit_d) },
+  { key: 'vitamin_b12_ug', label: d.nutrients.b12, value: p.vitamin_b12_ug, unit: 'µg', pct: pct(p.vitamin_b12_ug, RI.b12) },
+  { key: 'selenium_ug', label: d.nutrients.selenium, value: p.selenium_ug, unit: 'µg', pct: pct(p.selenium_ug, RI.se) },
 ];
+const hasUnverified = rows.some((r) => unverified.has(r.key) && r.value != null);
 const energyPct = pct(p.energy_kj, RI.energy_kj);
 ---
 
@@ -72,22 +80,53 @@ const energyPct = pct(p.energy_kj, RI.energy_kj);
             )
           }
         </td>
-        <td class="num">{energyPct ?? ''}</td>
+        <td class="num">
+          {energyPct ?? (
+            <span class="na">
+              <span aria-hidden="true">—</span>
+              <span class="visually-hidden">{d.notReported}</span>
+            </span>
+          )}
+        </td>
       </tr>
       {
         rows.map((r) => (
           <tr>
             <th scope="row" class:list={[r.indent && 'indent']}>
-              {r.label}
+              {r.key === 'epa_dha_mg' ? (
+                <Fragment>
+                  <abbr title={d.abbr.epa}>EPA</abbr> + <abbr title={d.abbr.dha}>DHA</abbr> (omega-3)
+                </Fragment>
+              ) : (
+                r.label
+              )}
             </th>
             <td class="num">
               <Num lang={lang} value={r.value} unit={r.unit} max={r.max ?? 3} />
+              {unverified.has(r.key) && r.value != null && (
+                <Fragment>
+                  <sup aria-hidden="true">*</sup>
+                  <span class="visually-hidden"> ({d.fishDetail.unverified})</span>
+                </Fragment>
+              )}
             </td>
-            <td class="num">{r.pct ? (r.pctNote ? `${r.pct} ${r.pctNote}` : r.pct) : ''}</td>
+            <td class="num">
+              {r.pct ? (
+                r.pctNote ? `${r.pct} ${r.pctNote}` : r.pct
+              ) : r.noRi ? (
+                <span class="na">{d.fishDetail.noRi}</span>
+              ) : (
+                <span class="na">
+                  <span aria-hidden="true">—</span>
+                  <span class="visually-hidden">{d.notReported}</span>
+                </span>
+              )}
+            </td>
           </tr>
         ))
       }
     </tbody>
   </table>
 </div>
+{hasUnverified && <p class="meta-line"><span aria-hidden="true">* </span>{d.fishDetail.unverified}</p>}
 <p class="meta-line">{d.fishDetail.riNote}</p>

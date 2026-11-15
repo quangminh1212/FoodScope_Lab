@@ -93,7 +93,6 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -223,13 +222,27 @@ abbr[title] {
   padding: 0 var(--gutter);
 }
 
-/* Header */
+/* Header. Static by default: below 60rem (phones, or desktop zoomed to 200%+)
+   the nav wraps onto its own rows, and a sticky header that tall would cover
+   focused content (WCAG 2.4.11) and most of a 320 x 256 viewport (1.4.10). */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: static;
   z-index: 10;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+}
+html {
+  scroll-padding-top: 1rem;
+}
+@media (min-width: 60rem) and (min-height: 30rem) {
+  /* One row only: the header height equals --header-h, so scroll-padding-top matches. */
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
 }
 .header-inner {
   display: flex;
@@ -581,17 +594,22 @@ tr[hidden] {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+/* Decorative glyphs: the "/ ''" alt text keeps them out of the accessible name
+   (aria-sort already conveys the state). The first declaration is a fallback. */
 .sort-btn::after {
   content: '↕';
+  content: '↕' / '';
   font-size: 0.8em;
   color: var(--text-muted);
 }
 th[aria-sort='ascending'] .sort-btn::after {
   content: '▲';
+  content: '▲' / '';
   color: var(--text);
 }
 th[aria-sort='descending'] .sort-btn::after {
   content: '▼';
+  content: '▼' / '';
   color: var(--text);
 }
 .sci {
@@ -700,6 +718,10 @@ select {
     grid-template-columns: 1fr 1fr;
   }
 }
+.label-table td.num {
+  /* Values keep a non-breaking space before the unit; let explanations wrap. */
+  white-space: normal;
+}
 .label-table th[scope='row'].indent {
   padding-left: 1.75rem;
   font-weight: 400;
@@ -747,15 +769,31 @@ select {
 }
 
 @media print {
-  :root {
+  /* These selectors match the specificity of the dark-theme selectors above
+     (system dark and manual data-theme), so print is always black on white. */
+  :root,
+  :root[data-theme],
+  :root:not([data-theme='light']) {
+    color-scheme: light;
     --bg: #fff;
     --surface: #fff;
     --surface-2: #f2f2f2;
     --text: #000;
     --text-muted: #222;
     --border: #999;
+    --border-strong: #555;
     --link: #000;
     --link-visited: #000;
+    --accent: #000;
+    --accent-contrast: #fff;
+    --accent-soft: #fff;
+    --warn-bg: #fff;
+    --warn-border: #000;
+    --warn-text: #000;
+    --grade-bg: #000;
+    --grade-text: #fff;
+    --grade-muted-bg: #fff;
+    --grade-muted-text: #000;
   }
   body {
     background: #fff;

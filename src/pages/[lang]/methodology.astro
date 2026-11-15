@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/base-layout.astro';
 import { methodologyFile } from '../../lib/data';
 import { renderMarkdown } from '../../lib/markdown';
 import { langStaticPaths, t, type Lang } from '../../lib/i18n';
-import { LAST_MODIFIED, SCORE_VERSION, SITE_URL } from '../../config';
+import { CONTACT_EMAIL, LAST_MODIFIED, SCORE_VERSION, SITE_URL } from '../../config';
 import { fmtDate } from '../../lib/format';
 
 export const getStaticPaths = langStaticPaths;
@@ -118,10 +118,17 @@ const jsonLd = [
 
   <section aria-labelledby="std-h" class="prose">
     <h2 id="std-h">{m.standards}</h2>
-    <p class="meta-line">{m.standardsNote}</p>
-    <details>
-      <summary>{m.standards} ({methodologyFile.web_standards_checklist.length})</summary>
-      <ol lang={enAttr}>{methodologyFile.web_standards_checklist.map((s) => <li>{s}</li>)}</ol>
-    </details>
+    {
+      m.standardsBody.map((s) => (
+        <p>
+          {s.split('{email}').map((chunk, i) => (
+            <Fragment>
+              {i > 0 && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+              {chunk}
+            </Fragment>
+          ))}
+        </p>
+      ))
+    }
   </section>
 </BaseLayout>

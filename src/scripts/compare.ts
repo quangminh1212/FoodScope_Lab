@@ -1,7 +1,8 @@
 /**
  * Compare page enhancement. All species columns are server-rendered; columns
  * not selected carry the `hidden` attribute. Selection is read from and
- * written to ?fish=a&fish=b (max 4).
+ * written to ?fish=a&fish=b (max 4). The picker is server-rendered hidden,
+ * with a no-JS notice, because without this script it cannot work.
  */
 const MAX = 4;
 const form = document.querySelector<HTMLFormElement>('#compare-form');
@@ -53,6 +54,9 @@ if (form && table) {
     render(true);
     writeUrl();
   });
+  form.hidden = false;
+  const nojs = document.querySelector<HTMLElement>('#compare-nojs');
+  if (nojs) nojs.hidden = true;
   const submit = form.querySelector<HTMLElement>('[data-compare-submit]');
   if (submit) submit.hidden = true;
   render(false);
