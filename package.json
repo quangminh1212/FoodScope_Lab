@@ -17,8 +17,10 @@
     "validate-data": "vitest run tests/data.test.ts",
     "generate-icons": "node scripts/generate-icons.mjs",
     "verify-dist": "node scripts/verify-dist.mjs",
-    "ci": "npm run check && npm test && npm run build && npm run verify-dist",
-    "verify-production": "node scripts/verify-production.mjs"
+    "validate:html": "html-validate \"dist/**/*.html\"",
+    "test:a11y": "node scripts/check-a11y.mjs",
+    "verify-production": "node scripts/verify-production.mjs",
+    "ci": "npm run check && npm test && npm run build && npm run verify-dist && npm run validate:html && npm run test:a11y"
   },
   "dependencies": {
     "astro": "^5.18.2",
@@ -26,6 +28,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.0",
+    "html-validate": "^11.21.1",
+    "playwright": "^1.65.0",
     "typescript": "~5.9.3",
     "vitest": "^3.2.4"
   }
