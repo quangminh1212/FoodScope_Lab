@@ -1,0 +1,105 @@
+import { z } from 'zod';
+
+const nullableNumber = z.number().finite().nonnegative().nullable();
+
+export const per100gSchema = z
+  .object({
+    energy_kcal: nullableNumber,
+    energy_kj: nullableNumber,
+    protein_g: nullableNumber,
+    fat_g: nullableNumber,
+    saturated_fat_g: nullableNumber,
+    cholesterol_mg: nullableNumber,
+    sodium_mg: nullableNumber,
+    selenium_ug: nullableNumber,
+    vitamin_b12_ug: nullableNumber,
+    vitamin_d_ug: nullableNumber,
+    epa_dha_mg: nullableNumber,
+  })
+  .strict();
+
+export const speciesSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    name_en: z.string().min(1),
+    name_vi: z.string().min(1),
+    scientific_name: z.string().min(1),
+    form: z.string().min(1),
+    production: z.enum(['farmed', 'wild', 'mixed']),
+    water_type: z.enum(['marine', 'freshwater', 'diadromous']),
+    per_100g: per100gSchema,
+    source: z
+      .object({
+        name: z.string().min(1),
+        id: z.string().min(1),
+        url: z.string().url(),
+        description: z.string().min(1),
+      })
+      .strict(),
+    notes: z.string(),
+  })
+  .strict();
+
+export const speciesFileSchema = z
+  .object({
+    species: z.array(speciesSchema).min(1),
+    caveats: z.array(z.string()),
+  })
+  .strict();
+
+export const mercurySchema = z
+  .object({
+    species_match: z.string().min(1),
+    mean_ppm: z.number().finite().nonnegative().nullable(),
+    fda_epa_category: z.enum(['best-choice', 'good-choice', 'choices-to-avoid']).nullable(),
+    source_url: z.string().url(),
+  })
+  .strict();
+
+export const guidanceSchema = z
+  .object({ authority: z.string().min(1), summary: z.string().min(1), url: z.string().url() })
+  .strict();
+
+export const safetyFileSchema = z
+  .object({
+    mercury: z.array(mercurySchema).min(1),
+    guidance: z.array(guidanceSchema),
+    sustainability_notes: z.array(z.string()),
+  })
+  .strict();
+
+export const countrySchema = z
+  .object({
+    code: z.string().regex(/^[A-Z]{2}$/),
+    name_en: z.string().min(1),
+    name_vi: z.string().min(1),
+    major_retailers: z.array(z.string()),
+    commonly_retailed_species: z.array(z.string()),
+    national_composition_table: z.object({ name: z.string(), url: z.string().url() }).strict(),
+    national_fish_advice: z
+      .object({ authority: z.string(), summary: z.string(), url: z.string().url() })
+      .strict(),
+    labeling_rules: z.string(),
+    sources: z.array(z.string().url()),
+  })
+  .strict();
+
+export const countriesFileSchema = z.object({ countries: z.array(countrySchema).min(1) }).strict();
+
+export const methodologyFileSchema = z
+  .object({
+    score_method_markdown: z.string().min(1),
+    score_pseudocode: z.string().min(1),
+    reference_values: z.array(
+      z.object({ name: z.string(), value: z.string(), source: z.string(), url: z.string().url() }).strict(),
+    ),
+    web_standards_checklist: z.array(z.string()),
+  })
+  .strict();
+
+export type Species = z.infer<typeof speciesSchema>;
+export type Per100g = z.infer<typeof per100gSchema>;
+export type MercuryRow = z.infer<typeof mercurySchema>;
+export type Guidance = z.infer<typeof guidanceSchema>;
+export type Country = z.infer<typeof countrySchema>;
+export type ReferenceValue = z.infer<typeof methodologyFileSchema>['reference_values'][number];

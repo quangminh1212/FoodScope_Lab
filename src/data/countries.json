@@ -1,0 +1,363 @@
+{
+  "countries": [
+    {
+      "code": "VN",
+      "name_en": "Vietnam",
+      "name_vi": "Việt Nam",
+      "major_retailers": [
+        "WinMart / WinMart+ (Masan / WinCommerce)",
+        "Co.opmart / Co.op Food (Saigon Co.op)",
+        "Bách Hóa Xanh (Mobile World Group)",
+        "AEON Vietnam",
+        "Lotte Mart",
+        "MM Mega Market",
+        "GO! / Big C (Central Retail)",
+        "Emart (THACO)"
+      ],
+      "commonly_retailed_species": [
+        "Striped catfish / pangasius (cá tra)",
+        "Basa catfish (cá basa)",
+        "Tilapia / red tilapia (cá rô phi, cá diêu hồng)",
+        "Snakehead (cá lóc)",
+        "Common carp (cá chép)",
+        "Indian mackerel / scad (cá bạc má, cá nục)",
+        "Narrow-barred Spanish mackerel (cá thu)",
+        "Anchovy (cá cơm)",
+        "Skipjack / yellowfin tuna (fresh and canned, cá ngừ)",
+        "Atlantic salmon (imported, cá hồi)",
+        "Canned sardines in tomato sauce"
+      ],
+      "national_composition_table": {
+        "name": "Vietnamese Food Composition Table (Bảng thành phần thực phẩm Việt Nam), National Institute of Nutrition (Viện Dinh dưỡng), 2007. A full PDF copy is listed on FAO/INFOODS. I found no newer national edition.",
+        "url": "https://www.fao.org/infoods/infoods/tables-and-databases/asia/en/"
+      },
+      "national_fish_advice": {
+        "authority": "National Institute of Nutrition (NIN) / Ministry of Health (food-based dietary guidelines '10 tips on proper nutrition, 2013–2020')",
+        "summary": "The guidelines advise eating protein from both plant and animal sources and specifically to 'increase the intake of shrimp, crab, fish and beans/peas'. I found no official Vietnamese guidance giving a number of fish meals per week, and no mercury advice for pregnant women. Report these as null rather than borrowing US or other foreign figures, which some local commercial health sites do.",
+        "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/vietnam/en/"
+      },
+      "labeling_rules": "Labeling is set by Decree 43/2017/ND-CP as amended by Decree 111/2021/ND-CP. Nutrition content is set by MOH Circular 29/2023/TT-BYT (in force 15 Feb 2024; mandatory by 31 Dec 2025, and non-compliant labels banned from 1 Jan 2026). Five items are mandatory: energy (kcal), protein (g), carbohydrate (g), fat (g) and sodium (mg), stated per 100 g/100 ml or per serving. %DRV is optional, and nutrients below the Annex I thresholds may be left off. Caveat: Circular 30/2026/TT-BYT on the same topic took effect on 10 Jul 2026 and may replace 29/2023, so check which is current on vbpl.vn. Fresh, unpackaged fish is generally outside the rules for prepackaged foods.",
+      "sources": [
+        "https://english.luatvietnam.vn/y-te/circular-29-2023-tt-byt-presentation-of-nutrition-facts-labels-286693-d1.html",
+        "https://vanban.vcci.com.vn/thong-tu-292023tt-byt-huong-dan-noi-dung-cach-ghi-thanh-phan-dinh-duong-gia-tri-dinh-duong-tren-nhan-thuc-pham",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/30-byt.signed.pdf",
+        "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/vietnam/en/",
+        "https://www.fao.org/infoods/infoods/tables-and-databases/asia/en/"
+      ]
+    },
+    {
+      "code": "US",
+      "name_en": "United States",
+      "name_vi": "Hoa Kỳ",
+      "major_retailers": [
+        "Walmart",
+        "Kroger",
+        "Costco",
+        "Albertsons (Safeway, Vons, Jewel-Osco)",
+        "Ahold Delhaize USA (Food Lion, Stop & Shop, Giant)",
+        "Publix",
+        "H-E-B",
+        "Aldi US",
+        "Whole Foods Market (Amazon)",
+        "Trader Joe's"
+      ],
+      "commonly_retailed_species": [
+        "Atlantic salmon (farmed)",
+        "Sockeye / pink / coho salmon (wild, incl. canned)",
+        "Canned tuna (skipjack 'light', albacore 'white')",
+        "Alaska pollock (fillets, fish sticks, surimi)",
+        "Tilapia",
+        "Atlantic / Pacific cod",
+        "Channel catfish",
+        "Pangasius (swai)",
+        "Rainbow trout",
+        "Pacific halibut",
+        "Mahi-mahi",
+        "Canned sardines"
+      ],
+      "national_composition_table": {
+        "name": "USDA FoodData Central (Foundation Foods, SR Legacy, FNDDS), USDA Agricultural Research Service. Cite each value by its FDC ID.",
+        "url": "https://fdc.nal.usda.gov/"
+      },
+      "national_fish_advice": {
+        "authority": "U.S. FDA and U.S. EPA (joint 'Advice about Eating Fish', 2017, revised 2019)",
+        "summary": "This advice is for people who are or may become pregnant, are breastfeeding, and for children. It sorts about 62 fish types by mercury into 'Best Choices' (2–3 servings a week), 'Good Choices' (1 serving a week) and 'Choices to Avoid' (e.g., king mackerel, marlin, orange roughy, shark, swordfish, tilefish from the Gulf of Mexico, bigeye tuna). One adult serving is 4 oz (about 113 g); a child's serving runs from 1 oz at age 2 to 4 oz by age 11. 'Best Choices' fish make up almost 90% of the fish eaten in the US. The 2020–2025 Dietary Guidelines advise at least 8 oz of seafood a week for adults.",
+        "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+      },
+      "labeling_rules": "Rules are in 21 CFR 101.9 (Nutrition Facts, 2016 format). Energy is shown as 'Calories' (kcal only). Values are per serving, based on the Reference Amounts Customarily Consumed (RACC, 21 CFR 101.12): fish without sauce about 85 g cooked / 110 g raw, and canned fish 55 g. Mandatory: calories, total fat, saturated fat, trans fat, cholesterol, sodium, total carbohydrate, dietary fiber, total sugars, added sugars, protein, vitamin D, calcium, iron and potassium, with %DV. Raw single-ingredient fish is exempt from the Nutrition Facts panel. Point-of-sale nutrition data for the 20 most frequently eaten raw fish is voluntary (21 CFR 101.45 and Appendix C to Part 101). Country-of-origin and wild/farmed labeling under USDA COOL (7 CFR Part 60) applies to fish and shellfish.",
+      "sources": [
+        "https://www.fda.gov/food/consumers/advice-about-eating-fish",
+        "https://www.epa.gov/choose-fish-and-shellfish-wisely/epa-fda-advice-about-eating-fish-and-shellfish",
+        "https://fdc.nal.usda.gov/",
+        "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101"
+      ]
+    },
+    {
+      "code": "JP",
+      "name_en": "Japan",
+      "name_vi": "Nhật Bản",
+      "major_retailers": [
+        "AEON (AEON Retail, MaxValu)",
+        "Ito-Yokado (Seven & i Holdings)",
+        "Life Corporation",
+        "Seiyu",
+        "Yaoko",
+        "Summit",
+        "OK Store",
+        "Gyomu Super (Kobe Bussan)"
+      ],
+      "commonly_retailed_species": [
+        "Chum salmon / Atlantic salmon / salmon trout (sake, saamon)",
+        "Skipjack tuna (katsuo)",
+        "Bluefin / bigeye / yellowfin tuna (maguro)",
+        "Japanese amberjack / yellowtail (buri, hamachi)",
+        "Chub mackerel (saba)",
+        "Japanese horse mackerel (aji)",
+        "Japanese sardine (iwashi)",
+        "Pacific saury (sanma)",
+        "Pacific cod (tara)",
+        "Red sea bream (madai)",
+        "Okhotsk Atka mackerel (hokke)",
+        "Canned tuna"
+      ],
+      "national_composition_table": {
+        "name": "Standard Tables of Food Composition in Japan 2020 (8th Revised Edition), MEXT (later supplemented by a 2023 enlarged edition)",
+        "url": "https://www.mext.go.jp/a_menu/syokuhinseibun/mext_01110.html"
+      },
+      "national_fish_advice": {
+        "authority": "Ministry of Health, Labour and Welfare (MHLW), 'Advice for pregnant women on fish consumption and mercury' (妊婦への魚介類の摂食と水銀に関する注意事項, 2003; revised 2005; Q&A revised 2010)",
+        "summary": "MHLW stresses that fish is nutritious and that pregnant women should not stop eating it. Instead they should avoid eating large amounts of a few high-mercury species, and the general public is not restricted. Species and limits as I understand the 2005 notice (the official PDF did not parse here, so check it before publishing): about 80 g once a week for swordfish, bluefin tuna, bigeye tuna and splendid alfonsino (kinmedai); about 80 g twice a week for species such as southern bluefin tuna and yellowback seabream; bottlenose dolphin about 80 g once every two months. Common fish such as skipjack, canned tuna, salmon, horse mackerel, sardine and saury carry no special restriction.",
+        "url": "https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/suigin/"
+      },
+      "labeling_rules": "Rules are in the Food Labeling Act and the Food Labeling Standards (Consumer Affairs Agency, 2015; nutrition labeling mandatory for prepackaged processed foods since April 2020). Mandatory: energy (kcal), protein, fat, carbohydrate, and sodium expressed as salt equivalent (食塩相当量, g). Values may be given per 100 g, per serving, per package or per other unit, with the unit stated. Saturated fat and dietary fiber are recommended; other nutrients are voluntary. Fresh fish (生鮮食品) needs no nutrition panel but must show name and origin (catch area or country), and 'thawed' (解凍) or 'farmed' (養殖) where these apply.",
+      "sources": [
+        "https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/suigin/",
+        "https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/qa/051102-1.html",
+        "https://www.mext.go.jp/a_menu/syokuhinseibun/mext_01110.html",
+        "https://www.caa.go.jp/policies/policy/food_labeling/"
+      ]
+    },
+    {
+      "code": "KR",
+      "name_en": "South Korea",
+      "name_vi": "Hàn Quốc",
+      "major_retailers": [
+        "E-mart (Shinsegae)",
+        "Homeplus",
+        "Lotte Mart",
+        "GS The Fresh (GS Retail)",
+        "Lotte Super",
+        "Costco Korea",
+        "Coupang (online grocery)",
+        "Kurly / Market Kurly (online grocery)"
+      ],
+      "commonly_retailed_species": [
+        "Chub mackerel (godeungeo)",
+        "Largehead hairtail (galchi)",
+        "Yellow croaker (jogi, gulbi)",
+        "Alaska pollock (myeongtae, frozen and dried)",
+        "Pacific cod (daegu)",
+        "Pacific saury (kkongchi)",
+        "Japanese anchovy (myeolchi, dried)",
+        "Olive flounder (gwangeo)",
+        "Korean rockfish (ureok)",
+        "Atlantic salmon (imported)",
+        "Canned tuna (skipjack)"
+      ],
+      "national_composition_table": {
+        "name": "Korean Food Composition Table / Database (국가표준식품성분표), Rural Development Administration (RDA), National Institute of Agricultural Sciences. Revised about every 5 years and updated online each year since 2019; Korea's FAO/INFOODS data centre.",
+        "url": "https://koreanfood.rda.go.kr/eng/fctFoodSrchEng/main"
+      },
+      "national_fish_advice": {
+        "authority": "Ministry of Food and Drug Safety (MFDS)",
+        "summary": "MFDS advice for women who are pregnant, breastfeeding or of childbearing age is to limit large predatory deep-sea fish (e.g., fresh tuna, billfish/swordfish, shark) to about 100 g or less a week, which the press equated to one small can of tuna. MFDS also promotes oily 'blue-backed' fish such as mackerel as a good protein source in pregnancy. MFDS reports that average blood mercury in Koreans is about 28% of the tolerable weekly intake and falling. The guidance is dated around 2014 (a 2017 MFDS update is cited elsewhere), so check the exact current limits for general fish and canned tuna on mfds.go.kr; I could not confirm them here.",
+        "url": "https://www.mfds.go.kr/brd/m_100/view.do?seq=24909"
+      },
+      "labeling_rules": "Rules are in the MFDS Food Labeling Standard (식품등의 표시기준), under the Act on Labeling and Advertising of Foods. Nine nutrients are mandatory: energy (kcal), carbohydrate, sugars, protein, fat, saturated fat, trans fat, cholesterol and sodium, with % of daily reference values. Values are per total contents, per unit/serving, or per 100 g/100 ml. Nutrition labeling covers most processed foods (259 categories), and the April 2025 amendment widened its scope. Notice 2025-60, due to take effect 1 Jan 2028, revises the serving and reference-amount terms. Fresh fish has no nutrition panel but country-of-origin labeling is mandatory.",
+      "sources": [
+        "https://mfds.go.kr/mfds/eng/html/sub01/MFDS-DE01-10-05-L0001.jsp",
+        "https://www.mfds.go.kr/brd/m_100/view.do?seq=24909",
+        "https://www.koreajoongangdaily.com/business/pregnant-women-fret-about-eating-canned-tuna/11694289",
+        "https://koreanfood.rda.go.kr/eng/fctFoodSrchEng/main",
+        "https://food.chemlinked.com/news/food-news/south-korea-amends-food-labeling-standard-expanding-the-scope-of-foods-subject-to-nutrition-labeling"
+      ]
+    },
+    {
+      "code": "GB",
+      "name_en": "United Kingdom",
+      "name_vi": "Vương quốc Anh",
+      "major_retailers": [
+        "Tesco",
+        "Sainsbury's",
+        "Asda",
+        "Aldi UK",
+        "Morrisons",
+        "Lidl GB",
+        "Co-op",
+        "Waitrose",
+        "Marks & Spencer",
+        "Iceland"
+      ],
+      "commonly_retailed_species": [
+        "Atlantic cod",
+        "Haddock",
+        "Atlantic salmon (farmed, incl. smoked)",
+        "Canned tuna (skipjack, yellowfin)",
+        "Atlantic mackerel (incl. smoked)",
+        "Alaska pollock (fish fingers)",
+        "Plaice",
+        "European sea bass",
+        "Gilthead sea bream",
+        "Rainbow trout",
+        "Kippers / herring",
+        "Canned sardines and pilchards"
+      ],
+      "national_composition_table": {
+        "name": "McCance and Widdowson's 'Composition of Foods Integrated Dataset' (CoFID), Office for Health Improvement and Disparities / Public Health England",
+        "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid"
+      },
+      "national_fish_advice": {
+        "authority": "NHS (Department of Health and Social Care), based on SACN/COT advice",
+        "summary": "Adults should eat at least 2 portions of fish a week (about 140 g each), with 1 oily. Women who may become pregnant, are pregnant or breastfeeding, and girls should have no more than 2 portions of oily fish a week; sea bream, sea bass, turbot, halibut, rock salmon and crab count towards that limit. Fresh tuna does not count as oily fish. In pregnancy, eat no more than 4 medium cans or 2 fresh steaks of tuna a week, and avoid shark, swordfish and marlin.",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/"
+      },
+      "labeling_rules": "Retained Regulation (EU) No 1169/2011 applies as assimilated law, via the Food Information Regulations 2014 in England. The mandatory back-of-pack declaration is per 100 g/100 ml: energy (kJ and kcal), fat, saturates, carbohydrate, sugars, protein and salt. Per-portion values and %RI (reference intake: 8400 kJ/2000 kcal) are optional. The colour-coded front-of-pack scheme (DHSC/FSA 2013 guidance) is voluntary. Unprocessed single-ingredient fish is exempt (Annex V). Fishery products must also show the commercial name, scientific name, production method (caught or farmed), catch area and fishing gear, under retained Reg. (EU) 1379/2013.",
+      "sources": [
+        "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
+        "https://www.nhs.uk/start-for-life/pregnancy/healthy-eating-in-pregnancy/",
+        "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
+        "https://www.legislation.gov.uk/eur/2011/1169/contents"
+      ]
+    },
+    {
+      "code": "DE",
+      "name_en": "Germany",
+      "name_vi": "Đức",
+      "major_retailers": [
+        "Edeka (incl. Netto Marken-Discount)",
+        "Rewe (incl. Penny)",
+        "Lidl",
+        "Aldi Nord",
+        "Aldi Süd",
+        "Kaufland",
+        "Globus"
+      ],
+      "commonly_retailed_species": [
+        "Alaska pollock (Alaska-Seelachs, incl. fish fingers)",
+        "Atlantic salmon (Lachs, incl. smoked)",
+        "Canned tuna (Thunfisch)",
+        "Atlantic herring (Hering: Matjes, Bismarck, Rollmops)",
+        "Pangasius",
+        "Saithe (Seelachs)",
+        "Atlantic cod (Kabeljau)",
+        "Rainbow trout (Forelle)",
+        "Atlantic mackerel (smoked Makrele)",
+        "Redfish (Rotbarsch)",
+        "Sprats (Sprotten)"
+      ],
+      "national_composition_table": {
+        "name": "Bundeslebensmittelschlüssel (BLS) 4.0, German Nutrient Database, Max Rubner-Institut (MRI). Free to use since its December 2025 release.",
+        "url": "https://www.blsdb.de/"
+      },
+      "national_fish_advice": {
+        "authority": "Deutsche Gesellschaft für Ernährung (DGE) for intake frequency; Bundesinstitut für Risikobewertung (BfR) for pregnancy and contaminants",
+        "summary": "DGE recommends eating fish 1–2 times a week, including fatty sea fish such as salmon, mackerel or herring for EPA and DHA (about 250 mg EPA+DHA a day). Pregnant and breastfeeding women should keep eating fish, but the BfR advises limiting or avoiding large predatory species with high methylmercury levels, such as tuna, swordfish, shark, marlin and pike.",
+        "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/"
+      },
+      "labeling_rules": "EU Regulation (EU) No 1169/2011 (LMIV) applies. The mandatory declaration is per 100 g/100 ml: energy (kJ and kcal), fat, saturates, carbohydrate, sugars, protein and salt. Per-portion values and %RI (8400 kJ/2000 kcal) are optional. Nutri-Score has been voluntary since Nov 2020. Unprocessed single-ingredient fish is exempt from the nutrition declaration (Annex V). Fishery products must show the commercial and Latin names, production method, FAO catch area or country of farming, and gear category, under Reg. (EU) 1379/2013 Art. 35.",
+      "sources": [
+        "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/",
+        "https://www.bfr.bund.de/cm/343/fischverzehr-in-schwangerschaft-und-stillzeit-einige-fischarten-weisen-hohe-methylquecksilber-gehalte-auf.pdf",
+        "https://www.mri.bund.de/en/institutes/safety-and-quality-of-fruit-and-vegetables/research-areas/food-analysis-and-german-nutrient-database/",
+        "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+      ]
+    },
+    {
+      "code": "FR",
+      "name_en": "France",
+      "name_vi": "Pháp",
+      "major_retailers": [
+        "E.Leclerc",
+        "Carrefour",
+        "Intermarché (Les Mousquetaires)",
+        "Système U (Coopérative U)",
+        "Auchan",
+        "Lidl France",
+        "Monoprix / Franprix (Groupe Casino)"
+      ],
+      "commonly_retailed_species": [
+        "Atlantic salmon (saumon, incl. smoked)",
+        "Atlantic cod (cabillaud)",
+        "Canned tuna (thon albacore/listao)",
+        "Saithe (lieu noir)",
+        "Alaska pollock (colin d'Alaska)",
+        "European hake (merlu)",
+        "Canned sardines (sardines à l'huile)",
+        "Atlantic mackerel (maquereau)",
+        "Common sole (sole)",
+        "European sea bass (bar)",
+        "Gilthead sea bream (dorade royale)",
+        "Rainbow trout (truite)"
+      ],
+      "national_composition_table": {
+        "name": "Ciqual: French food composition table (Table de composition nutritionnelle des aliments Ciqual), ANSES",
+        "url": "https://ciqual.anses.fr/"
+      },
+      "national_fish_advice": {
+        "authority": "ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail); Santé publique France (Manger Bouger)",
+        "summary": "Eat fish twice a week: one oily fish (salmon, sardine, mackerel, herring) and one other fish (e.g., coley, hake, cod, sole). Vary species and where you buy. Eat eel only as a rare exception. Pregnant or breastfeeding women and children under 3 should limit wild predatory fish (monkfish, sea bass, bonito, halibut, pike, sea bream, skate, tuna) and avoid swordfish, marlin, siki, shark and lamprey. Strongly bioaccumulating freshwater fish (eel, barbel, bream, carp, catfish): at most once every 2 months for vulnerable groups and twice a month for everyone else. The core basis is ANSES opinion 2012-SA-0202.",
+        "url": "https://www.anses.fr/fr/content/manger-du-poisson-pourquoi-comment"
+      },
+      "labeling_rules": "EU Regulation (EU) No 1169/2011 (INCO) applies. The mandatory declaration is per 100 g/100 ml: energy (kJ and kcal), fat, saturates, carbohydrate, sugars, protein and salt. Per-portion values and %RI are optional. Nutri-Score is a voluntary front-of-pack logo (2017 decree; revised algorithm in 2024 places oily fish more favourably). Unprocessed single-ingredient fish is exempt (Annex V). Fishery products must show the commercial and scientific names, production method, catch zone and gear, under Reg. (EU) 1379/2013.",
+      "sources": [
+        "https://www.anses.fr/fr/content/manger-du-poisson-pourquoi-comment",
+        "https://www.anses.fr/fr/content/poissons-et-produits-de-la-peche-synthese-des-recommandations-de-lagence",
+        "https://ciqual.anses.fr/",
+        "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+      ]
+    },
+    {
+      "code": "AU",
+      "name_en": "Australia",
+      "name_vi": "Úc",
+      "major_retailers": [
+        "Woolworths",
+        "Coles",
+        "Aldi Australia",
+        "IGA (Metcash)",
+        "Costco Australia",
+        "Harris Farm Markets"
+      ],
+      "commonly_retailed_species": [
+        "Atlantic salmon (Tasmanian farmed)",
+        "Barramundi",
+        "Canned tuna (skipjack, yellowfin)",
+        "Basa / pangasius (imported)",
+        "Hoki",
+        "Flathead",
+        "Snapper",
+        "Gummy shark ('flake')",
+        "Ling",
+        "Whiting",
+        "Canned pink/red salmon",
+        "Canned sardines"
+      ],
+      "national_composition_table": {
+        "name": "Australian Food Composition Database (AFCD, formerly NUTTAB), Food Standards Australia New Zealand (FSANZ)",
+        "url": "https://afcd.foodstandards.gov.au/"
+      },
+      "national_fish_advice": {
+        "authority": "Food Standards Australia New Zealand (FSANZ), mercury in fish advice (last reviewed Dec 2020; portion advice unchanged since 2011)",
+        "summary": "Most fish is safe and recommended. The Australian Dietary Guidelines suggest 2–3 serves of fish a week. FSANZ's limits for pregnant women, women planning pregnancy and children up to 6 years (to verify against the Dec 2020 FSANZ brochure): shark (flake) or billfish (swordfish, broadbill, marlin) at most 1 serve per fortnight with no other fish that fortnight; orange roughy (deep-sea perch) or catfish at most 1 serve a week with no other fish that week. For the rest of the population, shark or billfish at most 1 serve a week with no other fish that week. A serve is 150 g for adults and 75 g for children.",
+        "url": "https://www.foodstandards.gov.au/consumer/chemicals/mercury"
+      },
+      "labeling_rules": "Rules are in the Australia New Zealand Food Standards Code, Standard 1.2.8 (Nutrition information requirements). The Nutrition Information Panel gives values per serving and per 100 g (or 100 ml): energy in kJ (kcal optional), protein, fat, saturated fat, carbohydrate, sugars and sodium, plus any nutrient that is the subject of a claim. The Health Star Rating is a voluntary front-of-pack scheme. Unpackaged fish and single-ingredient fish are exempt from the panel. The Country of Origin Food Labelling Information Standard 2016 applies, and fish sold unpackaged at retail must show country of origin.",
+      "sources": [
+        "https://www.foodstandards.gov.au/consumer/chemicals/mercury",
+        "https://www.foodstandards.gov.au/sites/default/files/consumer/chemicals/mercury/Documents/Mercury%20in%20Fish%20brochure%20Dec%202020%20Final.pdf",
+        "https://www.foodstandards.gov.au/publications/Mercury-in-fish-background-to-the-mercury-in-fish-advisory-statement",
+        "https://www.legislation.gov.au/F2015L00476/latest/text"
+      ]
+    }
+  ]
+}

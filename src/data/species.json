@@ -1,0 +1,799 @@
+{
+  "species": [
+    {
+      "id": "atlantic-salmon-farmed",
+      "name_en": "Atlantic salmon (farmed)",
+      "name_vi": "Cá hồi Đại Tây Dương (nuôi)",
+      "scientific_name": "Salmo salar",
+      "form": "raw",
+      "production": "farmed",
+      "water_type": "diadromous",
+      "per_100g": {
+        "energy_kcal": 208,
+        "energy_kj": 871,
+        "protein_g": 20.42,
+        "fat_g": 13.42,
+        "saturated_fat_g": 3.05,
+        "cholesterol_mg": 55,
+        "sodium_mg": 59,
+        "selenium_ug": 24,
+        "vitamin_b12_ug": 3.23,
+        "vitamin_d_ug": 11,
+        "epa_dha_mg": 1966
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175167",
+        "url": "https://fdc.nal.usda.gov/food-details/175167/nutrients",
+        "description": "Fish, salmon, Atlantic, farmed, raw"
+      },
+      "notes": "EPA 0.862 g + DHA 1.104 g."
+    },
+    {
+      "id": "sockeye-salmon-wild",
+      "name_en": "Sockeye salmon (wild)",
+      "name_vi": "Cá hồi đỏ (sockeye, tự nhiên)",
+      "scientific_name": "Oncorhynchus nerka",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "diadromous",
+      "per_100g": {
+        "energy_kcal": 131,
+        "energy_kj": 549,
+        "protein_g": 22.25,
+        "fat_g": 4.69,
+        "saturated_fat_g": 0.814,
+        "cholesterol_mg": 51,
+        "sodium_mg": 78,
+        "selenium_ug": 29.8,
+        "vitamin_b12_ug": 4.69,
+        "vitamin_d_ug": 14.1,
+        "epa_dha_mg": 722
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173691",
+        "url": "https://fdc.nal.usda.gov/food-details/173691/nutrients",
+        "description": "Fish, salmon, sockeye, raw"
+      },
+      "notes": "EPA 0.251 g + DHA 0.471 g. The FDC entry has no scientific name, so the species name is the standard one for sockeye."
+    },
+    {
+      "id": "pink-salmon-wild",
+      "name_en": "Pink salmon (wild)",
+      "name_vi": "Cá hồi hồng (tự nhiên)",
+      "scientific_name": "Oncorhynchus gorbuscha",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "diadromous",
+      "per_100g": {
+        "energy_kcal": 127,
+        "energy_kj": 532,
+        "protein_g": 20.5,
+        "fat_g": 4.4,
+        "saturated_fat_g": 0.81,
+        "cholesterol_mg": 46,
+        "sodium_mg": 75,
+        "selenium_ug": 31.4,
+        "vitamin_b12_ug": 4.15,
+        "vitamin_d_ug": 10.9,
+        "epa_dha_mg": 515
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175138",
+        "url": "https://fdc.nal.usda.gov/food-details/175138/nutrients",
+        "description": "Fish, salmon, pink, raw"
+      },
+      "notes": "EPA 0.182 g + DHA 0.333 g."
+    },
+    {
+      "id": "rainbow-trout-farmed",
+      "name_en": "Rainbow trout (farmed)",
+      "name_vi": "Cá hồi vân / cá hồi cầu vồng (nuôi)",
+      "scientific_name": "Oncorhynchus mykiss",
+      "form": "raw",
+      "production": "farmed",
+      "water_type": "freshwater",
+      "per_100g": {
+        "energy_kcal": 141,
+        "energy_kj": 589,
+        "protein_g": 19.94,
+        "fat_g": 6.18,
+        "saturated_fat_g": 1.383,
+        "cholesterol_mg": 59,
+        "sodium_mg": 51,
+        "selenium_ug": 23.6,
+        "vitamin_b12_ug": 4.3,
+        "vitamin_d_ug": 15.9,
+        "epa_dha_mg": 733
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173717",
+        "url": "https://fdc.nal.usda.gov/food-details/173717/nutrients",
+        "description": "Fish, trout, rainbow, farmed, raw"
+      },
+      "notes": "EPA 0.217 g + DHA 0.516 g. FDC lists the old name Salmo gairdneri; the current valid name is Oncorhynchus mykiss."
+    },
+    {
+      "id": "atlantic-cod",
+      "name_en": "Atlantic cod",
+      "name_vi": "Cá tuyết Đại Tây Dương",
+      "scientific_name": "Gadus morhua",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 82,
+        "energy_kj": 343,
+        "protein_g": 17.81,
+        "fat_g": 0.67,
+        "saturated_fat_g": 0.131,
+        "cholesterol_mg": 43,
+        "sodium_mg": 54,
+        "selenium_ug": 33.1,
+        "vitamin_b12_ug": 0.91,
+        "vitamin_d_ug": 0.9,
+        "epa_dha_mg": 184
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "171955",
+        "url": "https://fdc.nal.usda.gov/food-details/171955/nutrients",
+        "description": "Fish, cod, Atlantic, raw"
+      },
+      "notes": "EPA 0.064 g + DHA 0.120 g."
+    },
+    {
+      "id": "haddock",
+      "name_en": "Haddock",
+      "name_vi": "Cá tuyết chấm đen (haddock)",
+      "scientific_name": "Melanogrammus aeglefinus",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 74,
+        "energy_kj": 309,
+        "protein_g": 16.32,
+        "fat_g": 0.45,
+        "saturated_fat_g": 0.091,
+        "cholesterol_mg": 54,
+        "sodium_mg": 213,
+        "selenium_ug": 25.9,
+        "vitamin_b12_ug": 1.83,
+        "vitamin_d_ug": 0.5,
+        "epa_dha_mg": 131
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "171964",
+        "url": "https://fdc.nal.usda.gov/food-details/171964/nutrients",
+        "description": "Fish, haddock, raw"
+      },
+      "notes": "EPA 0.042 g + DHA 0.089 g. Sodium of 213 mg is high for raw white fish; this is the value as published."
+    },
+    {
+      "id": "alaska-pollock",
+      "name_en": "Alaska pollock",
+      "name_vi": "Cá minh thái Alaska",
+      "scientific_name": "Gadus chalcogrammus (FDC: Theragra chalcogramma)",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 76,
+        "energy_kj": 318,
+        "protein_g": 17.17,
+        "fat_g": 0.82,
+        "saturated_fat_g": 0.148,
+        "cholesterol_mg": 61,
+        "sodium_mg": 159,
+        "selenium_ug": null,
+        "vitamin_b12_ug": null,
+        "vitamin_d_ug": null,
+        "epa_dha_mg": 235
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173725",
+        "url": "https://fdc.nal.usda.gov/food-details/173725/nutrients",
+        "description": "Fish, pollock, Alaska, raw"
+      },
+      "notes": "EPA 0.075 g + DHA 0.160 g. This entry has no selenium, B12 or vitamin D values, so they are null. A separate entry, FDC 175130 ('raw (may contain additives to retain moisture)'), exists and was not used."
+    },
+    {
+      "id": "tilapia",
+      "name_en": "Tilapia",
+      "name_vi": "Cá rô phi",
+      "scientific_name": "Oreochromis spp.",
+      "form": "raw",
+      "production": "farmed",
+      "water_type": "freshwater",
+      "per_100g": {
+        "energy_kcal": 96,
+        "energy_kj": 400,
+        "protein_g": 20.08,
+        "fat_g": 1.7,
+        "saturated_fat_g": 0.585,
+        "cholesterol_mg": 50,
+        "sodium_mg": 52,
+        "selenium_ug": 41.8,
+        "vitamin_b12_ug": 1.58,
+        "vitamin_d_ug": 3.1,
+        "epa_dha_mg": 91
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175176",
+        "url": "https://fdc.nal.usda.gov/food-details/175176/nutrients",
+        "description": "Fish, tilapia, raw"
+      },
+      "notes": "EPA 0.005 g + DHA 0.086 g. The FDC entry gives no scientific name; Oreochromis spp. is inferred from the common name. The entry does not say farmed or wild, but retail tilapia is almost all farmed."
+    },
+    {
+      "id": "pangasius",
+      "name_en": "Pangasius / basa / swai (striped catfish)",
+      "name_vi": "Cá tra (cá basa / swai)",
+      "scientific_name": "Pangasianodon hypophthalmus",
+      "form": "raw (flesh only, frozen and chilled retail fillets)",
+      "production": "farmed",
+      "water_type": "freshwater",
+      "per_100g": {
+        "energy_kcal": 74,
+        "energy_kj": 313,
+        "protein_g": 14.9,
+        "fat_g": 1.6,
+        "saturated_fat_g": 0.49,
+        "cholesterol_mg": 36,
+        "sodium_mg": 204,
+        "selenium_ug": 18,
+        "vitamin_b12_ug": 1,
+        "vitamin_d_ug": 1.4,
+        "epa_dha_mg": 10
+      },
+      "source": {
+        "name": "UK McCance and Widdowson's Composition of Foods Integrated Dataset (CoFID) 2021, Public Health England",
+        "id": "CoFID 16-382",
+        "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
+        "description": "Pangasius, flesh only, raw (6 samples, 6 products, frozen and chilled. Also known as Vietnamese river cobbler and basa)"
+      },
+      "notes": "USDA has no generic SR Legacy or Foundation entry, only Branded ones. CoFID lists EPA as 'Tr' (trace) and DHA as 0.01 g/100 g, so the 10 mg per-100 g-food figure is DHA only and is rounded to 0.01 g. The CoFID per-100 g-fatty-acid sheet gives EPA 0.14 g and DHA 1.05 g per 100 g FA. Total fatty acids are about 1.13 g/100 g food (0.49 g SFA is 43.46% of FA), so the derived total is about 1.6 mg EPA + 11.9 mg DHA = 13 mg. The published 10 mg is kept. CoFID cites 'DH, Nutrient analysis of fish and fish products, 2013'. The Vietnam FCT 2007 has no cá tra/basa entry."
+    },
+    {
+      "id": "channel-catfish-farmed",
+      "name_en": "Channel catfish (farmed)",
+      "name_vi": "Cá nheo Mỹ (nuôi)",
+      "scientific_name": "Ictalurus punctatus",
+      "form": "raw",
+      "production": "farmed",
+      "water_type": "freshwater",
+      "per_100g": {
+        "energy_kcal": 119,
+        "energy_kj": 496,
+        "protein_g": 15.23,
+        "fat_g": 5.94,
+        "saturated_fat_g": 1.31,
+        "cholesterol_mg": 55,
+        "sodium_mg": 98,
+        "selenium_ug": 8.2,
+        "vitamin_b12_ug": 2.88,
+        "vitamin_d_ug": 0.2,
+        "epa_dha_mg": 74
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175165",
+        "url": "https://fdc.nal.usda.gov/food-details/175165/nutrients",
+        "description": "Fish, catfish, channel, farmed, raw"
+      },
+      "notes": "EPA 0.017 g + DHA 0.057 g."
+    },
+    {
+      "id": "common-carp",
+      "name_en": "Common carp",
+      "name_vi": "Cá chép",
+      "scientific_name": "Cyprinus carpio",
+      "form": "raw",
+      "production": "mixed",
+      "water_type": "freshwater",
+      "per_100g": {
+        "energy_kcal": 127,
+        "energy_kj": 531,
+        "protein_g": 17.83,
+        "fat_g": 5.6,
+        "saturated_fat_g": 1.083,
+        "cholesterol_mg": 66,
+        "sodium_mg": 49,
+        "selenium_ug": 12.6,
+        "vitamin_b12_ug": 1.53,
+        "vitamin_d_ug": 24.7,
+        "epa_dha_mg": 352
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "171952",
+        "url": "https://fdc.nal.usda.gov/food-details/171952/nutrients",
+        "description": "Fish, carp, raw"
+      },
+      "notes": "EPA 0.238 g + DHA 0.114 g. Production is not stated in the source. Vitamin D of 24.7 ug is unusually high for a lean freshwater fish; it is reported as published and should be checked before it drives a score. Selenium 12.6 ug is not analytical: derivation BFZN (\"Based on another form of the food or similar food\"), 0 data points."
+    },
+    {
+      "id": "atlantic-mackerel",
+      "name_en": "Atlantic mackerel",
+      "name_vi": "Cá thu Đại Tây Dương (cá saba)",
+      "scientific_name": "Scomber scombrus",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 205,
+        "energy_kj": 858,
+        "protein_g": 18.6,
+        "fat_g": 13.89,
+        "saturated_fat_g": 3.257,
+        "cholesterol_mg": 70,
+        "sodium_mg": 90,
+        "selenium_ug": 44.1,
+        "vitamin_b12_ug": 8.71,
+        "vitamin_d_ug": 16.1,
+        "epa_dha_mg": 2299
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175119",
+        "url": "https://fdc.nal.usda.gov/food-details/175119/nutrients",
+        "description": "Fish, mackerel, Atlantic, raw"
+      },
+      "notes": "EPA 0.898 g + DHA 1.401 g."
+    },
+    {
+      "id": "pacific-saury",
+      "name_en": "Pacific saury (sanma)",
+      "name_vi": "Cá thu đao",
+      "scientific_name": "Cololabis saira",
+      "form": "raw (with skin)",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 287,
+        "energy_kj": 1193,
+        "protein_g": 18.1,
+        "fat_g": 25.6,
+        "saturated_fat_g": 4.84,
+        "cholesterol_mg": 68,
+        "sodium_mg": 140,
+        "selenium_ug": 32,
+        "vitamin_b12_ug": 16,
+        "vitamin_d_ug": 16,
+        "epa_dha_mg": 3700
+      },
+      "source": {
+        "name": "Standard Tables of Food Composition in Japan 2020 (8th ed.), 2023 supplement, MEXT Food Composition Database",
+        "id": "10173",
+        "url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=10_10173_7",
+        "description": "魚介類/＜魚類＞/さんま/皮つき/生 (Pacific saury, with integument, raw)"
+      },
+      "notes": "EPA 1500 mg + DHA 2200 mg per 100 g edible portion (fatty acid table, MODE=4 view). Protein is the Kjeldahl value; protein from amino acid composition is 16.3 g. Fat is total lipid; triacylglycerol equivalent is 22.7 g. Saturated fat is 4.84 g of fatty acids. Not in USDA SR Legacy."
+    },
+    {
+      "id": "atlantic-herring",
+      "name_en": "Atlantic herring",
+      "name_vi": "Cá trích Đại Tây Dương",
+      "scientific_name": "Clupea harengus",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 158,
+        "energy_kj": 661,
+        "protein_g": 17.96,
+        "fat_g": 9.04,
+        "saturated_fat_g": 2.04,
+        "cholesterol_mg": 60,
+        "sodium_mg": 90,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 13.67,
+        "vitamin_d_ug": 4.2,
+        "epa_dha_mg": 1571
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175116",
+        "url": "https://fdc.nal.usda.gov/food-details/175116/nutrients",
+        "description": "Fish, herring, Atlantic, raw"
+      },
+      "notes": "EPA 0.709 g + DHA 0.862 g. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+    },
+    {
+      "id": "pacific-herring",
+      "name_en": "Pacific herring",
+      "name_vi": "Cá trích Thái Bình Dương",
+      "scientific_name": "Clupea pallasii",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 195,
+        "energy_kj": 816,
+        "protein_g": 16.39,
+        "fat_g": 13.88,
+        "saturated_fat_g": 3.257,
+        "cholesterol_mg": 77,
+        "sodium_mg": 74,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 10,
+        "vitamin_d_ug": null,
+        "epa_dha_mg": 1658
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173669",
+        "url": "https://fdc.nal.usda.gov/food-details/173669/nutrients",
+        "description": "Fish, herring, Pacific, raw"
+      },
+      "notes": "EPA 0.969 g + DHA 0.689 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+    },
+    {
+      "id": "european-anchovy",
+      "name_en": "European anchovy",
+      "name_vi": "Cá cơm châu Âu",
+      "scientific_name": "Engraulis encrasicolus",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 131,
+        "energy_kj": 548,
+        "protein_g": 20.35,
+        "fat_g": 4.84,
+        "saturated_fat_g": 1.282,
+        "cholesterol_mg": 60,
+        "sodium_mg": 104,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 0.62,
+        "vitamin_d_ug": null,
+        "epa_dha_mg": 1449
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "174182",
+        "url": "https://fdc.nal.usda.gov/food-details/174182/nutrients",
+        "description": "Fish, anchovy, european, raw"
+      },
+      "notes": "EPA 0.538 g + DHA 0.911 g. Selenium is confirmed as imputed: FDC derivation says 'Calculated from different food; From average values for food category', 0 data points. The source has no vitamin D value, so it is null."
+    },
+    {
+      "id": "sardine-canned-in-oil",
+      "name_en": "Atlantic sardine, canned in oil",
+      "name_vi": "Cá mòi đóng hộp ngâm dầu",
+      "scientific_name": "Sardina pilchardus / Clupea harengus (FDC lists Clupea harengus harengus)",
+      "form": "canned-in-oil (drained solids with bone)",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 208,
+        "energy_kj": 871,
+        "protein_g": 24.62,
+        "fat_g": 11.45,
+        "saturated_fat_g": 1.528,
+        "cholesterol_mg": 142,
+        "sodium_mg": 307,
+        "selenium_ug": 52.7,
+        "vitamin_b12_ug": 8.94,
+        "vitamin_d_ug": 4.8,
+        "epa_dha_mg": 982
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175139",
+        "url": "https://fdc.nal.usda.gov/food-details/175139/nutrients",
+        "description": "Fish, sardine, Atlantic, canned in oil, drained solids with bone"
+      },
+      "notes": "EPA 0.473 g + DHA 0.509 g. FDC gives the species as Clupea harengus harengus, which means canned juvenile herring sold as 'sardines'. Fat includes some of the packing oil. Selenium 52.7 ug is not analytical: derivation BFSN (\"Based on another form of the food or similar food; Concentration adjustment; Solids\"), 0 data points. The species attribution (Clupea harengus harengus) could not be confirmed against the SR Legacy CSV, which carries no scientific names."
+    },
+    {
+      "id": "canned-light-tuna-in-water",
+      "name_en": "Canned light tuna (mainly skipjack), in water",
+      "name_vi": "Cá ngừ đóng hộp loại light (chủ yếu cá ngừ vằn), ngâm nước",
+      "scientific_name": "Katsuwonus pelamis (predominantly; not specified in FDC entry)",
+      "form": "canned-in-water (drained solids)",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 86,
+        "energy_kj": 361,
+        "protein_g": 19.44,
+        "fat_g": 0.96,
+        "saturated_fat_g": 0.211,
+        "cholesterol_mg": 36,
+        "sodium_mg": 247,
+        "selenium_ug": 70.6,
+        "vitamin_b12_ug": 2.55,
+        "vitamin_d_ug": 1.2,
+        "epa_dha_mg": 224
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173709",
+        "url": "https://fdc.nal.usda.gov/food-details/173709/nutrients",
+        "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
+      },
+      "notes": "EPA 0.028 g + DHA 0.196 g. The FDC entry names no species; 'light' tuna is mostly skipjack."
+    },
+    {
+      "id": "canned-albacore-in-water",
+      "name_en": "Canned white (albacore) tuna, in water",
+      "name_vi": "Cá ngừ vây dài (albacore) đóng hộp ngâm nước",
+      "scientific_name": "Thunnus alalunga",
+      "form": "canned-in-water (drained solids)",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 128,
+        "energy_kj": 536,
+        "protein_g": 23.62,
+        "fat_g": 2.97,
+        "saturated_fat_g": 0.792,
+        "cholesterol_mg": 42,
+        "sodium_mg": 377,
+        "selenium_ug": 65.7,
+        "vitamin_b12_ug": 1.17,
+        "vitamin_d_ug": 2,
+        "epa_dha_mg": 862
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175158",
+        "url": "https://fdc.nal.usda.gov/food-details/175158/nutrients",
+        "description": "Fish, tuna, white, canned in water, drained solids"
+      },
+      "notes": "EPA 0.233 g + DHA 0.629 g. In the US, 'white' canned tuna must be albacore."
+    },
+    {
+      "id": "yellowfin-tuna",
+      "name_en": "Yellowfin tuna",
+      "name_vi": "Cá ngừ vây vàng (cá ngừ đại dương)",
+      "scientific_name": "Thunnus albacares",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 109,
+        "energy_kj": 454,
+        "protein_g": 24.4,
+        "fat_g": 0.49,
+        "saturated_fat_g": 0.172,
+        "cholesterol_mg": 39,
+        "sodium_mg": 45,
+        "selenium_ug": 90.6,
+        "vitamin_b12_ug": 2.08,
+        "vitamin_d_ug": 1.7,
+        "epa_dha_mg": 100
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175159",
+        "url": "https://fdc.nal.usda.gov/food-details/175159/nutrients",
+        "description": "Fish, tuna, fresh, yellowfin, raw"
+      },
+      "notes": "EPA 0.012 g + DHA 0.088 g."
+    },
+    {
+      "id": "skipjack-tuna",
+      "name_en": "Skipjack tuna",
+      "name_vi": "Cá ngừ vằn",
+      "scientific_name": "Katsuwonus pelamis",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 103,
+        "energy_kj": 431,
+        "protein_g": 22,
+        "fat_g": 1.01,
+        "saturated_fat_g": 0.328,
+        "cholesterol_mg": 47,
+        "sodium_mg": 37,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 1.9,
+        "vitamin_d_ug": null,
+        "epa_dha_mg": 256
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175156",
+        "url": "https://fdc.nal.usda.gov/food-details/175156/nutrients",
+        "description": "Fish, tuna, fresh, skipjack, raw"
+      },
+      "notes": "EPA 0.071 g + DHA 0.185 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+    },
+    {
+      "id": "swordfish",
+      "name_en": "Swordfish",
+      "name_vi": "Cá kiếm",
+      "scientific_name": "Xiphias gladius",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 144,
+        "energy_kj": 602,
+        "protein_g": 19.66,
+        "fat_g": 6.65,
+        "saturated_fat_g": 1.614,
+        "cholesterol_mg": 66,
+        "sodium_mg": 81,
+        "selenium_ug": 57.4,
+        "vitamin_b12_ug": 1.7,
+        "vitamin_d_ug": 13.9,
+        "epa_dha_mg": 756
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173703",
+        "url": "https://fdc.nal.usda.gov/food-details/173703/nutrients",
+        "description": "Fish, swordfish, raw"
+      },
+      "notes": "EPA 0.108 g + DHA 0.648 g. Swordfish is on the FDA/EPA 'Choices to Avoid' list for high mercury; mercury data is not part of this dataset."
+    },
+    {
+      "id": "mahi-mahi",
+      "name_en": "Mahi-mahi (dolphinfish)",
+      "name_vi": "Cá dũa / cá nục heo (mahi-mahi)",
+      "scientific_name": "Coryphaena hippurus",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 85,
+        "energy_kj": 356,
+        "protein_g": 18.5,
+        "fat_g": 0.7,
+        "saturated_fat_g": 0.188,
+        "cholesterol_mg": 73,
+        "sodium_mg": 88,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 0.6,
+        "vitamin_d_ug": null,
+        "epa_dha_mg": 108
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "171959",
+        "url": "https://fdc.nal.usda.gov/food-details/171959/nutrients",
+        "description": "Fish, mahimahi, raw"
+      },
+      "notes": "EPA 0.020 g + DHA 0.088 g. The source has no vitamin D value, so it is null. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+    },
+    {
+      "id": "halibut",
+      "name_en": "Halibut (Atlantic and Pacific)",
+      "name_vi": "Cá bơn lưỡi ngựa (halibut)",
+      "scientific_name": "Hippoglossus hippoglossus and H. stenolepis",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 91,
+        "energy_kj": 382,
+        "protein_g": 18.56,
+        "fat_g": 1.33,
+        "saturated_fat_g": 0.292,
+        "cholesterol_mg": 49,
+        "sodium_mg": 68,
+        "selenium_ug": 45.6,
+        "vitamin_b12_ug": 1.1,
+        "vitamin_d_ug": 4.7,
+        "epa_dha_mg": 194
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "174200",
+        "url": "https://fdc.nal.usda.gov/food-details/174200/nutrients",
+        "description": "Fish, halibut, Atlantic and Pacific, raw"
+      },
+      "notes": "EPA 0.066 g + DHA 0.128 g. A combined Atlantic and Pacific entry; USDA has no Pacific-only entry."
+    },
+    {
+      "id": "sea-bass-mixed",
+      "name_en": "Sea bass (mixed species)",
+      "name_vi": "Cá vược biển (hỗn hợp loài)",
+      "scientific_name": "Centropristis striata and Lateolabrax japonicus",
+      "form": "raw",
+      "production": "mixed",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 97,
+        "energy_kj": 406,
+        "protein_g": 18.43,
+        "fat_g": 2,
+        "saturated_fat_g": 0.511,
+        "cholesterol_mg": 41,
+        "sodium_mg": 68,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 0.3,
+        "vitamin_d_ug": 5.6,
+        "epa_dha_mg": 595
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "175142",
+        "url": "https://fdc.nal.usda.gov/food-details/175142/nutrients",
+        "description": "Fish, sea bass, mixed species, raw"
+      },
+      "notes": "EPA 0.161 g + DHA 0.434 g. This is NOT barramundi (Lates calcarifer, cá chẽm). USDA has no barramundi entry. The FAO/INFOODS uFiSh 1.0 lists Lates calcarifer datasets from ASEAN sources; they were not extracted here. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+    },
+    {
+      "id": "florida-pompano",
+      "name_en": "Florida pompano (proxy for golden pompano)",
+      "name_vi": "Cá chim Florida (loài gần, dùng thay cho cá chim vây vàng)",
+      "scientific_name": "Trachinotus carolinus",
+      "form": "raw",
+      "production": "wild",
+      "water_type": "marine",
+      "per_100g": {
+        "energy_kcal": 164,
+        "energy_kj": 686,
+        "protein_g": 18.48,
+        "fat_g": 9.47,
+        "saturated_fat_g": 3.509,
+        "cholesterol_mg": 50,
+        "sodium_mg": 65,
+        "selenium_ug": 36.5,
+        "vitamin_b12_ug": 1.3,
+        "vitamin_d_ug": 11,
+        "epa_dha_mg": 568
+      },
+      "source": {
+        "name": "USDA FoodData Central, SR Legacy",
+        "id": "173682",
+        "url": "https://fdc.nal.usda.gov/food-details/173682/nutrients",
+        "description": "Fish, pompano, florida, raw"
+      },
+      "notes": "EPA 0.175 g + DHA 0.393 g. This is Florida pompano (T. carolinus), a congener of the golden pompano (Trachinotus blochii) farmed and sold in Vietnam and Asia. No primary table found for T. blochii: not in USDA, not in Vietnam FCT 2007, not in uFiSh 1.0. Label it as a proxy on the site, or drop it. Selenium 36.5 ug is imputed, not measured: in the SR Legacy CSV its derivation code is CAZN (\"Calculated from different food; From average values for food category\") with 0 data points."
+    },
+    {
+      "id": "snakehead",
+      "name_en": "Snakehead (striped snakehead)",
+      "name_vi": "Cá quả / cá lóc",
+      "scientific_name": "Channa striata",
+      "form": "raw",
+      "production": "mixed",
+      "water_type": "freshwater",
+      "per_100g": {
+        "energy_kcal": 97,
+        "energy_kj": 406,
+        "protein_g": 18.2,
+        "fat_g": 2.7,
+        "saturated_fat_g": null,
+        "cholesterol_mg": null,
+        "sodium_mg": null,
+        "selenium_ug": null,
+        "vitamin_b12_ug": null,
+        "vitamin_d_ug": null,
+        "epa_dha_mg": null
+      },
+      "source": {
+        "name": "Bảng thành phần thực phẩm Việt Nam 2007 (Vietnamese Food Composition Table), Viện Dinh dưỡng – Bộ Y tế, NXB Y học (PDF hosted by FAO/INFOODS)",
+        "id": "STT 382 / Mã số 8022",
+        "url": "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/VTN_FCT_2007.pdf",
+        "description": "Cá quả – Fish, snake head (100 g edible portion; refuse 40%)"
+      },
+      "notes": "Source values: water 78.0 g, 97 kcal / 406 kJ, protein 18.2 g, fat 2.7 g, carbohydrate 0.0 g, ash 1.1 g, calcium 90 mg, phosphorus 240 mg. Sodium, selenium, B12, vitamin D, saturated fat, EPA and DHA are '-' (not analysed), so they are null. The table prints cholesterol as 600 mg, which is implausible for fish muscle (likely a typo, e.g. for 60 mg). It is set to null rather than published. The entry gives no species name; Channa striata is the usual species called cá quả/cá lóc."
+    }
+  ],
+  "caveats": [
+    "Every USDA value was checked on 2026-11-15 against the official FoodData Central SR Legacy bulk CSV (FoodData_Central_sr_legacy_food_csv_2018-04.zip), because the DEMO_KEY API returned HTTP 429 OVER_RATE_LIMIT. SR Legacy is frozen, so the values are identical to the API. All 24 cited FDC IDs match their descriptions and all values match. Nutrient numbers: 208 kcal, 268 kJ, 203 protein, 204 total fat, 606 saturated fat, 601 cholesterol, 307 Na, 317 Se, 418 B12, 328 vitamin D (D2+D3, ug), 629 = 20:5 n-3 (EPA), 621 = 22:6 n-3 (DHA). epa_dha_mg = (EPA g + DHA g) x 1000.",
+    "Selenium of exactly 36.5 ug appears for anchovy, both herrings, skipjack, mahi-mahi, sea bass and Florida pompano. In every one of these the SR Legacy derivation code is CAZN (calculated from the food-category average), with 0 data points. Treat it as an imputed placeholder, not a measured value. Carp (12.6 ug, BFZN) and canned sardine (52.7 ug, BFSN) are also not analytical. All other USDA selenium values are analytical (code A).",
+    "Null means the primary source gives no value. Vitamin D is missing in USDA for Alaska pollock, Pacific herring, European anchovy, skipjack and mahi-mahi. Selenium and B12 are also missing for Alaska pollock (FDC 173725). Snakehead has only proximates (energy, protein, fat) in the Vietnam FCT 2007.",
+    "Pangasius/basa/swai has only Branded entries in USDA FDC, so the UK CoFID 2021 entry 16-382 is used instead (this is a UK retail sample). CoFID sheet columns used: 1.3 Proximates, 1.4 Inorganics, 1.5 Vitamins, 1.12 PUFA per 100 g food. EPA is 'Tr', so the 10 mg EPA+DHA figure is DHA only. Derived from the per-100 g-FA sheet, the total is about 13 mg.",
+    "Coverage gaps where no primary table was found or used: golden pompano (Trachinotus blochii; Florida pompano T. carolinus is given as a labelled proxy) and barramundi (Lates calcarifer; the USDA 'sea bass, mixed species' entry covers other species). FAO/INFOODS uFiSh 1.0 (https://www.fao.org/fileadmin/templates/food_composition/documents/uFiSh1.0.xlsx) has Lates calcarifer and Channa striata reference datasets that could fill these gaps in a later pass. They were not extracted here.",
+    "The Vietnam FCT 2007 snakehead entry prints cholesterol as 600 mg/100 g. That is implausible for fish muscle, so it is withheld as null and should be checked against the printed book before use.",
+    "Some USDA values look unusual but are kept as published: carp vitamin D 24.7 ug and haddock sodium 213 mg. Pacific saury values were checked on 2026-11-15 against the Japan 8th edition (2023 supplement) online database. Its fat (25.6 g) is total lipid, and seasonal variation in saury fat is large.",
+    "This dataset contains no mercury values. Those need to come from the FDA 'Mercury Levels in Commercial Fish and Shellfish (1990-2012)' table in a separate task. Production (wild/farmed) follows the source description where one is given; where it is not given, the value is labelled mixed or inferred, as explained in each entry's notes.",
+    "Search sources consulted: https://www.fao.org/infoods/infoods/tables-and-databases/faoinfoods-databases (uFiSh and the Vietnam FCT links); https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid (CoFID 2021 xlsx).",
+    "Non-USDA sources were checked on 2026-11-15. MEXT 10173: the general table and the fatty-acid view (MODE=4: EPA 1500 mg, DHA 2200 mg, SFA 4.84 g) match. CoFID 2021 16-382: the 1.3, 1.4, 1.5 and 1.12 sheets match. Vietnam FCT 2007 STT 382 / 8022 (FAO PDF): the proximates, Ca 90 mg, P 240 mg and the printed cholesterol 600 mg are confirmed."
+  ]
+}
