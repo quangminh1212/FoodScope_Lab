@@ -7,6 +7,7 @@ export function neutralPagePaths(): string[] {
     '/fish/',
     ...fish.map((f) => `/fish/${f.id}/`),
     '/compare/',
+    '/search/',
     '/countries/',
     ...countries.map((c) => `/countries/${c.code.toLowerCase()}/`),
     '/methodology/',

@@ -844,3 +844,14 @@ select {
     color: #000 !important;
   }
 }
+
+input[type='search'] {
+  min-height: 44px;
+  min-width: min(100%, 20rem);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
