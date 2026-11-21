@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/base-layout.astro';
 import { vietnamRetailFoodMarket } from '../../lib/data';
 import { datasetJsonLd } from '../../lib/jsonld';
-import { langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { fmtDate } from '../../lib/format';
+import updateLog from '../../data/update-log.json';
 import { DATA_LICENSE_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, absUrl, withBase } from '../../config';
 
 export const getStaticPaths = langStaticPaths;
@@ -42,6 +44,14 @@ const marketCitation = `${SITE_NAME} (${vietnamRetailFoodMarket.snapshot_date.sl
       <a class="btn btn-primary" href={withBase('/data/retail-food-categories-vn.json')} download type="application/json">retail-food-categories-vn.json</a>
     </li>
   </ul>
+
+  <section class="prose" aria-labelledby="auto-h">
+    <h2 id="auto-h">{x.autoTitle}</h2>
+    <p>{x.autoBody}</p>
+    <p class="meta-line">
+      {fill(x.autoStats, { date: fmtDate(updateLog.last_checked, lang), usda: updateLog.usda_records_checked, usdaChanges: updateLog.usda_changes, fda: updateLog.fda_rows_compared, fdaDrift: updateLog.fda_drift, links: updateLog.links_checked, dead: updateLog.links_unreachable })}
+    </p>
+  </section>
 
   <section class="prose" aria-labelledby="lic-h">
     <h2 id="lic-h">{x.license}</h2>

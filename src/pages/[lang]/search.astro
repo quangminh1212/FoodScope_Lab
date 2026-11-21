@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import { withBase } from '../../config';
+import { langStaticPaths, t, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const s = d.search;
+---
+
+<BaseLayout
+  lang={lang}
+  path="/search/"
+  title={s.metaTitle}
+  description={s.description}
+  current="search"
+  breadcrumbs={[{ name: d.nav.search, path: '/search/' }]}
+>
+  <h1>{s.title}</h1>
+  <p class="lede">{s.lede}</p>
+  <noscript><p class="info">{s.noJs}</p></noscript>
+  <form
+    id="search-form"
+    role="search"
+    data-index={withBase(`/search-index/${lang}.json`)}
+    data-results={s.results}
+    data-none={s.none}
+  >
+    <p>
+      <label for="search-q">{s.label}</label><br />
+      <input id="search-q" name="q" type="search" autocomplete="off" placeholder={s.placeholder} />
+      <button class="btn btn-primary" type="submit">{s.submit}</button>
+    </p>
+  </form>
+  <p id="search-status" class="status" role="status" aria-live="polite"></p>
+  <ul id="search-results" class="prose"></ul>
+</BaseLayout>
+
+<script>
+  import '../../scripts/search';
+</script>

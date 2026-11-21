@@ -22,6 +22,7 @@ Paths below are relative to the base path (`/FoodScope_Lab` on GitHub Pages).
 | `/` | Report summary, key findings, top-graded fish |
 | `/fish/` | Sortable and filterable table of all fish (works without JS, server-sorted by score) |
 | `/fish/<id>/` | Nutrition label, score breakdown, mercury panel, sources (27 pages) |
+| `/search/` | Client-side search over fish (EN/VI/Latin names), countries and Vietnam food categories (accent-insensitive) |
 | `/compare/` | Side-by-side comparison of up to four fish (`?fish=a,b,c`) |
 | `/countries/` and `/countries/<code>/` | Retail species, labelling rules and national advice; Vietnam also has a source-linked snapshot of supermarket food categories |
 | `/methodology/` | Full score specification, pseudocode, reference values |
@@ -93,6 +94,16 @@ Requires Node 22 or newer (tested with Node 24).
 - Vietnam supermarket categories: a dated, source-linked sample from the public online catalogs of Co.op Online, Bách Hóa Xanh and AEONESHOP, which operate in Vietnam. Retailer labels and short product names are preserved in Vietnamese; the categories are normalized for comparison. This is not a complete store or SKU census, and catalog listings are not used to infer nutrition values or grades.
 - All values were retrieved or checked on 2026-11-15. `null` means “not reported
   in source”; it is never treated as zero and never imputed.
+
+## Automated source updates
+
+`.github/workflows/update-data.yml` runs weekly (and on demand) `scripts/update-data.mjs --write`:
+
+1. Re-fetches every USDA FoodData Central record by FDC id and applies changed per-100 g values.
+2. Parses the FDA mercury table and reports any mean (ppm) that differs from `safety.json` (reported only: the species matching needs human judgement).
+3. Link-checks every cited source URL.
+
+Changes are proposed in a pull request (branch `automation/data-update`, body = `data-update-report.md`) and go live only after a person merges it. Retailer catalogs are link-checked only; their terms do not allow automated extraction, so the Vietnam category list stays human-curated. The latest run summary is shown on the Data page (`src/data/update-log.json`). One-time setup: secret `FDC_API_KEY` (free, <https://api.data.gov/signup/>) and Settings > Actions > General > allow Actions to create pull requests. Run locally: `node scripts/update-data.mjs` (report only).
 
 ## Updating data
 

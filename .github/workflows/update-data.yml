@@ -1,0 +1,63 @@
+name: update-data
+
+# Weekly automated source check. Re-fetches USDA FoodData Central records,
+# compares the FDA mercury table, and link-checks every cited source. Value
+# changes are proposed in a pull request; nothing reaches the live site until a
+# person merges it (merging to main triggers deploy-pages).
+#
+# One-time setup:
+#   - Secret FDC_API_KEY: free key from https://api.data.gov/signup/ (without it
+#     the slow, rate-limited DEMO_KEY is used).
+#   - Settings > Actions > General > Workflow permissions: "Read and write" and
+#     tick "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check sources and apply USDA changes
+        run: node scripts/update-data.mjs --write
+        env:
+          FDC_API_KEY: ${{ secrets.FDC_API_KEY }}
+      - name: Validate changed data
+        run: |
+          npm run check
+          npm test
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "foodscope-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=automation/data-update
+          git checkout -B "$branch"
+          git add src/data
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          git commit -m "data: automated source check $(date -u +%F)"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[0].number')" ]; then
+            gh pr create --head "$branch" --base main \
+              --title "data: automated source check" --body-file data-update-report.md
+          else
+            gh pr edit "$branch" --body-file data-update-report.md
+          fi
