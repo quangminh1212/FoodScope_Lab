@@ -160,6 +160,9 @@ const en = {
     topCaption: 'Top fish by FoodScope Score S, per 100 g as sold',
     countriesTitle: 'Countries covered',
     countriesLede: 'Retail lists and labelling rules for eight markets.',
+    vnTitle: 'Vietnam supermarket categories',
+    vnBody: 'A dated, source-linked sample of the food groups on Vietnamese supermarket sites. Listing names stay in Vietnamese; no nutrition values or grades are inferred.',
+    vnCta: 'See Vietnam food categories',
     aboutTitle: 'What this is (and is not)',
     aboutBody:
       'FoodScope is an independent, informational nutrient profile. It is not an official label, not medical advice, and not affiliated with any authority or retailer. Every number links to its source record.',
@@ -558,6 +561,9 @@ const vi: Dict = {
     topCaption: 'Các loại cá dẫn đầu theo điểm FoodScope S, trên 100 g ở dạng bán ra',
     countriesTitle: 'Các quốc gia',
     countriesLede: 'Danh sách cá bán lẻ và quy định ghi nhãn tại tám thị trường.',
+    vnTitle: 'Ngành hàng siêu thị Việt Nam',
+    vnBody: 'Bản ghi theo ngày, có dẫn nguồn, về các nhóm thực phẩm trên website siêu thị tại Việt Nam. Tên sản phẩm giữ bằng tiếng Việt; không suy ra giá trị dinh dưỡng hay điểm.',
+    vnCta: 'Xem ngành hàng thực phẩm Việt Nam',
     aboutTitle: 'Phạm vi và giới hạn của trang',
     aboutBody:
       'FoodScope là hồ sơ dinh dưỡng độc lập, mang tính tham khảo. Đây không phải nhãn chính thức, không phải lời khuyên y tế, và không liên kết với cơ quan hay nhà bán lẻ nào. Mỗi con số đều dẫn tới bản ghi nguồn.',
