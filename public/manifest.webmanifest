@@ -1,13 +1,13 @@
 {
   "name": "FoodScope Lab",
   "short_name": "FoodScope",
-  "description": "Independent nutrition and mercury grades for supermarket fish.",
+  "description": "Packaged foods recorded in Vietnam, ranked by each nutrient per 100 g.",
   "id": "./en/",
   "start_url": "./en/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b5c6b",
+  "background_color": "#10141a",
+  "theme_color": "#143a8a",
   "lang": "en",
   "icons": [
     { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },

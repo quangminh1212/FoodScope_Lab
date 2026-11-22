@@ -1,144 +1,23 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
-import { methodologyFile } from '../../lib/data';
-import { renderMarkdown } from '../../lib/markdown';
-import { langStaticPaths, localizePath, pick, t, type Lang } from '../../lib/i18n';
-import { LAST_MODIFIED, SCORE_VERSION, absUrl } from '../../config';
-import ContactText from '../../components/contact-text.astro';
-import { fmtDate, fmtNumber } from '../../lib/format';
+import { langStaticPaths, t, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
-const m = d.methodology;
-const specHtml = renderMarkdown(pick(lang, methodologyFile.score_method_markdown, methodologyFile.score_method_markdown_vi), {
-  headingShift: 1,
-  dropFirstH1: true,
-  idPrefix: 'spec-',
-});
-const enAttr = lang === 'en' ? undefined : 'en';
-const pseudocode = pick(lang, methodologyFile.score_pseudocode, methodologyFile.score_pseudocode_vi);
-
-const gradeBands = [
-  { g: 'A', cond: 'S ≥ 32' },
-  { g: 'B', cond: '20 ≤ S < 32' },
-  { g: 'C', cond: '12 ≤ S < 20' },
-  { g: 'D', cond: '4 ≤ S < 12' },
-  { g: 'E', cond: 'S < 4' },
-] as const;
-const mgkg = (v: number, digits: number) => `${fmtNumber(v, lang, digits, digits)} mg/kg`;
-const tiers = [
-  { t: 'Hg0', cond: `≤ ${mgkg(0.15, 2)}`, eff: '—' },
-  { t: 'Hg1', cond: `${fmtNumber(0.15, lang, 2, 2)} < Hg ≤ ${mgkg(0.46, 2)}`, eff: '≤ B' },
-  { t: 'Hg2', cond: `> ${mgkg(0.46, 2)} / ${m.tierAvoid}`, eff: '≤ C' },
-  { t: 'Hg3', cond: `> ${mgkg(1, 1)}`, eff: '≤ D' },
-  { t: 'UNKNOWN', cond: m.tierUnknown, eff: '—' },
-] as const;
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'TechArticle',
-    headline: m.metaTitle,
-    inLanguage: lang,
-    dateModified: LAST_MODIFIED,
-    version: SCORE_VERSION,
-    url: absUrl(localizePath(lang, '/methodology/')),
-  },
-];
 ---
 
 <BaseLayout
   lang={lang}
   path="/methodology/"
-  title={m.metaTitle}
-  description={m.description}
+  title={d.catalog.methodMeta}
+  description={d.catalog.methodDescription}
   breadcrumbs={[{ name: d.nav.methodology, path: '/methodology/' }]}
-  jsonLd={jsonLd}
-  ogType="article"
   current="methodology"
 >
-  <h1>{m.title}</h1>
-  <p class="lede">{m.lede}</p>
-  <p class="meta-line">
-    FoodScope Score v{SCORE_VERSION} · <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time>
-  </p>
-  <p class="notice">{d.disclaimerShort}</p>
-
-  <section aria-labelledby="brief-h" class="prose">
-    <h2 id="brief-h">{m.summaryTitle}</h2>
-    <ul>{m.summary.map((s) => <li>{s}</li>)}</ul>
-  </section>
-
-  <div class="two-col">
-    <section class="table-scroll" tabindex="0" aria-labelledby="bands-cap">
-      <table>
-        <caption id="bands-cap">{m.gradeTableCaption}</caption>
-        <thead><tr><th scope="col">{m.band}</th><th scope="col">{m.condition}</th></tr></thead>
-        <tbody>
-          {gradeBands.map((b) => <tr><th scope="row">{b.g}: {d.grade.text[b.g]}</th><td>{b.cond}</td></tr>)}
-        </tbody>
-      </table>
-    </section>
-    <section class="table-scroll" tabindex="0" aria-labelledby="tiers-cap">
-      <table>
-        <caption id="tiers-cap">{m.tierTableCaption}</caption>
-        <thead><tr><th scope="col">{m.band}</th><th scope="col">{m.condition}</th><th scope="col">{m.effect}</th></tr></thead>
-        <tbody>
-          {tiers.map((x) => <tr><th scope="row">{x.t}<span class="sci">{d.hgTier[x.t]}</span></th><td>{x.cond}</td><td>{x.eff}</td></tr>)}
-        </tbody>
-      </table>
-    </section>
+  <h1>{d.catalog.methodTitle}</h1>
+  <p class="lede">{d.catalog.methodLede}</p>
+  <div class="prose">
+    {d.catalog.method.map((paragraph) => <p>{paragraph}</p>)}
   </div>
-
-  <section aria-labelledby="spec-h" class="prose">
-    <h2 id="spec-h">{m.fullSpec}</h2>
-    {lang !== 'en' && <p class="meta-line">{m.fullSpecNote}</p>}
-    <div set:html={specHtml} />
-  </section>
-
-  <section aria-labelledby="code-h">
-    <h2 id="code-h">{m.pseudocode}</h2>
-    <pre tabindex="0" aria-labelledby="code-h" translate="no"><code>{pseudocode}</code></pre>
-  </section>
-
-  <section aria-labelledby="ref-h">
-    <h2 id="ref-h">{m.references}</h2>
-    <section class="table-scroll" tabindex="0" aria-labelledby="ref-cap">
-      <table>
-        <caption id="ref-cap">{m.refCaption}</caption>
-        <thead><tr><th scope="col">{m.refName}</th><th scope="col">{m.refValue}</th><th scope="col">{m.refSource}</th></tr></thead>
-        <tbody>
-          {
-            methodologyFile.reference_values.map((r) => (
-              <tr>
-                <th scope="row">{pick(lang, r.name, r.name_vi)}</th>
-                <td>{pick(lang, r.value, r.value_vi)}</td>
-                <td>
-                  {lang === 'vi' && r.source_vi ? (
-                    <a href={r.url} rel="external">{r.source_vi}</a>
-                  ) : (
-                    <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
-                      {r.source}
-                    </a>
-                  )}
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </section>
-  </section>
-
-  <section aria-labelledby="std-h" class="prose">
-    <h2 id="std-h">{m.standards}</h2>
-    {
-      m.standardsBody.map((s) => (
-        <p>
-          <ContactText text={s} />
-        </p>
-      ))
-    }
-  </section>
 </BaseLayout>

@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CSP_DIRECTIVES, CSP_META, resolveSiteEnv } from '../src/site-env.mjs';
+import { loadCatalog } from '../src/lib/catalog-core.mjs';
 import { checkViLang } from './check-vi-lang.mjs';
 
 const { siteUrl, base } = resolveSiteEnv(process.env);
@@ -33,15 +34,13 @@ const all = walk(dist);
 const html = all.filter((f) => f.endsWith('.html'));
 
 // Expected pages, derived from the datasets.
-const species = JSON.parse(readFileSync(join(root, 'src/data/species.json'), 'utf8')).species;
-const countries = JSON.parse(readFileSync(join(root, 'src/data/countries.json'), 'utf8')).countries;
+const products = loadCatalog();
 const neutral = [
   '',
-  'fish/',
-  ...species.map((s) => `fish/${s.id}/`),
+  'products/',
+  ...products.map((p) => `products/${p.code}/`),
   'compare/',
-  'countries/',
-  ...countries.map((c) => `countries/${c.code.toLowerCase()}/`),
+  'search/',
   'methodology/',
   'sources/',
   'data/',
@@ -67,8 +66,8 @@ for (const f of [
   'manifest.webmanifest',
   '_headers',
   '.nojekyll',
-  'data/foodscope-fish-2026.csv',
-  'data/foodscope-fish-2026.json',
+  'data/foodscope-products-2026.csv',
+  'data/foodscope-products-2026.json',
 ]) {
   if (!existsSync(join(dist, f))) errors.push(`missing file: ${f}`);
 }

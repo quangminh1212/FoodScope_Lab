@@ -1,74 +1,45 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
-import { vietnamRetailFoodMarket } from '../../lib/data';
+import { PRODUCT_LICENSE_URL, SITE_NAME, absUrl, withBase } from '../../config';
 import { datasetJsonLd } from '../../lib/jsonld';
-import { fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
-import { fmtDate } from '../../lib/format';
-import updateLog from '../../data/update-log.json';
-import { DATA_LICENSE_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, absUrl, withBase } from '../../config';
+import { langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
-const x = d.data;
-const citation = `${SITE_NAME} (${LAST_MODIFIED.slice(0, 4)}). Supermarket fish nutrition and mercury dataset, FoodScope Score v${SCORE_VERSION} [Data set]. ${absUrl(localizePath(lang, '/data/'))} (CC BY 4.0).`;
-const marketCitation = `${SITE_NAME} (${vietnamRetailFoodMarket.snapshot_date.slice(0, 4)}). Vietnam supermarket food-category snapshot, checked ${vietnamRetailFoodMarket.snapshot_date} [Data set]. ${absUrl(withBase('/data/retail-food-categories-vn.json'))} (CC BY 4.0).`;
 ---
 
 <BaseLayout
   lang={lang}
   path="/data/"
-  title={x.metaTitle}
-  description={x.description}
+  title={d.catalog.dataMeta}
+  description={d.catalog.dataDescription}
   breadcrumbs={[{ name: d.nav.data, path: '/data/' }]}
   jsonLd={[datasetJsonLd(lang)]}
 >
-  <h1>{x.title}</h1>
-  <p class="lede">{x.lede}</p>
-
-  <h2>{x.files}</h2>
+  <h1>{d.catalog.dataTitle}</h1>
+  <p class="lede">{d.catalog.dataLede}</p>
   <ul class="card-grid">
     <li class="card">
-      <h3>CSV</h3>
-      <p>{x.csv}</p>
-      <a class="btn btn-primary" href={withBase('/data/foodscope-fish-2026.csv')} download type="text/csv">foodscope-fish-2026.csv</a>
+      <h2>CSV</h2>
+      <p>{d.catalog.dataCsv}</p>
+      <a class="btn btn-primary" href={withBase('/data/foodscope-products-2026.csv')} download type="text/csv">foodscope-products-2026.csv</a>
     </li>
     <li class="card">
-      <h3>JSON</h3>
-      <p>{x.json}</p>
-      <a class="btn btn-primary" href={withBase('/data/foodscope-fish-2026.json')} download type="application/json">foodscope-fish-2026.json</a>
-    </li>
-    <li class="card">
-      <h3>{x.marketCategoriesTitle}</h3>
-      <p>{x.marketCategoriesBody}</p>
-      <a class="btn btn-primary" href={withBase('/data/retail-food-categories-vn.json')} download type="application/json">retail-food-categories-vn.json</a>
+      <h2>JSON</h2>
+      <p>{d.catalog.dataJson}</p>
+      <a class="btn btn-primary" href={withBase('/data/foodscope-products-2026.json')} download type="application/json">foodscope-products-2026.json</a>
     </li>
   </ul>
-
-  <section class="prose" aria-labelledby="auto-h">
-    <h2 id="auto-h">{x.autoTitle}</h2>
-    <p>{x.autoBody}</p>
-    <p class="meta-line">
-      {fill(x.autoStats, { date: fmtDate(updateLog.last_checked, lang), usda: updateLog.usda_records_checked, usdaChanges: updateLog.usda_changes, fda: updateLog.fda_rows_compared, fdaDrift: updateLog.fda_drift, links: updateLog.links_checked, dead: updateLog.links_unreachable })}
+  <div class="prose">
+    <p>
+      {d.catalog.dataLicence}{' '}
+      <a href={PRODUCT_LICENSE_URL}>
+        <span lang="en" data-keep-en={lang === 'vi' ? 'source-title' : undefined}>ODbL 1.0</span>
+      </a>
     </p>
-  </section>
-
-  <section class="prose" aria-labelledby="lic-h">
-    <h2 id="lic-h">{x.license}</h2>
-    <p>{x.licenseBody}</p>
-    <p><a href={DATA_LICENSE_URL} rel="license external">{x.licenseLink}</a></p>
-  </section>
-
-  <section class="prose" aria-labelledby="cite-h">
-    <h2 id="cite-h">{x.citation}</h2>
-    <p><code lang={lang === 'en' ? undefined : 'en'} data-keep-en={lang === 'en' ? undefined : 'citation'}>{citation}</code></p>
-    <p><strong>{x.marketCategoriesTitle}</strong></p>
-    <p><code lang={lang === 'en' ? undefined : 'en'} data-keep-en={lang === 'en' ? undefined : 'citation'}>{marketCitation}</code></p>
-    {x.citationNote && <p class="meta-line">{x.citationNote}</p>}
-  </section>
-
-  <section class="prose" aria-labelledby="fields-h">
-    <h2 id="fields-h">{x.fields}</h2>
-    <ul>{x.fieldsBody.map((f) => <li>{f}</li>)}</ul>
-  </section>
+    <p>
+      {SITE_NAME}. <a href={absUrl(localizePath(lang, '/data/'))}>{absUrl(localizePath(lang, '/data/'))}</a>
+    </p>
+  </div>
 </BaseLayout>

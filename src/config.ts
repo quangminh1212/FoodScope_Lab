@@ -20,14 +20,16 @@ export const BASE_PATH: string = site.base;
 /** Public corrections and contact page (GitHub Issues). */
 export const CONTACT_URL: string = site.contactUrl;
 export const SITE_NAME = 'FoodScope Lab';
-export const REPORT_TITLE = 'Supermarket Fish Report 2026';
+export const REPORT_TITLE = 'Vietnam packaged foods 2026';
 export const DATE_PUBLISHED = '2026-11-15';
-export const LAST_MODIFIED = '2026-11-15';
-export const DATA_RETRIEVED = '2026-11-15';
+export const LAST_MODIFIED = '2026-11-22';
+export const DATA_RETRIEVED = '2026-11-22';
 export const SCORE_VERSION = '1.0';
+export const PRODUCT_LICENSE_NAME = 'ODbL 1.0';
+export const PRODUCT_LICENSE_URL = 'https://opendatacommons.org/licenses/odbl/1.0/';
 export const GITHUB_PRIVACY_URL =
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
-export const DATASET_SLUG = 'foodscope-fish-2026';
+export const DATASET_SLUG = 'foodscope-products-2026';
 export const DATA_LICENSE_NAME = 'CC BY 4.0';
 export const DATA_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 

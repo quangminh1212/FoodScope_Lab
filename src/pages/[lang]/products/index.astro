@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../../layouts/base-layout.astro';
+import ProductTable from '../../../components/product-table.astro';
+import { GROUP_IDS, products } from '../../../lib/catalog';
+import { datasetJsonLd } from '../../../lib/jsonld';
+import { langStaticPaths, localizePath, t, type Lang } from '../../../lib/i18n';
+import { withBase } from '../../../config';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const groups = GROUP_IDS.filter((id) => products.some((product) => product.group === id));
+---
+
+<BaseLayout
+  lang={lang}
+  path="/products/"
+  title={d.catalog.indexMeta}
+  description={d.catalog.indexDescription}
+  breadcrumbs={[{ name: d.nav.products, path: '/products/' }]}
+  jsonLd={[datasetJsonLd(lang)]}
+  current="products"
+>
+  <h1>{d.catalog.indexTitle}</h1>
+  <p class="lede">{d.catalog.indexLede}</p>
+  <p class="notice">{d.disclaimerShort} <a href={localizePath(lang, '/methodology/')}>{d.methodLink}</a></p>
+
+  <p id="product-nojs" class="meta-line">{d.catalog.noJs}</p>
+  <form id="product-filters" class="filters" hidden>
+    <label class="field">
+      {d.catalog.filtersLegend}
+      <select name="group">
+        <option value="">{d.catalog.any}</option>
+        {groups.map((id) => <option value={id}>{d.catalog.groups[id]}</option>)}
+      </select>
+    </label>
+    <button class="btn" type="submit">{d.catalog.apply}</button>
+    <button class="btn" type="reset">{d.catalog.reset}</button>
+  </form>
+  <p id="product-status" class="status" role="status" aria-live="polite" data-template={d.catalog.showing}></p>
+
+  <ProductTable lang={lang} products={products} caption={d.catalog.caption} id="product-table" />
+
+  <h2>{d.catalog.downloads}</h2>
+  <ul>
+    <li><a href={withBase('/data/foodscope-products-2026.csv')} download type="text/csv">{d.catalog.dataCsv}</a></li>
+    <li><a href={withBase('/data/foodscope-products-2026.json')} download type="application/json">{d.catalog.dataJson}</a></li>
+  </ul>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/product-table';
+</script>

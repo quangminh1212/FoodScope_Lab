@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
-import FishTable from '../../components/fish-table.astro';
+import Num from '../../components/num.astro';
 import { DATE_PUBLISHED, HOME_URL, LAST_MODIFIED, SITE_NAME, absUrl, withBase } from '../../config';
-import { countries, fishSorted } from '../../lib/data';
-import { findings } from '../../lib/findings';
-import { countryName, fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
+import { GROUP_IDS, productName, products, rankBy } from '../../lib/catalog';
+import { fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
 import { fmtDate } from '../../lib/format';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
+const curated = products.filter((product) => product.source === 'curated').length;
+const groups = GROUP_IDS.filter((id) => products.some((product) => product.group === id));
+const boards = [
+  { key: 'sugars', dir: 'asc' as const, title: fill(d.catalog.lowest, { nutrient: d.catalog.nutrients.sugars }) },
+  { key: 'salt', dir: 'asc' as const, title: fill(d.catalog.lowest, { nutrient: d.catalog.nutrients.salt }) },
+  { key: 'proteins', dir: 'desc' as const, title: fill(d.catalog.highest, { nutrient: d.catalog.nutrients.proteins }) },
+  { key: 'saturated-fat', dir: 'asc' as const, title: fill(d.catalog.lowest, { nutrient: d.catalog.nutrients['saturated-fat'] }) },
+];
 
 const jsonLd = [
   {
@@ -31,53 +38,70 @@ const jsonLd = [
 ---
 
 <BaseLayout lang={lang} path="/" title={d.home.metaTitle} description={d.home.description} jsonLd={jsonLd} current="home">
-  <h1>{d.home.title}</h1>
-  <p class="lede">{fill(d.home.lede, { n: fishSorted.length })}</p>
-  <p class="meta-line">
-    <time datetime={DATE_PUBLISHED}>{fmtDate(DATE_PUBLISHED, lang)}</time>
-    {LAST_MODIFIED !== DATE_PUBLISHED && <Fragment> · {fmtDate(LAST_MODIFIED, lang)}</Fragment>}
-  </p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href={localizePath(lang, '/fish/')}>{d.home.ctaTable}</a>
-    <a class="btn" href={localizePath(lang, '/methodology/')}>{d.home.ctaMethod}</a>
+  <div class="hero">
+    <h1>{d.home.title}</h1>
+    <p class="lede">{fill(d.home.lede, { n: products.length })}</p>
+    <p class="meta-line">
+      <time datetime={DATE_PUBLISHED}>{fmtDate(DATE_PUBLISHED, lang)}</time>
+      <Fragment> · {fmtDate(LAST_MODIFIED, lang)}</Fragment>
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={localizePath(lang, '/products/')}>{d.home.ctaTable}</a>
+      <a class="btn" href={localizePath(lang, '/compare/')}>{d.nav.compare}</a>
+      <a class="btn" href={localizePath(lang, '/methodology/')}>{d.home.ctaMethod}</a>
+    </div>
   </div>
 
-  <section aria-labelledby="findings-h">
-    <h2 id="findings-h">{d.home.findingsTitle}</h2>
-    <ul class="prose">
-      {findings(lang).map((f) => <li>{f}</li>)}
-    </ul>
+  <ul class="stat-row">
+    <li class="stat"><span class="stat-n">{products.length}</span> {d.catalog.statProducts}</li>
+    <li class="stat"><span class="stat-n">{groups.length}</span> {d.catalog.statGroups}</li>
+    <li class="stat"><span class="stat-n">{curated}</span> {d.catalog.statCurated}</li>
+  </ul>
+
+  <section aria-labelledby="ranks-h">
+    <h2 id="ranks-h">{d.catalog.ranksTitle}</h2>
+    <p>{d.catalog.ranksLede}</p>
+    <div class="rank-grid">
+      {
+        boards.map((board) => (
+          <section class="card" aria-labelledby={`rank-${board.key}`}>
+            <h3 id={`rank-${board.key}`}>{board.title}</h3>
+            <ol class="rank-list">
+              {rankBy(products, board.key, board.dir)
+                .slice(0, 5)
+                .map((product) => (
+                  <li>
+                    <a href={localizePath(lang, `/products/${product.code}/`)}>{productName(product, lang)}</a>
+                    <Num lang={lang} value={product.nutriments[board.key]} compact />
+                  </li>
+                ))}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
+    <p><a href={localizePath(lang, '/products/')}>{d.catalog.seeAll}</a></p>
   </section>
 
-  <section aria-labelledby="top-h">
-    <h2 id="top-h">{d.home.topTitle}</h2>
-    <FishTable lang={lang} records={fishSorted.slice(0, 8)} caption={d.home.topCaption} id="top-fish" />
-    <p><a href={localizePath(lang, '/fish/')}>{d.home.ctaTable}</a></p>
-  </section>
-
-  <section aria-labelledby="countries-h">
-    <h2 id="countries-h">{d.home.countriesTitle}</h2>
-    <p>{d.home.countriesLede}</p>
+  <section aria-labelledby="groups-h">
+    <h2 id="groups-h">{d.catalog.groupsTitle}</h2>
     <ul class="card-grid">
       {
-        countries.map((c) => (
+        groups.map((id) => (
           <li class="card">
-            <a href={localizePath(lang, `/countries/${c.code.toLowerCase()}/`)}>{countryName(c, lang)}</a>
+            <a href={`${localizePath(lang, '/products/')}?group=${id}`}>{d.catalog.groups[id]}</a>
+            <p class="meta-line">{products.filter((product) => product.group === id).length}</p>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section aria-labelledby="vn-h">
-    <h2 id="vn-h">{d.home.vnTitle}</h2>
-    <p>{d.home.vnBody}</p>
-    <p><a class="btn" href={`${localizePath(lang, '/countries/vn/')}#food-categories-h`}>{d.home.vnCta}</a></p>
-  </section>
-
   <section aria-labelledby="about-h" class="info">
     <h2 id="about-h">{d.home.aboutTitle}</h2>
     <p>{d.home.aboutBody}</p>
-    <p><a href={localizePath(lang, '/disclaimer/')}>{d.nav.disclaimer}</a> · <a href={localizePath(lang, '/about/')}>{d.nav.about}</a></p>
+    <p>
+      <a href={localizePath(lang, '/disclaimer/')}>{d.nav.disclaimer}</a> · <a href={localizePath(lang, '/about/')}>{d.nav.about}</a>
+    </p>
   </section>
 </BaseLayout>
