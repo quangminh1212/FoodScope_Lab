@@ -25,6 +25,13 @@ describe('packaged food catalog', () => {
     expect(acceptProduct({ ...off, name: '7Up' }, 'open-food-facts')?.name).toBe('7Up');
   });
 
+  it('keeps a photograph only from a checked host', () => {
+    const ok = 'https://images.openfoodfacts.org/images/products/123/456/789/0123/front.400.jpg';
+    expect(acceptProduct({ ...off, image_url: ok }, 'open-food-facts')?.image_url).toBe(ok);
+    expect(acceptProduct({ ...off, image_url: 'https://evil.example/front.jpg' }, 'open-food-facts')?.image_url).toBeNull();
+    expect(acceptProduct(off, 'open-food-facts')?.image_url).toBeNull();
+  });
+
   it('lets a hand-checked row replace the same code', () => {
     const curated = {
       ...off,
@@ -50,6 +57,15 @@ describe('packaged food catalog', () => {
     expect(new Set(rows.map((row) => row.code)).size).toBe(rows.length);
     expect(rows.every((row) => row.source_url.startsWith('https://'))).toBe(true);
     expect(rows.some((row) => row.source === 'curated')).toBe(true);
+    expect(
+      rows.every(
+        (row) =>
+          row.image_url == null ||
+          row.image_url.startsWith('https://images.openfoodfacts.org/') ||
+          row.image_url.startsWith('https://static.openfoodfacts.org/') ||
+          row.image_url.startsWith('https://thmilk.vn/wp-content/uploads/'),
+      ),
+    ).toBe(true);
     const lowestSugar = rankBy(rows, 'sugars', 'asc');
     const low = lowestSugar[0]?.nutriments.sugars;
     const next = lowestSugar[1]?.nutriments.sugars;

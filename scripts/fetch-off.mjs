@@ -4,6 +4,7 @@
 //
 //   node scripts/fetch-off.mjs            fetch missing pages
 //   node scripts/fetch-off.mjs --refresh  ignore the cache and fetch everything
+//   node scripts/fetch-off.mjs --images   fetch front-photo URLs into .cache/off-images
 //
 // Then run `node scripts/build-products.mjs` to normalise the cache into
 // src/data/products-off.json. OFF data is licensed ODbL (database) and DbCL
@@ -28,10 +29,10 @@ const FIELDS = [
 ].join(',');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchPage(page) {
+async function fetchPage(page, fields) {
   const url =
     `https://world.openfoodfacts.org/api/v2/search?countries_tags_en=vietnam&sort_by=code` +
-    `&page_size=${PAGE_SIZE}&page=${page}&fields=${FIELDS}`;
+    `&page_size=${PAGE_SIZE}&page=${page}&fields=${fields}`;
   for (let attempt = 0; attempt < 8; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(60000) });
@@ -46,28 +47,42 @@ async function fetchPage(page) {
   return null;
 }
 
-const missing = [];
-let total = Infinity;
-for (let page = 1; (page - 1) * PAGE_SIZE < total; page++) {
-  const file = join(cacheDir, `page-${String(page).padStart(3, '0')}.json`);
-  if (!REFRESH && existsSync(file)) {
-    total = JSON.parse(readFileSync(file, 'utf8')).count;
-    continue;
+async function cachePages(dir, fields) {
+  mkdirSync(dir, { recursive: true });
+  const missing = [];
+  let total = Infinity;
+  for (let page = 1; (page - 1) * PAGE_SIZE < total; page++) {
+    const file = join(dir, `page-${String(page).padStart(3, '0')}.json`);
+    if (!REFRESH && existsSync(file)) {
+      total = JSON.parse(readFileSync(file, 'utf8')).count;
+      continue;
+    }
+    const j = await fetchPage(page, fields);
+    if (!j) {
+      missing.push(page);
+      if (total === Infinity) total = page * PAGE_SIZE; // unknown count: stop after this page
+      continue;
+    }
+    total = j.count;
+    writeFileSync(file, JSON.stringify(j));
+    console.log(`page ${page}: ${j.products.length} products (${total} total)`);
+    await sleep(7000);
   }
-  const j = await fetchPage(page);
-  if (!j) {
-    missing.push(page);
-    if (total === Infinity) total = page * PAGE_SIZE; // unknown count: stop after this page
-    continue;
+  if (missing.length) {
+    console.error(`Missing pages: ${missing.join(', ')}. Run again to resume.`);
+    process.exitCode = 1;
+  } else {
+    console.log(`OK: ${total} products cached in ${dir}`);
   }
-  total = j.count;
-  writeFileSync(file, JSON.stringify(j));
-  console.log(`page ${page}: ${j.products.length} products (${total} total)`);
-  await sleep(7000);
 }
-if (missing.length) {
-  console.error(`Missing pages: ${missing.join(', ')}. Run again to resume.`);
-  process.exitCode = 1;
+
+const imagesOnly = process.argv.includes('--images');
+if (imagesOnly) {
+  // Front photos only. Nutrient pages stay in .cache/off.
+  await cachePages(
+    join(root, '.cache', 'off-images'),
+    'code,image_front_url,image_front_small_url,image_url',
+  );
 } else {
-  console.log(`OK: ${total} products cached in .cache/off`);
+  await cachePages(cacheDir, FIELDS);
 }

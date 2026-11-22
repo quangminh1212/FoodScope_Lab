@@ -2,7 +2,7 @@
 // Open Food Facts rows are filtered. A hand-checked row with the same record id replaces them.
 // Plain Node, no dependencies, so verify-dist and Vitest can import it.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,6 +59,7 @@ const GROUP_TAGS = [
  *   nova_group: number | null,
  *   source: 'open-food-facts' | 'curated',
  *   source_url: string,
+ *   image_url: string | null,
  * }} CatalogProduct
  */
 
@@ -83,6 +84,22 @@ function httpsUrl(v) {
   const s = v.trim();
   if (!/^https:\/\/\S{8,300}$/.test(s)) return null;
   return s;
+}
+
+/** A photograph of this product, only from a host we have actually checked. */
+function productImage(v) {
+  if (typeof v !== 'string' || v.length > 400) return null;
+  let url;
+  try {
+    url = new URL(v);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  if (!/\.(jpe?g|png|webp)$/i.test(url.pathname)) return null;
+  if (url.hostname === 'images.openfoodfacts.org' || url.hostname === 'static.openfoodfacts.org') return url.href;
+  if (url.hostname === 'thmilk.vn' && url.pathname.startsWith('/wp-content/uploads/')) return url.href;
+  return null;
 }
 
 function groupOf(categories, explicit) {
@@ -154,18 +171,25 @@ export function acceptProduct(raw, source) {
     nova_group: [1, 2, 3, 4].includes(Number(raw.nova_group)) ? Number(raw.nova_group) : null,
     source,
     source_url: sourceUrl,
+    image_url: productImage(raw.image_url),
   };
 }
 
+function withImage(raw, images) {
+  if (!raw || typeof raw !== 'object' || raw.image_url) return raw;
+  const href = images?.[String(raw.code ?? '').trim()];
+  return href ? { ...raw, image_url: href } : raw;
+}
+
 /** @returns {CatalogProduct[]} */
-export function mergeCatalog(offProducts, curatedProducts) {
+export function mergeCatalog(offProducts, curatedProducts, images = {}) {
   const byCode = new Map();
   for (const raw of offProducts ?? []) {
-    const row = acceptProduct(raw, 'open-food-facts');
+    const row = acceptProduct(withImage(raw, images), 'open-food-facts');
     if (row) byCode.set(row.code, row);
   }
   for (const raw of curatedProducts ?? []) {
-    const row = acceptProduct(raw, 'curated');
+    const row = acceptProduct(withImage(raw, images), 'curated');
     if (!row) throw new Error(`Invalid curated product: ${raw?.code ?? '(no code)'}`);
     byCode.set(row.code, row);
   }
@@ -193,6 +217,7 @@ export function productRows(products) {
     nova_group: p.nova_group,
     source: p.source,
     source_url: p.source_url,
+    image_url: p.image_url,
   }));
 }
 
@@ -220,7 +245,9 @@ export function loadCatalog() {
   if (!cached) {
     const off = readJson('products-off.json');
     const curated = readJson('products-curated.json');
-    cached = mergeCatalog(off.products, curated.products);
+    const imageFile = join(root, 'src', 'data', 'product-images.json');
+    const images = existsSync(imageFile) ? readJson('product-images.json').images ?? {} : {};
+    cached = mergeCatalog(off.products, curated.products, images);
   }
   return cached;
 }

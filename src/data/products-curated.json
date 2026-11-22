@@ -17,7 +17,8 @@
         "proteins": 3.2,
         "sodium": 0.035
       },
-      "source_url": "https://thmilk.vn/products/sua-chua-an-th-true-yogurt-it-duong/"
+      "source_url": "https://thmilk.vn/products/sua-chua-an-th-true-yogurt-it-duong/",
+      "image_url": "https://thmilk.vn/wp-content/uploads/2021/04/18.png"
     },
     {
       "code": "th-yogurt-creamy",
@@ -34,7 +35,8 @@
         "proteins": 4,
         "sodium": 0.046
       },
-      "source_url": "https://thmilk.vn/products/sua-chua-kem-ngay-tu-nhien-th-true-yogurt-creamy-100-g/"
+      "source_url": "https://thmilk.vn/products/sua-chua-kem-ngay-tu-nhien-th-true-yogurt-creamy-100-g/",
+      "image_url": "https://thmilk.vn/wp-content/uploads/2025/10/2.Lốc-1.png"
     },
     {
       "code": "th-yogurt-creamy-no-sugar",
@@ -50,7 +52,8 @@
         "proteins": 4.5,
         "sodium": 0.047
       },
-      "source_url": "https://thmilk.vn/products/sua-chua-kem-ngay-khong-bo-sung-duong-tinh-luyen-th-true-yogurt-creamy/"
+      "source_url": "https://thmilk.vn/products/sua-chua-kem-ngay-khong-bo-sung-duong-tinh-luyen-th-true-yogurt-creamy/",
+      "image_url": "https://thmilk.vn/wp-content/uploads/2026/10/Thumbnail.png"
     }
   ]
 }

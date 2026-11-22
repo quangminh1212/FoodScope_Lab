@@ -20,6 +20,7 @@ export interface Product {
   nova_group: number | null;
   source: ProductSource;
   source_url: string;
+  image_url: string | null;
 }
 
 export const products: Product[] = loadCatalog();

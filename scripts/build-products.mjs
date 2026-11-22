@@ -67,7 +67,56 @@ function normaliseProduct(p) {
   };
 }
 
+const IMAGE_HOSTS = new Set(['images.openfoodfacts.org', 'static.openfoodfacts.org']);
+
+/** Keep a front photo only when Open Food Facts published an https image URL. */
+function productImage(value) {
+  if (typeof value !== 'string' || value.length > 400) return null;
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  if (!IMAGE_HOSTS.has(url.hostname)) return null;
+  if (!/\.(jpe?g|png|webp)$/i.test(url.pathname)) return null;
+  return url.href;
+}
+
+function writeImageSidecar() {
+  const dir = join(root, '.cache', 'off-images');
+  if (!existsSync(dir)) {
+    throw new Error(`Image cache not found: ${dir}. Run scripts/fetch-off.mjs --images first.`);
+  }
+  const files = readdirSync(dir)
+    .filter((f) => /^page-\d{3}\.json$/.test(f))
+    .sort();
+  const images = {};
+  for (const f of files) {
+    const j = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    for (const p of j.products || []) {
+      if (!p.code || images[p.code]) continue;
+      const href = productImage(p.image_front_url) || productImage(p.image_url) || productImage(p.image_front_small_url);
+      if (href) images[p.code] = href;
+    }
+  }
+  const out = {
+    schema: 'foodscope-product-images-v1',
+    source: 'Open Food Facts',
+    note: 'Front photograph published for that product. Products without a photograph are omitted.',
+    images,
+  };
+  const imagePath = join(root, 'src', 'data', 'product-images.json');
+  writeFileSync(imagePath, JSON.stringify(out, null, 2) + '\n');
+  console.log(`OK: ${Object.keys(images).length} photographs written to ${imagePath}`);
+}
+
 function main() {
+  if (process.argv.includes('--images')) {
+    writeImageSidecar();
+    return;
+  }
   if (!existsSync(cacheDir)) {
     throw new Error(`Cache directory not found: ${cacheDir}. Run scripts/fetch-off.mjs first.`);
   }

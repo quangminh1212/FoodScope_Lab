@@ -15,7 +15,7 @@ export const CSP_DIRECTIVES = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
-  "img-src 'self'",
+  "img-src 'self' https://images.openfoodfacts.org https://static.openfoodfacts.org https://thmilk.vn",
   "font-src 'self'",
   "connect-src 'self'",
   "manifest-src 'self'",
