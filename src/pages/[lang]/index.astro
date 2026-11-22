@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/base-layout.astro';
 import Num from '../../components/num.astro';
 import { DATE_PUBLISHED, HOME_URL, LAST_MODIFIED, SITE_NAME, absUrl, withBase } from '../../config';
-import { GROUP_IDS, productName, products, rankBy, type Product } from '../../lib/catalog';
+import { GROUP_IDS, productName, products, rankBy, type GroupId, type Product } from '../../lib/catalog';
 import { fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
 import { fmtDate } from '../../lib/format';
 
@@ -10,10 +10,18 @@ export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const curated = products.filter((product) => product.source === 'curated').length;
-const photographed = products
-  .filter((product): product is Product & { image_url: string } => Boolean(product.image_url))
-  .slice(0, 12);
+const withPhoto = products.filter((product): product is Product & { image_url: string } => Boolean(product.image_url));
+const featured: Array<Product & { image_url: string }> = [];
+for (const id of GROUP_IDS) {
+  const hit = withPhoto.find((product) => product.group === id);
+  if (hit) featured.push(hit);
+}
+for (const product of withPhoto) {
+  if (featured.length >= 8) break;
+  if (!featured.includes(product)) featured.push(product);
+}
 const groups = GROUP_IDS.filter((id) => products.some((product) => product.group === id));
+const groupLabel = (id: string) => (id in d.catalog.groups ? d.catalog.groups[id as GroupId] : id);
 const boards = [
   { key: 'sugars', dir: 'asc' as const, title: fill(d.catalog.lowest, { nutrient: d.catalog.nutrients.sugars }) },
   { key: 'salt', dir: 'asc' as const, title: fill(d.catalog.lowest, { nutrient: d.catalog.nutrients.salt }) },
@@ -41,100 +49,127 @@ const jsonLd = [
 ---
 
 <BaseLayout lang={lang} path="/" title={d.home.metaTitle} description={d.home.description} jsonLd={jsonLd} current="home">
-  <header class="masthead">
-    <p class="kicker">FoodScope</p>
-    <h1>{d.home.title}</h1>
+  <header class="x-hero">
+    <h1 class="wordmark">Food<span>Scope</span></h1>
+    <p class="x-slogan">{d.home.title}</p>
     <p class="lede">{fill(d.home.lede, { n: products.length })}</p>
     <p class="meta-line">
       <time datetime={DATE_PUBLISHED}>{fmtDate(DATE_PUBLISHED, lang)}</time>
       <Fragment> · {fmtDate(LAST_MODIFIED, lang)}</Fragment>
     </p>
-    <form class="mast-search" action={localizePath(lang, '/search/')} method="get" role="search">
+    <form class="hero-search" action={localizePath(lang, '/search/')} method="get" role="search">
       <label class="visually-hidden" for="home-q">{d.search.label}</label>
       <input id="home-q" name="q" type="search" placeholder={d.search.placeholder} />
       <button class="btn btn-primary" type="submit">{d.search.submit}</button>
     </form>
-    <div class="cta-row">
-      <a class="btn btn-primary" href={localizePath(lang, '/products/')}>{d.home.ctaTable}</a>
-      <a class="btn" href={localizePath(lang, '/compare/')}>{d.nav.compare}</a>
-      <a class="btn" href={localizePath(lang, '/methodology/')}>{d.home.ctaMethod}</a>
-    </div>
   </header>
 
-  <ul class="stat-row">
-    <li class="stat"><span class="stat-n">{products.length}</span> {d.catalog.statProducts}</li>
-    <li class="stat"><span class="stat-n">{groups.length}</span> {d.catalog.statGroups}</li>
-    <li class="stat"><span class="stat-n">{curated}</span> {d.catalog.statCurated}</li>
-  </ul>
-
-  <section aria-labelledby="ranks-h">
-    <h2 id="ranks-h">{d.catalog.ranksTitle}</h2>
-    <p>{d.catalog.ranksLede}</p>
-    <div class="rank-grid">
-      {
-        boards.map((board) => (
-          <section class="card" aria-labelledby={`rank-${board.key}`}>
-            <h3 id={`rank-${board.key}`}>{board.title}</h3>
-            <ol class="rank-list">
-              {rankBy(products, board.key, board.dir)
-                .slice(0, 5)
-                .map((product) => (
-                  <li>
-                    {product.image_url && (
-                      <img class="thumb" src={product.image_url} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                    )}
-                    <a href={localizePath(lang, `/products/${product.code}/`)}>{productName(product, lang)}</a>
-                    <Num lang={lang} value={product.nutriments[board.key]} compact />
-                  </li>
-                ))}
-            </ol>
-          </section>
-        ))
-      }
-    </div>
-    <p><a href={localizePath(lang, '/products/')}>{d.catalog.seeAll}</a></p>
-  </section>
-
-  {
-    photographed.length > 0 && (
-      <section aria-labelledby="photos-h">
-        <h2 id="photos-h">{d.catalog.photosTitle}</h2>
-        <p>{d.catalog.photosLede}</p>
-        <ul class="photo-grid">
+  <div class="x-layout">
+    <aside class="x-side">
+      <section class="side-card" aria-labelledby="about-h">
+        <h2 id="about-h">{d.home.aboutTitle}</h2>
+        <p>{d.home.aboutBody}</p>
+        <p>
+          <a class="btn btn-primary" href={localizePath(lang, '/products/')}>{d.home.ctaTable}</a>
+        </p>
+        <p>
+          <a href={localizePath(lang, '/compare/')}>{d.nav.compare}</a>
+          <Fragment> · </Fragment>
+          <a href={localizePath(lang, '/methodology/')}>{d.home.ctaMethod}</a>
+        </p>
+        <p>
+          <a href={localizePath(lang, '/disclaimer/')}>{d.nav.disclaimer}</a>
+          <Fragment> · </Fragment>
+          <a href={localizePath(lang, '/about/')}>{d.nav.about}</a>
+        </p>
+      </section>
+      <nav class="side-card" aria-labelledby="groups-h">
+        <h2 id="groups-h">{d.catalog.groupsTitle}</h2>
+        <ul class="group-nav">
           {
-            photographed.map((product) => (
+            groups.map((id) => (
               <li>
-                <a class="photo-card" href={localizePath(lang, `/products/${product.code}/`)}>
-                  <img src={product.image_url} alt="" width="200" height="200" loading="lazy" decoding="async" />
-                  <span>{productName(product, lang)}</span>
+                <a href={`${localizePath(lang, '/products/')}?group=${id}`}>
+                  <span>{d.catalog.groups[id]}</span>
+                  <span class="group-n">{products.filter((product) => product.group === id).length}</span>
                 </a>
               </li>
             ))
           }
         </ul>
-      </section>
-    )
-  }
+        <ul class="stat-row">
+          <li class="stat"><span class="stat-n">{products.length}</span> {d.catalog.statProducts}</li>
+          <li class="stat"><span class="stat-n">{groups.length}</span> {d.catalog.statGroups}</li>
+          <li class="stat"><span class="stat-n">{curated}</span> {d.catalog.statCurated}</li>
+        </ul>
+      </nav>
+    </aside>
 
-  <section aria-labelledby="groups-h">
-    <h2 id="groups-h">{d.catalog.groupsTitle}</h2>
-    <ul class="card-grid">
+    <div class="x-main">
       {
-        groups.map((id) => (
-          <li class="card">
-            <a href={`${localizePath(lang, '/products/')}?group=${id}`}>{d.catalog.groups[id]}</a>
-            <p class="meta-line">{products.filter((product) => product.group === id).length}</p>
-          </li>
-        ))
+        featured.length > 0 && (
+          <section aria-labelledby="photos-h">
+            <div class="x-section-head">
+              <h2 id="photos-h">{d.catalog.photosTitle}</h2>
+              <a href={localizePath(lang, '/products/')}>{d.catalog.seeAll}</a>
+            </div>
+            <p>{d.catalog.photosLede}</p>
+            <ul class="photo-grid">
+              {
+                featured.map((product) => {
+                  const kcal = product.nutriments['energy-kcal'];
+                  return (
+                    <li>
+                      <a class="photo-card" href={localizePath(lang, `/products/${product.code}/`)}>
+                        <img src={product.image_url} alt="" width="200" height="200" loading="lazy" decoding="async" />
+                        <span class="photo-copy">
+                          <span class="photo-name">{productName(product, lang)}</span>
+                          <span class="photo-meta">
+                            {product.brands || groupLabel(product.group)}
+                            {typeof kcal === 'number' && (
+                              <Fragment>
+                                <Fragment> · </Fragment>
+                                <Num lang={lang} value={kcal} unit="kcal" compact />
+                              </Fragment>
+                            )}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </section>
+        )
       }
-    </ul>
-  </section>
 
-  <section aria-labelledby="about-h" class="info">
-    <h2 id="about-h">{d.home.aboutTitle}</h2>
-    <p>{d.home.aboutBody}</p>
-    <p>
-      <a href={localizePath(lang, '/disclaimer/')}>{d.nav.disclaimer}</a> · <a href={localizePath(lang, '/about/')}>{d.nav.about}</a>
-    </p>
-  </section>
+      <section aria-labelledby="ranks-h">
+        <h2 id="ranks-h">{d.catalog.ranksTitle}</h2>
+        <p>{d.catalog.ranksLede}</p>
+        <div class="rank-grid">
+          {
+            boards.map((board) => (
+              <section class="card" aria-labelledby={`rank-${board.key}`}>
+                <h3 id={`rank-${board.key}`}>{board.title}</h3>
+                <ol class="rank-list">
+                  {rankBy(products, board.key, board.dir)
+                    .slice(0, 5)
+                    .map((product) => (
+                      <li>
+                        {product.image_url && (
+                          <img class="thumb" src={product.image_url} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                        )}
+                        <a href={localizePath(lang, `/products/${product.code}/`)}>{productName(product, lang)}</a>
+                        <Num lang={lang} value={product.nutriments[board.key]} compact />
+                      </li>
+                    ))}
+                </ol>
+              </section>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
