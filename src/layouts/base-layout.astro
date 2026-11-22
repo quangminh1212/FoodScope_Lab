@@ -98,7 +98,7 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
     {indexable && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#143a8a" />
+    <meta name="theme-color" content="#0f766e" />
     <meta name="referrer" content={REFERRER_POLICY} />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
@@ -135,7 +135,7 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
       <div class="container header-inner">
         <a class="brand" href={localizePath(lang, '/')} aria-label={`${SITE_NAME}, ${d.nav.home}`}>
           <img src={withBase('/favicon.svg')} alt="" width="28" height="28" />
-          <span>{SITE_NAME}</span>
+          <span class="brand-mark">Food<span>Scope</span></span>
         </a>
         <nav class="main-nav" aria-label={d.navLabel}>
           <ul>

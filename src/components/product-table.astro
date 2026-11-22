@@ -55,7 +55,14 @@ function sortValue(product: Product, key: string): string {
               cols.map((col, index) =>
                 index === 0 ? (
                   <th scope="row" data-sort={sortValue(product, col.key)}>
-                    <a href={localizePath(lang, `/products/${product.code}/`)}>{productName(product, lang)}</a>
+                    <a class="name-link" href={localizePath(lang, `/products/${product.code}/`)}>
+                      {
+                        product.image_url && (
+                          <img class="thumb" src={product.image_url} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                        )
+                      }
+                      <span>{productName(product, lang)}</span>
+                    </a>
                   </th>
                 ) : (
                   <td class={col.numeric ? 'num' : undefined} data-sort={sortValue(product, col.key)}>

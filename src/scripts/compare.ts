@@ -8,6 +8,7 @@ interface Row {
   name: string;
   name_vi: string | null;
   brands: string | null;
+  image_url: string | null;
   nutriments: Record<string, number | null>;
 }
 
@@ -79,6 +80,16 @@ if (form && input && statusEl && mount && list) {
     for (const row of picked) {
       const th = document.createElement('th');
       th.scope = 'col';
+      if (row.image_url) {
+        const img = document.createElement('img');
+        img.className = 'thumb';
+        img.src = row.image_url;
+        img.alt = '';
+        img.width = 48;
+        img.height = 48;
+        img.decoding = 'async';
+        th.append(img);
+      }
       const a = document.createElement('a');
       a.href = `${formEl.dataset.base ?? ''}${row.code}/`;
       a.textContent = titleOf(row);
@@ -143,7 +154,14 @@ if (form && input && statusEl && mount && list) {
       rows = (payload.records ?? []).map((row) => {
         const nutriments: Record<string, number | null> = {};
         for (const key of keys) nutriments[key] = typeof row[key] === 'number' ? (row[key] as number) : null;
-        return { code: row.code, name: row.name, name_vi: row.name_vi, brands: row.brands, nutriments };
+        return {
+          code: row.code,
+          name: row.name,
+          name_vi: row.name_vi,
+          brands: row.brands,
+          image_url: typeof row.image_url === 'string' ? row.image_url : null,
+          nutriments,
+        };
       });
       const wanted = new URLSearchParams(location.search).getAll('p').slice(0, limit);
       for (const code of wanted) if (rows.some((row) => row.code === code)) selected.push(code);

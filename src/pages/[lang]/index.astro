@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/base-layout.astro';
 import Num from '../../components/num.astro';
 import { DATE_PUBLISHED, HOME_URL, LAST_MODIFIED, SITE_NAME, absUrl, withBase } from '../../config';
-import { GROUP_IDS, productName, products, rankBy } from '../../lib/catalog';
+import { GROUP_IDS, productName, products, rankBy, type Product } from '../../lib/catalog';
 import { fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
 import { fmtDate } from '../../lib/format';
 
@@ -10,6 +10,9 @@ export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const curated = products.filter((product) => product.source === 'curated').length;
+const photographed = products
+  .filter((product): product is Product & { image_url: string } => Boolean(product.image_url))
+  .slice(0, 12);
 const groups = GROUP_IDS.filter((id) => products.some((product) => product.group === id));
 const boards = [
   { key: 'sugars', dir: 'asc' as const, title: fill(d.catalog.lowest, { nutrient: d.catalog.nutrients.sugars }) },
@@ -38,19 +41,25 @@ const jsonLd = [
 ---
 
 <BaseLayout lang={lang} path="/" title={d.home.metaTitle} description={d.home.description} jsonLd={jsonLd} current="home">
-  <div class="hero">
+  <header class="masthead">
+    <p class="kicker">FoodScope</p>
     <h1>{d.home.title}</h1>
     <p class="lede">{fill(d.home.lede, { n: products.length })}</p>
     <p class="meta-line">
       <time datetime={DATE_PUBLISHED}>{fmtDate(DATE_PUBLISHED, lang)}</time>
       <Fragment> · {fmtDate(LAST_MODIFIED, lang)}</Fragment>
     </p>
+    <form class="mast-search" action={localizePath(lang, '/search/')} method="get" role="search">
+      <label class="visually-hidden" for="home-q">{d.search.label}</label>
+      <input id="home-q" name="q" type="search" placeholder={d.search.placeholder} />
+      <button class="btn btn-primary" type="submit">{d.search.submit}</button>
+    </form>
     <div class="cta-row">
       <a class="btn btn-primary" href={localizePath(lang, '/products/')}>{d.home.ctaTable}</a>
       <a class="btn" href={localizePath(lang, '/compare/')}>{d.nav.compare}</a>
       <a class="btn" href={localizePath(lang, '/methodology/')}>{d.home.ctaMethod}</a>
     </div>
-  </div>
+  </header>
 
   <ul class="stat-row">
     <li class="stat"><span class="stat-n">{products.length}</span> {d.catalog.statProducts}</li>
@@ -71,6 +80,9 @@ const jsonLd = [
                 .slice(0, 5)
                 .map((product) => (
                   <li>
+                    {product.image_url && (
+                      <img class="thumb" src={product.image_url} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                    )}
                     <a href={localizePath(lang, `/products/${product.code}/`)}>{productName(product, lang)}</a>
                     <Num lang={lang} value={product.nutriments[board.key]} compact />
                   </li>
@@ -82,6 +94,27 @@ const jsonLd = [
     </div>
     <p><a href={localizePath(lang, '/products/')}>{d.catalog.seeAll}</a></p>
   </section>
+
+  {
+    photographed.length > 0 && (
+      <section aria-labelledby="photos-h">
+        <h2 id="photos-h">{d.catalog.photosTitle}</h2>
+        <p>{d.catalog.photosLede}</p>
+        <ul class="photo-grid">
+          {
+            photographed.map((product) => (
+              <li>
+                <a class="photo-card" href={localizePath(lang, `/products/${product.code}/`)}>
+                  <img src={product.image_url} alt="" width="200" height="200" loading="lazy" decoding="async" />
+                  <span>{productName(product, lang)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    )
+  }
 
   <section aria-labelledby="groups-h">
     <h2 id="groups-h">{d.catalog.groupsTitle}</h2>

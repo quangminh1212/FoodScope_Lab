@@ -28,6 +28,13 @@ const keepEn = lang === 'vi' ? 'source-title' : undefined;
   ]}
   current="products"
 >
+  <article class="product-sheet">
+    {
+      product.image_url && (
+        <img class="product-photo" src={product.image_url} alt={name} width="400" height="400" decoding="async" />
+      )
+    }
+    <div>
   <h1>{name}</h1>
   <p class="lede">{d.per100}</p>
   <p class="meta-line">
@@ -96,4 +103,6 @@ const keepEn = lang === 'vi' ? 'source-title' : undefined;
     <a class="btn" href={localizePath(lang, '/products/')}>{d.catalog.back}</a>
     <a class="btn" href={localizePath(lang, `/compare/?p=${product.code}`)}>{d.catalog.compareThis}</a>
   </p>
+    </div>
+  </article>
 </BaseLayout>

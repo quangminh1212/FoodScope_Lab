@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ params }) => {
     t: productName(product, lang),
     x: [product.name, product.name_vi, product.brands, product.code].filter(Boolean).join(' '),
     u: localizePath(lang, `/products/${product.code}/`),
+    ...(product.image_url ? { i: product.image_url } : {}),
   }));
   return new Response(JSON.stringify(entries), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

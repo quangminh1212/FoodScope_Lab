@@ -8,6 +8,7 @@ interface Entry {
   t: string;
   x: string;
   u: string;
+  i?: string;
 }
 
 const form = document.querySelector<HTMLFormElement>('#search-form');
@@ -45,6 +46,18 @@ if (form && input && list && statusEl) {
     const hits = (await load()).filter(({ hay }) => terms.every((w) => hay.includes(w))).slice(0, 50);
     for (const { entry } of hits) {
       const li = document.createElement('li');
+      li.className = 'search-hit';
+      if (entry.i) {
+        const img = document.createElement('img');
+        img.className = 'thumb';
+        img.src = entry.i;
+        img.alt = '';
+        img.width = 40;
+        img.height = 40;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        li.append(img);
+      }
       const a = document.createElement('a');
       a.href = entry.u;
       a.textContent = entry.t;
