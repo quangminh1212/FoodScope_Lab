@@ -1,9 +1,9 @@
 ﻿# FoodScope Lab
 
-Independent nutrition analysis of supermarket food, country by country. The first
-report grades **27 supermarket fish** sold in **8 countries** (VN, US, JP, KR, GB,
-DE, FR, AU) with the versioned **FoodScope Score v1.0**: nutrient points plus a
-mercury safety cap. Every value links back to a cited public source.
+Nutrition table for packaged foods recorded in Vietnam. Products are ranked by
+each nutrient per 100 g (energy, fat, saturated fat, carbohydrate, sugars,
+protein, fibre, salt, sodium). There is no single grade. Values come from
+Open Food Facts, and a hand-checked publisher row replaces the same record id.
 
 The site is a static, bilingual (English and Vietnamese) website built with
 [Astro](https://astro.build). It has no cookies, no tracking, no third-party
@@ -19,27 +19,29 @@ Paths below are relative to the base path (`/FoodScope_Lab` on GitHub Pages).
 
 | Path (`/en/…` and `/vi/…`) | Content |
 | --- | --- |
-| `/` | Report summary, key findings, top-graded fish |
-| `/fish/` | Sortable and filterable table of all fish (works without JS, server-sorted by score) |
-| `/fish/<id>/` | Nutrition label, score breakdown, mercury panel, sources (27 pages) |
-| `/search/` | Client-side search over fish (EN/VI/Latin names), countries and Vietnam food categories (accent-insensitive) |
-| `/compare/` | Side-by-side comparison of up to four fish (`?fish=a,b,c`) |
-| `/countries/` and `/countries/<code>/` | Retail species, labelling rules and national advice; Vietnam also has a source-linked snapshot of supermarket food categories |
-| `/methodology/` | Full score specification, pseudocode, reference values |
-| `/sources/` | Bibliography: composition records, FDA mercury rows, advice, caveats |
-| `/data/` | CSV and JSON downloads (CC BY 4.0), citation, field notes |
+| `/` | Product counts and four per-nutrient lists (lowest sugars, lowest salt, highest protein, lowest saturated fat) |
+| `/products/` | Full table, name order without JavaScript; sort and group filter with JavaScript (`?group=`, `?sort=`, `?dir=`) |
+| `/products/<id>/` | Nutrients per 100 g and the source URL |
+| `/search/` | Client-side search over product name, Vietnamese name, brand and record id |
+| `/compare/` | Side-by-side comparison of up to four products (`?p=`), needs JavaScript |
+| `/methodology/` | Which rows are kept, and that each nutrient is ranked on its own |
+| `/sources/` | Open Food Facts plus the hand-checked publisher pages |
+| `/data/` | CSV and JSON downloads (ODbL database; hand-checked rows CC BY 4.0) |
 | `/about/`, `/privacy/`, `/disclaimer/` | Independence, corrections, changelog, privacy notice, disclaimer |
 
 Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
 `robots.txt`, `sitemap.xml` (with `hreflang` alternates),
-`/data/foodscope-fish-2026.csv`, `/data/foodscope-fish-2026.json` and
-`/data/retail-food-categories-vn.json`.
+`/data/foodscope-products-2026.csv` and `/data/foodscope-products-2026.json`.
+
+The fish score, country pages and USDA weekly check remain in the repository
+for the old dataset tests. They are not built into the site.
 
 ## Stack and layout
 
 - Astro 5 static output, TypeScript (strict), zod for data validation, Vitest.
-- `src/data/*.json`: source datasets (species composition, mercury and advice,
-  country rules, methodology). Validated by `src/lib/schema.ts` at build time.
+- `src/data/products-off.json` and `src/data/products-curated.json` are the
+  published table (`src/lib/catalog-core.mjs`). The other JSON files are the
+  unpublished fish library, validated by `src/lib/schema.ts`.
   Every English source passage shown on a page has a Vietnamese counterpart in
   a sibling `*_vi` field (for example `notes_vi`, `summary_vi`,
   `score_method_markdown_vi`); `/vi/` pages render it via `pick()` in
@@ -72,7 +74,7 @@ Also generated: `/` (language chooser that redirects to `/en/`), `404.html`,
 npm ci                 # install
 npm run dev            # local dev server
 npm run check          # astro check (types + templates)
-npm test               # unit tests (score, data integrity)
+npm test               # unit tests (catalog filter, score library, data integrity)
 npm run build          # static build into dist/
 npm run verify-dist    # post-build checks (incl. hreflang reciprocity and internal links)
 npm run validate:html  # html-validate over dist/**/*.html
@@ -86,14 +88,22 @@ Requires Node 22 or newer (tested with Node 24).
 
 ## Data provenance
 
-- Composition: USDA FoodData Central (SR Legacy / Foundation Foods), with national
-  tables named per record. Values are per 100 g edible portion in the form sold.
-- Mercury: US FDA “Mercury Levels in Commercial Fish and Shellfish (1990–2012)”;
-  tiers follow FDA/EPA fish advice.
-- Labelling and advice: national authorities, linked per country.
-- Vietnam supermarket categories: a dated, source-linked sample from the public online catalogs of Co.op Online, Bách Hóa Xanh and AEONESHOP, which operate in Vietnam. Retailer labels and short product names are preserved in Vietnamese; the categories are normalized for comparison. This is not a complete store or SKU census, and catalog listings are not used to infer nutrition values or grades.
-- All values were retrieved or checked on 2026-11-15. `null` means “not reported
-  in source”; it is never treated as zero and never imputed.
+The published table is packaged foods recorded in Vietnam, per 100 g:
+
+- Open Food Facts (Vietnam country tag) is the main source. Rows without a name,
+  without any nutrient, or outside the ranges in `src/lib/catalog-core.mjs` are dropped.
+  Sugars above carbohydrate, saturated fat above fat (by more than 1 g), and
+  kilojoule/kilocalorie pairs that disagree by more than 25 percent are dropped.
+  Missing nutrients stay blank. They are never stored as zero.
+- Hand-checked rows in `src/data/products-curated.json` replace the same record
+  id. Copy numbers only from a page that was fetched. Do not invent a barcode
+  or a nutrient.
+- The Vietnam tag is not a shop census. Nutri-Score and NOVA are copied from
+  the source. The site does not compute a single grade.
+
+The fish library under `src/data/` (USDA composition, FDA mercury, country
+advice) is still validated by `npm test` and by the weekly workflow below. It
+is not shown on the site. `null` there also means “not reported”.
 
 ## Automated source updates
 
@@ -105,19 +115,19 @@ Requires Node 22 or newer (tested with Node 24).
 
 Changes are proposed in a pull request (branch `automation/data-update`, body = `data-update-report.md`) and go live only after a person merges it. Retailer catalogs are link-checked only; their terms do not allow automated extraction, so the Vietnam category list stays human-curated. The latest run summary is shown on the Data page (`src/data/update-log.json`). One-time setup: secret `FDC_API_KEY` (free, <https://api.data.gov/signup/>) and Settings > Actions > General > allow Actions to create pull requests. Run locally: `node scripts/update-data.mjs` (report only).
 
-## Updating data
+## Updating the food table
 
-1. Edit the JSON in `src/data/`; keep every value traceable to its source URL.
-2. Run `npm test`: schema, uniqueness and mercury-row matching are checked.
-3. If the score rules change, bump `SCORE_VERSION` in `src/config.ts`, update
-   `methodology.json` and add a changelog entry in `src/lib/i18n.ts` (`about`).
-4. Update `LAST_MODIFIED` / `DATA_RETRIEVED` in `src/config.ts`.
+1. Refresh Open Food Facts with `node scripts/fetch-off.mjs`, then
+   `node scripts/build-products.mjs`. The cache is `.cache/off` (gitignored).
+2. Add a hand-checked row to `src/data/products-curated.json` only after reading
+   the publisher page. Use the same record id to replace an Open Food Facts row.
+3. Run `npm test`. `tests/catalog.test.ts` checks the filter, the override and
+   that the built catalog loads.
+4. Update `LAST_MODIFIED` / `DATA_RETRIEVED` in `src/config.ts` and add one
+   changelog line in both languages in `src/lib/i18n.ts`.
 
-The Vietnam supermarket category snapshot is maintained in
-`src/data/retail-food-categories-vn.json`. Refresh its snapshot date when the
-catalog pages are checked; keep retailer category labels and product examples
-linked to the public listing that supports them. Do not treat this sample as a
-complete inventory or as nutrition data.
+The unpublished fish datasets are still edited in `src/data/*.json` and checked
+by the schema tests. `SCORE_VERSION` applies only to that library.
 
 ## Standards
 
@@ -133,7 +143,9 @@ complete inventory or as nutrition data.
 - Security and privacy: strict CSP and security headers in `public/_headers`
   (repeated as `<meta>` tags where headers are unavailable, see Deployment),
   no cookies, no analytics, GDPR-style privacy notice.
-- Data: open formats (CSV with UTF-8 BOM, JSON), CC BY 4.0, explicit citation.
+- Data: open formats (CSV with UTF-8 BOM, JSON). The product file is ODbL
+  because it contains Open Food Facts. Hand-checked rows in that file are
+  CC BY 4.0. The unpublished fish export remains CC BY 4.0.
 
 ### Automated standards checks
 
@@ -214,9 +226,12 @@ identical: `verify-dist` fails when they differ.
 ## Licences
 
 - Code and text: MIT, see [LICENSE](LICENSE).
-- Data: CC BY 4.0, see [LICENSE-DATA](LICENSE-DATA). Source values remain
-  subject to their original publishers' terms.
+- Product table: Open Database Licence 1.0 (the file includes Open Food Facts).
+  Hand-checked rows in the same file are CC BY 4.0, see [LICENSE-DATA](LICENSE-DATA).
+  Open Food Facts contents remain under the Database Contents Licence.
+- Unpublished fish export: CC BY 4.0. Source values remain subject to their
+  original publishers' terms.
 
-FoodScope grades are an informational nutrient profile, not medical advice, and
-not an official label. Not affiliated with USDA, FDA, EPA, EFSA, Nutri-Score or
+The table is an informational nutrient list, not medical advice, and not an
+official label. Not affiliated with Open Food Facts, Nutri-Score, USDA, FDA or
 any retailer.
