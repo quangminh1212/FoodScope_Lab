@@ -1,0 +1,56 @@
+{
+  "schema": "foodscope-curated-products-v1",
+  "note": "Hand-checked publisher pages. A row replaces an Open Food Facts row with the same code. Numbers are per 100 g as printed on the page. Sodium is stored in grams.",
+  "products": [
+    {
+      "code": "th-yogurt-less-sugar",
+      "name": "TH true YOGURT less sugar",
+      "name_vi": "Sữa chua ăn TH true YOGURT ít đường",
+      "brands": "TH true MILK",
+      "group": "dairy",
+      "quantity": "100 g",
+      "nutriments": {
+        "energy-kcal": 86.2,
+        "fat": 3.4,
+        "carbohydrates": 10.7,
+        "sugars": 9.1,
+        "proteins": 3.2,
+        "sodium": 0.035
+      },
+      "source_url": "https://thmilk.vn/products/sua-chua-an-th-true-yogurt-it-duong/"
+    },
+    {
+      "code": "th-yogurt-creamy",
+      "name": "TH true YOGURT Creamy natural",
+      "name_vi": "Sữa chua kem ngậy tự nhiên TH true YOGURT Creamy",
+      "brands": "TH true MILK",
+      "group": "dairy",
+      "quantity": "100 g",
+      "nutriments": {
+        "energy-kcal": 122.2,
+        "fat": 7,
+        "carbohydrates": 10.8,
+        "sugars": 9.7,
+        "proteins": 4,
+        "sodium": 0.046
+      },
+      "source_url": "https://thmilk.vn/products/sua-chua-kem-ngay-tu-nhien-th-true-yogurt-creamy-100-g/"
+    },
+    {
+      "code": "th-yogurt-creamy-no-sugar",
+      "name": "TH true YOGURT Creamy no refined sugar",
+      "name_vi": "Sữa chua kem ngậy không bổ sung đường tinh luyện TH true YOGURT Creamy",
+      "brands": "TH true MILK",
+      "group": "dairy",
+      "quantity": "100 g",
+      "nutriments": {
+        "energy-kcal": 107.1,
+        "fat": 7.9,
+        "carbohydrates": 4.5,
+        "proteins": 4.5,
+        "sodium": 0.047
+      },
+      "source_url": "https://thmilk.vn/products/sua-chua-kem-ngay-khong-bo-sung-duong-tinh-luyen-th-true-yogurt-creamy/"
+    }
+  ]
+}
