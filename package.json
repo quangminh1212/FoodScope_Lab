@@ -2,7 +2,7 @@
   "name": "foodscope-lab",
   "version": "1.0.0",
   "private": true,
-  "description": "FoodScope Lab: bilingual (en/vi) static report comparing the nutrition and mercury of fish sold in supermarkets.",
+  "description": "FoodScope Lab: bilingual (en/vi) static table of packaged foods recorded in Vietnam, ranked by each nutrient per 100 g.",
   "license": "MIT",
   "type": "module",
   "engines": {

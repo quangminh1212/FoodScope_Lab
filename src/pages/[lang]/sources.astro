@@ -1,121 +1,63 @@
 ---
 import BaseLayout from '../../layouts/base-layout.astro';
-import Num from '../../components/num.astro';
-import { fish, methodologyFile, safetyFile, speciesFile, MERCURY_MATCH } from '../../lib/data';
-import { fill, fishName, langStaticPaths, localizePath, pick, t, type Lang } from '../../lib/i18n';
 import { DATA_RETRIEVED } from '../../config';
+import { products } from '../../lib/catalog';
+import { fill, langStaticPaths, localizePath, t, type Lang } from '../../lib/i18n';
 import { fmtDate } from '../../lib/format';
 
 export const getStaticPaths = langStaticPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
-const s = d.sources;
-const enAttr = lang === 'en' ? undefined : 'en';
-const usedBy = (row: string) =>
-  fish.filter((f) => row.includes(MERCURY_MATCH[f.id] ?? '\u0000'));
+const curated = products.filter((product) => product.source === 'curated');
+const keepEn = lang === 'vi' ? 'source-title' : undefined;
 ---
 
 <BaseLayout
   lang={lang}
   path="/sources/"
-  title={s.metaTitle}
-  description={s.description}
+  title={d.catalog.sourcesMeta}
+  description={d.catalog.sourcesDescription}
   breadcrumbs={[{ name: d.nav.sources, path: '/sources/' }]}
   current="sources"
 >
-  <h1>{s.title}</h1>
-  <p class="lede">{fill(s.lede, { date: fmtDate(DATA_RETRIEVED, lang) })}</p>
-
-  <section aria-labelledby="comp-h">
-    <h2 id="comp-h">{s.composition}</h2>
-    <section class="table-scroll sources-list" tabindex="0" aria-labelledby="comp-cap">
-      <table>
-        <caption id="comp-cap">{s.compositionCaption}</caption>
-        <thead><tr><th scope="col">{s.fish}</th><th scope="col">{s.record}</th></tr></thead>
-        <tbody>
-          {
-            fish.map((f) => (
+  <h1>{d.catalog.sourcesTitle}</h1>
+  <p class="lede">{d.catalog.sourcesLede}</p>
+  <div class="prose">
+    <p>
+      <a href="https://world.openfoodfacts.org/">
+        <span lang="en" data-keep-en={keepEn}>Open Food Facts</span>
+      </a>
+      . {fill(d.catalog.sourcesOff, { date: fmtDate(DATA_RETRIEVED, lang) })}
+    </p>
+    <p>{d.catalog.sourcesCurated}</p>
+  </div>
+  {
+    curated.length > 0 && (
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <caption>{d.catalog.sourceCurated}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{d.catalog.colName}</th>
+              <th scope="col">{d.catalog.sourceRecord}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {curated.map((product) => (
               <tr>
-                <th scope="row"><a href={localizePath(lang, `/fish/${f.id}/`)}>{fishName(f, lang)}</a></th>
+                <th scope="row">
+                  <a href={localizePath(lang, `/products/${product.code}/`)}>
+                    {lang === 'vi' && product.name_vi ? product.name_vi : product.name}
+                  </a>
+                </th>
                 <td>
-                  <a href={f.source.url} rel="external">{f.source.name}, {f.source.id}</a>
-                  <span class="sci" lang={enAttr} data-keep-en={enAttr && 'source-title'}>{f.source.description}</span>
+                  <a href={product.source_url}>{product.source_url}</a>
                 </td>
               </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </section>
-  </section>
-
-  <section aria-labelledby="hg-h">
-    <h2 id="hg-h">{s.mercury}</h2>
-    <section class="table-scroll" tabindex="0" aria-labelledby="hg-cap">
-      <table>
-        <caption id="hg-cap">{s.mercuryCaption}</caption>
-        <thead><tr><th scope="col">{s.row}</th><th scope="col" class="num">{s.mean}</th><th scope="col">{s.category}</th><th scope="col">{s.usedBy}</th></tr></thead>
-        <tbody>
-          {
-            safetyFile.mercury.map((m) => (
-              <tr>
-                <th scope="row"><a href={m.source_url} rel="external">{pick(lang, m.species_match, m.species_match_vi)}</a></th>
-                <td class="num"><Num lang={lang} value={m.mean_ppm} compact /></td>
-                <td>{m.fda_epa_category ? d.hgCategory[m.fda_epa_category] : d.hgCategory.none}</td>
-                <td>{usedBy(m.species_match).map((f) => fishName(f, lang)).join(', ')}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </section>
-  </section>
-
-  <section aria-labelledby="gu-h" class="prose sources-list">
-    <h2 id="gu-h">{s.guidance}</h2>
-    {
-      safetyFile.guidance.map((g) => (
-        <article>
-          <h3>{pick(lang, g.authority, g.authority_vi)}</h3>
-          {lang !== 'en' && (
-            <p class="meta-line">
-              <cite lang="en" data-keep-en="source-title">{g.authority}</cite>
-            </p>
-          )}
-          <p>{pick(lang, g.summary, g.summary_vi)}</p>
-          <p><a href={g.url} rel="external">{g.url.replace(/^https?:\/\//, '')}</a></p>
-        </article>
-      ))
-    }
-  </section>
-
-  <section aria-labelledby="ref-h" class="prose sources-list">
-    <h2 id="ref-h">{s.references}</h2>
-    <ul>
-      {
-        methodologyFile.reference_values.map((r) => (
-          <li>
-            <strong>{pick(lang, r.name, r.name_vi)}:</strong> {pick(lang, r.value, r.value_vi)}.{' '}
-            {lang === 'vi' && r.source_vi ? (
-              <a href={r.url} rel="external">{r.source_vi}</a>
-            ) : (
-              <a href={r.url} rel="external" lang={enAttr} data-keep-en={enAttr && 'source-title'}>
-                {r.source}
-              </a>
-            )}
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section aria-labelledby="cav-h" class="prose">
-    <h2 id="cav-h">{s.caveats}</h2>
-    <ul>{pick(lang, speciesFile.caveats, speciesFile.caveats_vi).map((c) => <li>{c}</li>)}</ul>
-  </section>
-
-  <section aria-labelledby="sus-h" class="prose">
-    <h2 id="sus-h">{s.sustainability}</h2>
-    <ul>{pick(lang, safetyFile.sustainability_notes, safetyFile.sustainability_notes_vi).map((c) => <li>{c}</li>)}</ul>
-  </section>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
 </BaseLayout>

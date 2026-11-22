@@ -1,15 +1,13 @@
-import { countries, fish } from './data';
+import { products } from './catalog';
 
-/** Every language-neutral page path, used by the sitemap and dist verification. */
+/** Every language-neutral page path, used by the sitemap. */
 export function neutralPagePaths(): string[] {
   return [
     '/',
-    '/fish/',
-    ...fish.map((f) => `/fish/${f.id}/`),
+    '/products/',
+    ...products.map((product) => `/products/${product.code}/`),
     '/compare/',
     '/search/',
-    '/countries/',
-    ...countries.map((c) => `/countries/${c.code.toLowerCase()}/`),
     '/methodology/',
     '/sources/',
     '/data/',

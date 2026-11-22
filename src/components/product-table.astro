@@ -1,0 +1,78 @@
+---
+import Num from './num.astro';
+import { productName, type Product } from '../lib/catalog';
+import { localizePath, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  products: Product[];
+  caption: string;
+  id: string;
+}
+
+const { lang, products, caption, id } = Astro.props;
+const d = t(lang);
+const cols: { key: string; label: string; numeric: boolean }[] = [
+  { key: 'name', label: d.catalog.colName, numeric: false },
+  { key: 'brand', label: d.catalog.brand, numeric: false },
+  { key: 'group', label: d.catalog.group, numeric: false },
+  { key: 'energy-kcal', label: d.catalog.nutrients['energy-kcal'], numeric: true },
+  { key: 'sugars', label: d.catalog.nutrients.sugars, numeric: true },
+  { key: 'fat', label: d.catalog.nutrients.fat, numeric: true },
+  { key: 'saturated-fat', label: d.catalog.nutrients['saturated-fat'], numeric: true },
+  { key: 'proteins', label: d.catalog.nutrients.proteins, numeric: true },
+  { key: 'salt', label: d.catalog.nutrients.salt, numeric: true },
+];
+
+function sortValue(product: Product, key: string): string {
+  if (key === 'name') return productName(product, lang);
+  if (key === 'brand') return product.brands ?? '';
+  if (key === 'group') return d.catalog.groups[product.group as keyof typeof d.catalog.groups] ?? product.group;
+  const value = product.nutriments[key];
+  return value == null ? '' : String(value);
+}
+---
+
+<div class="table-scroll" tabindex="0">
+  <table id={id} data-sortable="true" data-sorted-asc={d.table.sortedAsc} data-sorted-desc={d.table.sortedDesc}>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        {
+          cols.map((col) => (
+            <th scope="col" class={col.numeric ? 'num' : undefined} data-key={col.key}>
+              {col.label}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        products.map((product) => (
+          <tr data-group={product.group}>
+            {
+              cols.map((col, index) =>
+                index === 0 ? (
+                  <th scope="row" data-sort={sortValue(product, col.key)}>
+                    <a href={localizePath(lang, `/products/${product.code}/`)}>{productName(product, lang)}</a>
+                  </th>
+                ) : (
+                  <td class={col.numeric ? 'num' : undefined} data-sort={sortValue(product, col.key)}>
+                    {col.numeric ? (
+                      <Num lang={lang} value={product.nutriments[col.key]} compact />
+                    ) : col.key === 'group' ? (
+                      d.catalog.groups[product.group as keyof typeof d.catalog.groups]
+                    ) : (
+                      product.brands ?? '—'
+                    )}
+                  </td>
+                ),
+              )
+            }
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

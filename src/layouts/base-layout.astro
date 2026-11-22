@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { CONTACT_URL, LAST_MODIFIED, SCORE_VERSION, SITE_NAME, absUrl, withBase } from '../config';
+import { CONTACT_URL, LAST_MODIFIED, SITE_NAME, absUrl, withBase } from '../config';
 import { CSP_META, REFERRER_POLICY } from '../site-env.mjs';
 import { LANGS, localizePath, t, type Lang } from '../lib/i18n';
 import { fmtDate, htmlLang, ogLocale } from '../lib/format';
@@ -52,10 +52,9 @@ const cspMeta = import.meta.env.PROD ? CSP_META : undefined;
 
 const navItems: { key: keyof typeof d.nav; path: string }[] = [
   { key: 'home', path: '/' },
-  { key: 'fish', path: '/fish/' },
+  { key: 'products', path: '/products/' },
   { key: 'compare', path: '/compare/' },
   { key: 'search', path: '/search/' },
-  { key: 'countries', path: '/countries/' },
   { key: 'methodology', path: '/methodology/' },
   { key: 'sources', path: '/sources/' },
 ];
@@ -99,15 +98,15 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
     {indexable && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0b5c6b" />
+    <meta name="theme-color" content="#143a8a" />
     <meta name="referrer" content={REFERRER_POLICY} />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={withBase('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/manifest.webmanifest')} />
-    <link rel="alternate" type="text/csv" href={withBase('/data/foodscope-fish-2026.csv')} title={d.layout.datasetCsv} />
-    <link rel="alternate" type="application/json" href={withBase('/data/foodscope-fish-2026.json')} title={d.layout.datasetJson} />
+    <link rel="alternate" type="text/csv" href={withBase('/data/foodscope-products-2026.csv')} title={d.layout.datasetCsv} />
+    <link rel="alternate" type="application/json" href={withBase('/data/foodscope-products-2026.json')} title={d.layout.datasetJson} />
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
@@ -216,8 +215,7 @@ const ldJson = ld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
         </p>
         <p>{d.footer.independence}</p>
         <p>
-          {d.footer.updated}: <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time>. {d.footer.version}
-          v{SCORE_VERSION}. {d.footer.license}
+          {d.footer.updated}: <time datetime={LAST_MODIFIED}>{fmtDate(LAST_MODIFIED, lang)}</time>. {d.footer.license}
         </p>
         {indexable && <p class="print-only">{canonical}</p>}
       </div>

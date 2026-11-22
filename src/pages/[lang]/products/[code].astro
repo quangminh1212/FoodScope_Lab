@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/base-layout.astro';
+import Num from '../../../components/num.astro';
+import { NUTRIENT_KEYS, getProduct, productName, products } from '../../../lib/catalog';
+import { LANGS, fill, localizePath, t, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => products.map((product) => ({ params: { lang, code: product.code } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const product = getProduct(Astro.params.code as string);
+const d = t(lang);
+const name = productName(product, lang);
+let metaTitle = fill(d.catalog.detailMeta, { name });
+if (metaTitle.length > 60) metaTitle = name.slice(0, 60);
+const keepEn = lang === 'vi' ? 'source-title' : undefined;
+---
+
+<BaseLayout
+  lang={lang}
+  path={`/products/${product.code}/`}
+  title={metaTitle}
+  description={fill(d.catalog.detailDescription, { name })}
+  breadcrumbs={[
+    { name: d.nav.products, path: '/products/' },
+    { name, path: `/products/${product.code}/` },
+  ]}
+  current="products"
+>
+  <h1>{name}</h1>
+  <p class="lede">{d.per100}</p>
+  <p class="meta-line">
+    {product.brands && (
+      <>
+        {d.catalog.brand}: {product.brands}.{' '}
+      </>
+    )}
+    {d.catalog.group}: {d.catalog.groups[product.group as keyof typeof d.catalog.groups]}. {d.catalog.code}: {product.code}
+    {product.quantity ? `. ${d.catalog.quantity}: ${product.quantity}` : ''}
+  </p>
+
+  <div class="table-scroll" tabindex="0">
+    <table>
+      <caption>{d.catalog.labelCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{d.catalog.labelTitle}</th>
+          <th scope="col" class="num">{d.catalog.amount}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          NUTRIENT_KEYS.map((key) => (
+            <tr>
+              <th scope="row">{d.catalog.nutrients[key as keyof typeof d.catalog.nutrients]}</th>
+              <td class="num">
+                <Num lang={lang} value={product.nutriments[key]} />
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  {
+    (product.nutriscore_grade || product.nova_group) && (
+      <p>
+        {product.nutriscore_grade && (
+          <>
+            {d.catalog.nutriscore}: <span lang="en" data-keep-en={keepEn}>{product.nutriscore_grade.toUpperCase()}</span>.{' '}
+          </>
+        )}
+        {product.nova_group && (
+          <>
+            {d.catalog.nova}: {product.nova_group}.{' '}
+          </>
+        )}
+        {d.catalog.notOurGrade}
+      </p>
+    )
+  }
+
+  <p>
+    {d.catalog.sourceRecord}:{' '}
+    <a href={product.source_url}>
+      {product.source === 'curated' ? (
+        d.catalog.sourceCurated
+      ) : (
+        <span lang="en" data-keep-en={keepEn}>Open Food Facts</span>
+      )}
+    </a>
+  </p>
+  <p>
+    <a class="btn" href={localizePath(lang, '/products/')}>{d.catalog.back}</a>
+    <a class="btn" href={localizePath(lang, `/compare/?p=${product.code}`)}>{d.catalog.compareThis}</a>
+  </p>
+</BaseLayout>
