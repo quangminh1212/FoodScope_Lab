@@ -1,0 +1,2 @@
+{# A sourced number (components::num). A missing value is shown as an em dash, never as zero. #}
+{% macro num(v) %}{% if v.has_value %}<data value="{{ v.value }}">{{ v.text }}</data>{% else %}<span class="na" title="{{ v.not_reported }}"><span aria-hidden="true">—</span>{% if v.compact %}<span class="visually-hidden">{{ v.not_reported }}</span>{% else %}<span> {{ v.not_reported }}</span>{% endif %}</span>{% endif %}{% endmacro %}

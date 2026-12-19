@@ -1,0 +1,2 @@
+{# Splits a UI string at {contact} and {github-privacy} into text and links (see components::contact_chunks). #}
+{% macro contact_text(chunks) %}{% for c in chunks %}{% if c.link %}<a href="{{ c.href }}" rel="noopener">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}{% endfor %}{% endmacro %}

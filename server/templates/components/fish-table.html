@@ -1,0 +1,39 @@
+{# Fish list table with grade, score and per-100 g columns (components::fish_table). #}
+{% import "components/grade-badge.html" as grade %}
+{% import "components/num.html" as num %}
+{% macro fish_table(t) %}<section class="table-scroll" tabindex="0" aria-labelledby="{{ t.id }}-caption">
+  <table id="{{ t.id }}"{% if t.sortable %} data-sortable="true" data-sorted-asc="{{ t.sorted_asc }}" data-sorted-desc="{{ t.sorted_desc }}"{% endif %}>
+    <caption id="{{ t.id }}-caption">{{ t.caption }}</caption>
+    <thead>
+      <tr>
+        {% for h in t.heads %}
+        <th scope="col"{% if h.numeric %} class="num"{% endif %} data-key="{{ h.key }}"{% if t.sortable && h.sort_desc %} aria-sort="descending"{% endif %}>{% if h.key == "epa-dha" %}<abbr title="{{ t.epa_title }}">EPA</abbr>+<abbr title="{{ t.dha_title }}">DHA</abbr> (mg){% else %}{{ h.label }}{% endif %}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in t.rows %}
+      <tr data-id="{{ r.id }}" data-country="{{ r.countries }}" data-water="{{ r.water }}" data-production="{{ r.production }}" data-form="{{ r.form }}" data-grade="{{ r.grade.data_grade }}">
+        <th scope="row" data-sort="{{ r.name_sort }}">
+          <a href="{{ r.href }}">{{ r.name }}</a>
+          <span class="sci"><i lang="la">{{ r.scientific }}</i>{{ r.sci_note }}</span>
+        </th>
+        <td data-sort="{{ r.grade_sort }}">
+          {% call grade::grade_badge(&r.grade) %}{% endcall %}
+          {% if r.capped %}
+          <span class="visually-hidden"> ({{ r.cap_note }})</span>
+          <span aria-hidden="true" title="{{ r.cap_note }}"> ⚠</span>
+          {% endif %}
+        </td>
+        <td class="num" data-sort="{{ r.score_sort }}">{% if let Some(s) = r.score %}<data value="{{ s.value }}">{{ s.text }}</data>{% else %}<span class="na">{{ t.not_rated }}</span>{% endif %}</td>
+        <td class="num" data-sort="{{ r.energy.sort }}">{% for p in r.energy.parts %}{% if !loop.first %} / {% endif %}{% call num::num(p) %}{% endcall %}{% endfor %}</td>
+        <td class="num" data-sort="{{ r.protein.sort }}">{% for p in r.protein.parts %}{% call num::num(p) %}{% endcall %}{% endfor %}</td>
+        <td class="num" data-sort="{{ r.epa.sort }}">{% for p in r.epa.parts %}{% call num::num(p) %}{% endcall %}{% endfor %}</td>
+        <td class="num" data-sort="{{ r.sodium.sort }}">{% for p in r.sodium.parts %}{% call num::num(p) %}{% endcall %}{% endfor %}</td>
+        <td class="num" data-sort="{{ r.mercury.sort }}">{% for p in r.mercury.parts %}{% call num::num(p) %}{% endcall %}{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<p class="meta-line">{{ t.footer }}</p>{% endmacro %}

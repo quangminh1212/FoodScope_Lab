@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "components/num.html" as num %}
+{% block main %}
+<article class="product-sheet">
+  {% if let Some(src) = photo %}<img class="product-photo" src="{{ src }}" alt="{{ name }}" width="400" height="400" decoding="async">{% endif %}
+  <div>
+    <h1>{{ name }}</h1>
+    <p class="lede">{{ per_100 }}</p>
+    <p class="meta-line">
+      {% if let Some(brand) = brand %}{{ label_brand }}: {{ brand }}. {% endif %}{{ label_group }}: {{ group_name }}. {{ label_code }}: {{ code }}{% if let Some(quantity) = quantity %} . {{ label_quantity }}: {{ quantity }}{% endif %}
+    </p>
+
+    <div class="table-scroll" tabindex="0">
+      <table>
+        <caption>{{ label_caption }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ label_title }}</th>
+            <th scope="col" class="num">{{ amount }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            <td class="num">{% call num::num(&row.value) %}{% endcall %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if show_grades %}
+    <p>
+      {% if let Some(score) = nutriscore %}{{ label_nutriscore }}: <span lang="en"{% if let Some(k) = keep_en %} data-keep-en="{{ k }}"{% endif %}>{{ score }}</span>.{% endif %}
+      {% if let Some(n) = nova %}{{ label_nova }}: {{ n }}.{% endif %}
+      {{ not_our_grade }}
+    </p>
+    {% endif %}
+
+    <p>
+      {{ label_source }}:
+      <a href="{{ source_href }}">
+        {% if curated %}{{ label_curated }}{% else %}<span lang="en"{% if let Some(k) = keep_en %} data-keep-en="{{ k }}"{% endif %}>Open Food Facts</span>{% endif %}
+      </a>
+    </p>
+    <p>
+      <a class="btn" href="{{ back_href }}">{{ back_label }}</a>
+      <a class="btn" href="{{ compare_href }}">{{ compare_label }}</a>
+    </p>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,30 @@
+{# Per-100 g nutrition label with EU reference-intake percentages (components::nutrition_label). #}
+{% import "components/num.html" as num %}
+{% macro nutrition_label(l) %}<section class="table-scroll" tabindex="0" aria-labelledby="label-cap-{{ l.id }}">
+  <table class="label-table">
+    <caption id="label-cap-{{ l.id }}">{{ l.caption }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ l.title }}</th>
+        <th scope="col" class="num">{{ l.per_header }}</th>
+        <th scope="col" class="num">{{ l.ri_header }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">{{ l.energy_label }}</th>
+        <td class="num">{% for p in l.energy %}{% if !loop.first %} / {% endif %}{% call num::num(p) %}{% endcall %}{% endfor %}</td>
+        <td class="num">{% if let Some(pct) = l.energy_ri %}{{ pct }}{% else %}<span class="na"><span aria-hidden="true">—</span><span class="visually-hidden">{{ l.not_reported }}</span></span>{% endif %}</td>
+      </tr>
+      {% for r in l.rows %}
+      <tr>
+        <th scope="row"{% if r.indent %} class="indent"{% endif %}>{% if r.epa %}<abbr title="{{ l.epa_title }}">EPA</abbr> + <abbr title="{{ l.dha_title }}">DHA</abbr> (omega-3){% else %}{{ r.label }}{% endif %}</th>
+        <td class="num">{% call num::num(&r.value) %}{% endcall %}{% if r.unverified %}<sup aria-hidden="true">*</sup><span class="visually-hidden"> ({{ l.unverified_text }})</span>{% endif %}</td>
+        <td class="num">{% if let Some(pct) = r.ri %}{{ pct }}{% else if r.no_ri %}<span class="na">{{ l.no_ri_text }}</span>{% else %}<span class="na"><span aria-hidden="true">—</span><span class="visually-hidden">{{ l.not_reported }}</span></span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% if l.show_unverified_note %}<p class="meta-line"><span aria-hidden="true">* </span>{{ l.unverified_text }}</p>{% endif %}
+<p class="meta-line">{{ l.ri_note }}</p>{% endmacro %}

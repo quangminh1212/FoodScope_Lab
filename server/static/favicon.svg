@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FoodScope Lab">
+  <rect width="64" height="64" rx="14" fill="#0b5c6b"/>
+  <path d="M12 30c5-7 12-10 19-10s12 4 15 10c-3 6-8 10-15 10s-14-3-19-10z" fill="#f4fbfb"/>
+  <path d="M12 30l-6-7v14z" fill="#f4fbfb"/>
+  <circle cx="22" cy="28" r="2" fill="#0b5c6b"/>
+  <circle cx="40" cy="36" r="11" fill="none" stroke="#ffd166" stroke-width="5"/>
+  <path d="M48 44l9 9" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+</svg>

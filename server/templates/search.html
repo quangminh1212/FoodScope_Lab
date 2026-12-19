@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<p class="lede">{{ lede }}</p>
+<noscript><p class="info">{{ no_js }}</p></noscript>
+<form id="search-form" role="search" data-index="{{ index_url }}" data-results="{{ results }}" data-none="{{ none }}">
+  <p>
+    <label for="search-q">{{ label }}</label><br>
+    <input id="search-q" name="q" type="search" autocomplete="off" placeholder="{{ placeholder }}">
+    <button class="btn btn-primary" type="submit">{{ submit }}</button>
+  </p>
+</form>
+<p id="search-status" class="status" role="status" aria-live="polite"></p>
+<ul id="search-results" class="prose"></ul>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ script_url }}"></script>{% endblock %}

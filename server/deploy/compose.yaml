@@ -1,0 +1,23 @@
+# /opt/stacks/foodscope/compose.yaml on vm8g. Redeploy: server/scripts/deploy.sh (runs the CI gate, builds the
+# static binary, ships this directory, rebuilds the image and rolls back to foodscope:prev when /healthz fails).
+services:
+  foodscope:
+    build: .
+    image: foodscope:latest
+    network_mode: host # the server binds 127.0.0.1 only; nginx proxies to 127.0.0.1:8810
+    restart: unless-stopped
+    user: "10001:10001" # the non-root user created in deploy/Dockerfile
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    environment:
+      PORT: "8810"
+      SITE_URL: https://foodscope.xlabrnd.com
+      CONTACT_URL: https://github.com/quangminh1212/FoodScope_Lab/issues
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8810/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

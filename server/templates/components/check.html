@@ -1,0 +1,17 @@
+{# Compile-time check only (components::template_check). Every component macro is called once so askama type-checks it. #}
+{% import "components/contact-text.html" as contact %}
+{% import "components/num.html" as num %}
+{% import "components/grade-badge.html" as grade %}
+{% import "components/score-breakdown.html" as score %}
+{% import "components/product-table.html" as products %}
+{% import "components/nutrition-label.html" as label %}
+{% import "components/fish-table.html" as fish %}
+{% import "components/mercury-panel.html" as mercury %}
+{% call contact::contact_text(&chunks) %}{% endcall %}
+{% call num::num(&num_view) %}{% endcall %}
+{% call grade::grade_badge(&grade_view) %}{% endcall %}
+{% call score::score_breakdown(&score_view) %}{% endcall %}
+{% call products::product_table(&table) %}{% endcall %}
+{% call label::nutrition_label(&label_view) %}{% endcall %}
+{% call fish::fish_table(&fish_view) %}{% endcall %}
+{% call mercury::mercury_panel(&mercury_view) %}{% endcall %}

@@ -1,0 +1,29 @@
+{# Sortable product table for the catalog (components::product_table). #}
+{% import "components/num.html" as num %}
+{% macro product_table(t) %}<div class="table-scroll" tabindex="0">
+  <table id="{{ t.id }}" data-sortable="true" data-sorted-asc="{{ t.sorted_asc }}" data-sorted-desc="{{ t.sorted_desc }}">
+    <caption>{{ t.caption }}</caption>
+    <thead>
+      <tr>
+        {% for c in t.cols %}
+        <th scope="col"{% if c.numeric %} class="num"{% endif %} data-key="{{ c.key }}">{{ c.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in t.rows %}
+      <tr data-group="{{ r.group }}">
+        <th scope="row"{% if r.name_sort.is_empty() %} data-sort{% else %} data-sort="{{ r.name_sort }}"{% endif %}>
+          <a class="name-link" href="{{ r.href }}">
+            {% if let Some(src) = r.image %}<img class="thumb" src="{{ src }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% endif %}
+            <span>{{ r.name }}</span>
+          </a>
+        </th>
+        {% for c in r.cells %}
+        <td{% if c.numeric %} class="num"{% endif %}{% if c.sort.is_empty() %} data-sort{% else %} data-sort="{{ c.sort }}"{% endif %}>{% if c.numeric %}{% for p in c.parts %}{% call num::num(p) %}{% endcall %}{% endfor %}{% else %}{{ c.text }}{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>{% endmacro %}

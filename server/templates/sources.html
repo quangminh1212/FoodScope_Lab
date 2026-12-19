@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<p class="lede">{{ lede }}</p>
+<div class="prose">
+  <p>
+    <a href="https://world.openfoodfacts.org/">
+      <span lang="en"{% if let Some(keep) = keep_en %} data-keep-en="{{ keep }}"{% endif %}>Open Food Facts</span>
+    </a>
+    . {{ off_text }}
+  </p>
+  <p>{{ curated_text }}</p>
+</div>
+{% if !rows.is_empty() %}
+<div class="table-scroll" tabindex="0">
+  <table>
+    <caption>{{ caption }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ col_name }}</th>
+        <th scope="col">{{ col_record }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row">
+          <a href="{{ row.href }}">{{ row.name }}</a>
+        </th>
+        <td>
+          <a href="{{ row.source_url }}">{{ row.source_url }}</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

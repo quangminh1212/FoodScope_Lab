@@ -1,0 +1,23 @@
+{# FoodScope Score breakdown table (components::score_breakdown). #}
+{% macro score_breakdown(s) %}<section class="table-scroll" tabindex="0" aria-labelledby="{{ s.caption_id }}">
+  <table>
+    <caption id="{{ s.caption_id }}">{{ s.caption }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ s.col_component }}</th>
+        <th scope="col" class="num">{{ s.col_points }}</th>
+        <th scope="col" class="num">{{ s.col_max }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in s.rows %}
+      <tr>
+        <th scope="row">{{ r.label }}</th>
+        <td class="num{% if r.total %} total{% endif %}"><data value="{{ r.value }}">{{ r.text }}</data></td>
+        <td class="num">{{ r.max }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<p>{{ s.note }}</p>{% endmacro %}

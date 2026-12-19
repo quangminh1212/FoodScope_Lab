@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "components/contact-text.html" as contact %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<p class="meta-line">{{ updated_label }}: <time datetime="{{ shell.last_modified_iso }}">{{ shell.last_modified_text }}</time></p>
+<div class="prose">
+{% for s in sections %}
+<section>
+  <h2>{{ s.heading }}</h2>
+  <p>{% call contact::contact_text(&s.chunks) %}{% endcall %}</p>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="{{ shell.html_lang }}" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="{{ shell.csp_meta }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ shell.title }}</title>
+    <meta name="description" content="{{ shell.description }}">
+    {% if shell.indexable %}
+    <link rel="canonical" href="{{ shell.canonical }}">
+    {% for alt in shell.alternates %}
+    <link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.href }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ shell.x_default }}">
+    {% endif %}
+    {% if shell.noindex %}
+    <meta name="robots" content="noindex">
+    {% endif %}
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="referrer" content="{{ shell.referrer }}">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="{{ shell.logo_url }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ shell.logo_url }}">
+    <link rel="manifest" href="{{ shell.manifest_url }}">
+    <link rel="alternate" type="text/csv" href="{{ shell.csv_href }}" title="{{ shell.d.layout.dataset_csv }}">
+    <link rel="alternate" type="application/json" href="{{ shell.json_href }}" title="{{ shell.d.layout.dataset_json }}">
+
+    <meta property="og:site_name" content="{{ shell.site_name }}">
+    <meta property="og:title" content="{{ shell.page_title }}">
+    <meta property="og:description" content="{{ shell.description }}">
+    <meta property="og:type" content="{{ shell.og_type }}">
+    {% if shell.indexable %}
+    <meta property="og:url" content="{{ shell.canonical }}">
+    {% endif %}
+    <meta property="og:image" content="{{ shell.og_image }}">
+    <meta property="og:image:width" content="807">
+    <meta property="og:image:height" content="505">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="{{ shell.og_image_alt }}">
+    <meta property="og:locale" content="{{ shell.og_locale }}">
+    <meta property="og:locale:alternate" content="{{ shell.og_locale_alt }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ shell.page_title }}">
+    <meta name="twitter:description" content="{{ shell.description }}">
+    <meta name="twitter:image" content="{{ shell.og_image }}">
+    <meta name="twitter:image:alt" content="{{ shell.og_image_alt }}">
+
+    <script src="{{ shell.theme_init_url }}"></script>
+    {% for json in shell.json_ld %}
+    <script type="application/ld+json">{{ json|safe }}</script>
+    {% endfor %}
+    <link rel="stylesheet" href="{{ shell.css_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ shell.d.skip }}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ shell.home_href }}">
+          <img class="brand-logo" src="{{ shell.logo_url }}" alt="XLab" width="100" height="63">
+        </a>
+        <nav class="main-nav" aria-label="{{ shell.d.nav_label }}">
+          <ul>
+            {% for item in shell.nav %}
+            <li>
+              <a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>
+                {{ item.label }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </nav>
+        <div class="header-tools">
+          <a class="lang-switch" href="{{ shell.switch.href }}" hreflang="{{ shell.switch.code }}" lang="{{ shell.switch.code }}"{% if let Some(keep) = shell.switch.keep_en %} data-keep-en="{{ keep }}"{% endif %} title="{{ shell.switch.title }}">
+            <span aria-hidden="true">{{ shell.switch.upper }}</span>
+            <span>{{ shell.switch.label }}</span>
+          </a>
+          <button class="btn theme-toggle" type="button" aria-pressed="false" hidden data-theme-toggle>
+            <span aria-hidden="true">◐</span>
+            <span>{{ shell.d.theme.toggle }}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    {% if !shell.crumbs.is_empty() %}
+    <nav class="container breadcrumb" aria-label="{{ shell.d.breadcrumb_label }}">
+      <ol>
+        {% for c in shell.crumbs %}
+        <li>
+          <a href="{{ c.href }}"{% if c.last %} aria-current="page"{% endif %}>{{ c.name }}</a>
+        </li>
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <main id="main" class="container" tabindex="-1">
+      {% block main %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <nav aria-label="{{ shell.d.footer_nav_label }}">
+          <ul>
+            {% for item in shell.footer_nav %}
+            <li>
+              <a href="{{ item.href }}">{{ item.label }}</a>
+            </li>
+            {% endfor %}
+            <li>
+              <a href="{{ shell.contact_url }}" rel="noopener">{{ shell.d.footer.corrections }}</a>
+            </li>
+          </ul>
+        </nav>
+        <p>
+          <strong>{{ shell.d.footer.not_advice }}</strong>
+          <a href="{{ shell.methodology_href }}">{{ shell.d.method_link }}</a>
+        </p>
+        <p>{{ shell.d.footer.independence }}</p>
+        <p>
+          {{ shell.d.footer.updated }}: <time datetime="{{ shell.last_modified_iso }}">{{ shell.last_modified_text }}</time>. {{ shell.d.footer.license }}
+        </p>
+        {% if shell.indexable %}
+        <p class="print-only">{{ shell.canonical }}</p>
+        {% endif %}
+      </div>
+    </footer>
+    <script type="module" src="{{ shell.base_js_url }}"></script>
+  </body>
+</html>
+{% block scripts %}{% endblock %}

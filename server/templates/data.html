@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<p class="lede">{{ lede }}</p>
+<ul class="card-grid">
+  <li class="card">
+    <h2>CSV</h2>
+    <p>{{ csv_text }}</p>
+    <a class="btn btn-primary" href="{{ csv_href }}" download type="text/csv">{{ csv_file }}</a>
+  </li>
+  <li class="card">
+    <h2>JSON</h2>
+    <p>{{ json_text }}</p>
+    <a class="btn btn-primary" href="{{ json_href }}" download type="application/json">{{ json_file }}</a>
+  </li>
+</ul>
+<div class="prose">
+  <p>
+    {{ licence_text }} <a href="{{ licence_url }}">
+      <span lang="en"{% if let Some(keep) = keep_en %} data-keep-en="{{ keep }}"{% endif %}>{{ licence_name }}</span>
+    </a>
+  </p>
+  <p>
+    {{ site_name }}. <a href="{{ self_url }}">{{ self_url }}</a>
+  </p>
+</div>
+{% endblock %}

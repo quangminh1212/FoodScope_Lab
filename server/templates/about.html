@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "components/contact-text.html" as contact %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<div class="prose">
+<h2>{{ independence_title }}</h2>
+<p>{{ independence }}</p>
+<h2 id="corrections">{{ corrections_title }}</h2>
+<p>{% call contact::contact_text(&corrections) %}{% endcall %}</p>
+<h2 id="changelog">{{ changelog_title }}</h2>
+<ul>
+{% for row in changelog %}
+<li><time datetime="{{ row.date_iso }}">{{ row.date_text }}</time>: {{ row.text }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endblock %}

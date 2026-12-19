@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "components/product-table.html" as pt %}
+{% block main %}
+  <h1>{{ shell.d.catalog.index_title }}</h1>
+  <p class="lede">{{ shell.d.catalog.index_lede }}</p>
+  <p class="notice">{{ shell.d.disclaimer_short }} <a href="{{ shell.methodology_href }}">{{ shell.d.method_link }}</a></p>
+
+  <p id="product-nojs" class="meta-line">{{ shell.d.catalog.no_js }}</p>
+  <form id="product-filters" class="filters" hidden>
+    <label class="field">
+      {{ shell.d.catalog.filters_legend }}
+      <select name="group">
+        <option value="">{{ shell.d.catalog.any }}</option>
+        {% for g in groups %}
+        <option value="{{ g.id }}">{{ g.label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="btn" type="submit">{{ shell.d.catalog.apply }}</button>
+    <button class="btn" type="reset">{{ shell.d.catalog.reset }}</button>
+  </form>
+  <p id="product-status" class="status" role="status" aria-live="polite" data-template="{{ shell.d.catalog.showing }}"></p>
+
+  {% call pt::product_table(&table) %}{% endcall %}
+
+  <h2>{{ shell.d.catalog.downloads }}</h2>
+  <ul>
+    <li><a href="{{ shell.csv_href }}" download type="text/csv">{{ shell.d.catalog.data_csv }}</a></li>
+    <li><a href="{{ shell.json_href }}" download type="application/json">{{ shell.d.catalog.data_json }}</a></li>
+  </ul>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ product_js }}"></script>{% endblock %}

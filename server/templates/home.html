@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% import "components/num.html" as num %}
+{% block main %}
+  <header class="x-hero">
+    <svg class="x-motif" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" focusable="false">
+      <g class="x-motif-ring" fill="none" stroke-width="16" stroke-linecap="round">
+        <circle cx="200" cy="200" r="168" stroke="currentColor" opacity=".08"/>
+        <circle class="seg-a" cx="200" cy="200" r="168" transform="rotate(-90 200 200)" stroke-dasharray="520 1056"/>
+        <circle class="seg-b" cx="200" cy="200" r="168" transform="rotate(-10 200 200)" stroke-dasharray="210 1056"/>
+        <circle class="seg-c" cx="200" cy="200" r="168" transform="rotate(120 200 200)" stroke-dasharray="96 1056"/>
+      </g>
+      <g class="x-motif-mol" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".42">
+        <path d="M200 200 L112 124 M200 200 L290 106 M200 200 L282 296 M200 200 L96 262 M112 124 L44 188 M290 106 L352 164 M282 296 L196 352 M96 262 L44 188"/>
+        <circle cx="200" cy="200" r="40" stroke-dasharray="3 5"/>
+      </g>
+      <g class="x-motif-nodes">
+        <circle class="node-a" cx="200" cy="200" r="11"/>
+        <circle class="node-b" cx="112" cy="124" r="7"/>
+        <circle class="node-b" cx="290" cy="106" r="6"/>
+        <circle class="node-c" cx="282" cy="296" r="8"/>
+        <circle class="node-c" cx="96" cy="262" r="5"/>
+        <circle class="node-b" cx="44" cy="188" r="5"/>
+        <circle class="node-c" cx="352" cy="164" r="4"/>
+        <circle class="node-a" cx="196" cy="352" r="5"/>
+      </g>
+    </svg>
+    <h1 class="x-slogan">{{ shell.d.home.title }} <em>{{ shell.d.home.title_tail }}</em></h1>
+    <p class="lede">{{ lede }}</p>
+    <p class="meta-line data-chip">
+      <time datetime="{{ date_published_iso }}">{{ date_published }}</time>
+      · {{ date_modified }}
+    </p>
+    <form class="hero-search" action="{{ search_href }}" method="get" role="search">
+      <label class="visually-hidden" for="home-q">{{ shell.d.search.label }}</label>
+      <input id="home-q" name="q" type="search" placeholder="{{ shell.d.search.placeholder }}">
+      <button class="btn btn-primary" type="submit">{{ shell.d.search.submit }}</button>
+    </form>
+  </header>
+
+  <div class="x-layout">
+    <aside class="x-side">
+      <section class="side-card" aria-labelledby="about-h">
+        <h2 id="about-h">{{ shell.d.home.about_title }}</h2>
+        <p>{{ shell.d.home.about_body }}</p>
+        <p>
+          <a class="btn btn-primary" href="{{ products_href }}">{{ shell.d.home.cta_table }}</a>
+        </p>
+        <p>
+          <a href="{{ compare_href }}">{{ shell.d.nav.compare }}</a>
+          · <a href="{{ shell.methodology_href }}">{{ shell.d.home.cta_method }}</a>
+        </p>
+        <p>
+          <a href="{{ disclaimer_href }}">{{ shell.d.nav.disclaimer }}</a>
+          · <a href="{{ about_href }}">{{ shell.d.nav.about }}</a>
+        </p>
+      </section>
+      <nav class="side-card" aria-labelledby="groups-h">
+        <h2 id="groups-h">{{ shell.d.catalog.groups_title }}</h2>
+        <ul class="group-nav">
+          {% for g in groups %}
+          <li>
+            <a href="{{ g.href }}">
+              <span>{{ g.label }}</span>
+              <span class="group-n">{{ g.count }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <ul class="stat-row">
+          <li class="stat"><span class="stat-n">{{ product_count }}</span> {{ shell.d.catalog.stat_products }}</li>
+          <li class="stat"><span class="stat-n">{{ group_count }}</span> {{ shell.d.catalog.stat_groups }}</li>
+          <li class="stat"><span class="stat-n">{{ curated_count }}</span> {{ shell.d.catalog.stat_curated }}</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="x-main">
+      {% if !featured.is_empty() %}
+      <section aria-labelledby="photos-h">
+        <div class="x-section-head">
+          <h2 id="photos-h">{{ shell.d.catalog.photos_title }}</h2>
+          <a href="{{ products_href }}">{{ shell.d.catalog.see_all }}</a>
+        </div>
+        <p>{{ shell.d.catalog.photos_lede }}</p>
+        <ul class="photo-grid">
+          {% for f in featured %}
+          <li>
+            <a class="photo-card" href="{{ f.href }}">
+              <img src="{{ f.image }}" alt="" width="200" height="200" loading="lazy" decoding="async">
+              <span class="photo-copy">
+                <span class="photo-name">{{ f.name }}</span>
+                <span class="photo-meta">
+                  {{ f.brand_or_group }}
+                  {% if let Some(k) = &f.kcal %} · {% call num::num(k) %}{% endcall %}{% endif %}
+                </span>
+              </span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section aria-labelledby="ranks-h">
+        <h2 id="ranks-h">{{ shell.d.catalog.ranks_title }}</h2>
+        <p>{{ shell.d.catalog.ranks_lede }}</p>
+        <div class="rank-grid">
+          {% for b in boards %}
+          <section class="card" aria-labelledby="rank-{{ b.key }}">
+            <h3 id="rank-{{ b.key }}">{{ b.title }}</h3>
+            <ol class="rank-list">
+              {% for item in b.items %}
+              <li>
+                {% if let Some(src) = item.image %}<img class="thumb" src="{{ src }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% endif %}
+                <a href="{{ item.href }}">{{ item.name }}</a>
+                {% call num::num(&item.value) %}{% endcall %}
+              </li>
+              {% endfor %}
+            </ol>
+          </section>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}

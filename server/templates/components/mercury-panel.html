@@ -1,0 +1,31 @@
+{# Mercury caveat panel and facts list for one fish (components::mercury_panel). #}
+{% import "components/num.html" as num %}
+{% macro mercury_panel(m) %}{% if let Some(n) = m.notice %}<div class="notice" role="note">
+  {% if let Some(avoid) = n.avoid %}<p>{{ avoid }}</p>{% endif %}
+  {% if let Some(hg3) = n.hg3 %}<p>{{ hg3 }}</p>{% endif %}
+  <p><a href="{{ m.advice_url }}" rel="external">{{ n.advice_label }}</a> ({{ n.retrieved_label }} <time datetime="{{ n.retrieved_iso }}">{{ n.retrieved_date }}</time>)</p>
+</div>
+{% endif %}<dl class="facts">
+  <dt>{{ m.mean_title }}</dt>
+  <dd>
+    {% if m.mean_null %}<span class="na">— {{ m.mean_null_text }}</span>{% else %}{% call num::num(&m.mean) %}{% endcall %} (= ppm){% endif %}
+    {% if let Some(old) = m.old_source %}<br><span>{{ old }}</span>{% endif %}
+    {% if let Some(small) = m.small_sample %}<br><span>{{ small }}</span>{% endif %}
+  </dd>
+  <dt>{{ m.category_title }}</dt>
+  <dd>
+    {{ m.category }}
+    {% if let Some(advice) = m.advice_text %}<br><span>{{ advice }}</span>{% endif %}
+    {% if m.advice_link %}<br><a href="{{ m.advice_url }}" rel="external">{{ m.advice_label }}</a>{% endif %}
+  </dd>
+  {% if let Some(tier) = m.tier %}
+  <dt>{{ m.tier_title }}</dt>
+  <dd><span class="tag{% if tier.warn %} tag-warn{% endif %}">{{ tier.text }}</span></dd>
+  {% endif %}
+  <dt>{{ m.row_title }}</dt>
+  <dd>
+    <span>{{ m.species_match }}</span>
+    <br>
+    <a href="{{ m.row_href }}" rel="external">{{ m.row_label }}</a>
+  </dd>
+</dl>{% endmacro %}

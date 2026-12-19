@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ heading }}</h1>
+<p class="lede">{{ lede }}</p>
+<p id="compare-nojs" class="meta-line">
+  {{ no_js }} <a href="{{ products_href }}">{{ products_label }}</a>
+</p>
+<form id="compare-form" hidden data-lang="{{ lang_code }}" data-data="{{ data_url }}" data-base="{{ products_href }}" data-labels="{{ labels_json }}" data-caption="{{ caption }}" data-attribute="{{ attribute }}" data-limit="{{ limit }}" data-missing="{{ missing }}" data-selected="{{ selected }}">
+  <label class="field" for="compare-q">{{ label }}</label>
+  <input id="compare-q" name="q" type="search" list="compare-names" autocomplete="off">
+  <datalist id="compare-names">
+    {% for n in names %}<option value="{{ n.value }}">{{ n.code }}</option>{% endfor %}
+  </datalist>
+  <button class="btn btn-primary" type="submit">{{ add }}</button>
+  <button class="btn" id="compare-clear" type="button">{{ clear }}</button>
+</form>
+<p id="compare-status" class="status" role="status" aria-live="polite"></p>
+<div id="compare-mount"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ script_url }}"></script>{% endblock %}

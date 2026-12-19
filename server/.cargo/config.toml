@@ -1,0 +1,6 @@
+# The x86_64-unknown-linux-musl target links with the Rust toolchain's own lld and its bundled
+# musl objects, so the build needs no system C compiler (the Windows development host has none).
+# These are the same flags scripts/deploy.sh passes through RUSTFLAGS; this table applies only to
+# the musl target, so host builds are unchanged.
+[target.x86_64-unknown-linux-musl]
+rustflags = ["-C", "linker=rust-lld", "-C", "link-self-contained=yes"]

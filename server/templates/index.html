@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="{{ csp_meta }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site_name }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta http-equiv="refresh" content="0; url={{ en_home }}">
+    <meta name="referrer" content="{{ referrer }}">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="{{ logo_url }}" type="image/png">
+    <script src="{{ theme_init_url }}"></script>
+    <link rel="stylesheet" href="{{ css_url }}">
+  </head>
+  <body>
+    <main id="main" class="container prose">
+      <h1><img src="{{ logo_url }}" alt="XLab" width="120" height="75"> {{ site_name }}</h1>
+      <ul>
+        <li><a href="{{ en_home }}" hreflang="en" lang="en">{{ en_label }}</a></li>
+        <li><a href="{{ vi_home }}" hreflang="vi" lang="vi">{{ vi_label }}</a></li>
+      </ul>
+    </main>
+  </body>
+</html>

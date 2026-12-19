@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="prose">
+<h1>{{ title }}</h1>
+<p>{{ body }}</p>
+<p><a class="btn btn-primary" href="{{ shell.home_href }}">{{ home }}</a></p>
+<div lang="vi">
+<h2>{{ vi_title }}</h2>
+<p>{{ vi_body }}</p>
+<p><a class="btn" href="{{ vi_home_href }}">{{ vi_home }}</a></p>
+</div>
+</div>
+{% endblock %}
